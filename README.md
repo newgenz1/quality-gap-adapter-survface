@@ -29,8 +29,10 @@ Python 3.12. Install the packages in `requirements.txt` (`torch` is needed only 
 | Dataset | Source | Expected location |
 |---|---|---|
 | QMUL-SurvFace | https://qmul-survface.github.io/ | `research/raw/survface/QMUL-SurvFace-v1.zip` (SHA-256 `2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13`) |
-| LFW (deep-funneled) | http://vis-www.cs.umass.edu/lfw/ | `research/raw/lfw/` (manifests reference `lfw-deepfunneled/<name>/<image>.jpg`) |
+| LFW (deep-funneled) | Kaggle copy of LFW: https://www.kaggle.com/datasets/jessicali9530/lfw-dataset | `research/raw/lfw/lfw-dataset.zip` (the archive as downloaded; manifests reference `lfw-deepfunneled/lfw-deepfunneled/<name>/<image>.jpg`) |
 | XQLFW | https://martlgap.github.io/xqlfw/ | `research/raw/xqlfw/xqlfw.zip` and `research/raw/xqlfw/xqlfw_pairs.txt` |
+
+LFW was originally released by Huang et al. (2007) at http://vis-www.cs.umass.edu/lfw/, which is not always reachable; the analyses used the deep-funneled images from the Kaggle copy above. scikit-learn's `fetch_lfw_pairs` is not a substitute: it loads the funneled (not deep-funneled) images and returns resized arrays, so the image hashes in the manifests would not match.
 
 ### Models (place under `models/`)
 
