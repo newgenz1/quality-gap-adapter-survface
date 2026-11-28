@@ -1,0 +1,14 @@
+{
+  "code_version": "constrained_selective_ci.py/2.0.0",
+  "generated_utc": "2026-08-29T15:06:16.932874+00:00",
+  "status": "additive confidence intervals; no thresholds refit",
+  "decisions_csv": "research\\outputs\\constrained_selective_survcalib_alpha005\\constrained_selective_decisions.csv",
+  "calibration_source": "survface_calib",
+  "n_replicates": 1000,
+  "seed": 20260727,
+  "outputs": [
+    "constrained_selective_ci.csv",
+    "constrained_selective_ci.html",
+    "constrained_selective_ci_manifest.json"
+  ]
+}

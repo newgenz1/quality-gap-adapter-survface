@@ -1,0 +1,43 @@
+{
+  "code_version": "evaluate.py/1.0.0",
+  "evaluated_utc": "2026-07-30T10:22:28.128053+00:00",
+  "lock_verification": {
+    "experiment_id": "xqlfw_diagnostic_v1",
+    "verified": true,
+    "files_verified": 14,
+    "locked_utc": "2026-07-30T10:22:20.155050+00:00",
+    "configuration_sha256": "03716d75dd5d0321507150b656591a6811d162645a58183c7340edebd9d488e4",
+    "artefacts": {
+      "model": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+      "detector": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+      "dataset_archive": "1af459679fba23a12f4d83c82a81523eb930a4aec759eebefcbdde69a678962c"
+    }
+  },
+  "strategies_evaluated": [
+    "global",
+    "oracle",
+    "quality_conditioned"
+  ],
+  "alphas": [
+    0.01
+  ],
+  "conditions": [
+    "POOLED",
+    "clean"
+  ],
+  "evaluation_modes": [
+    "recognition_only",
+    "end_to_end"
+  ],
+  "metric_rows": 12,
+  "decision_rows": 6000,
+  "reporting_policy": "Observed test FMR is reported exactly as measured, including when it exceeds alpha. 'meets_alpha_on_test' is a measurement, not a claim. No threshold was modified during evaluation. All strategies are preserved; none was selected using test data.",
+  "oracle_status": "DIAGNOSTIC UPPER-REFERENCE BASELINE - uses the true degradation condition and is NOT deployable",
+  "quality_feature": "probe_blur_score",
+  "quality_feature_label": "observable operational image-quality indicator (NOT a FIQA score)",
+  "outputs": [
+    "test_metrics.csv",
+    "test_decisions.csv",
+    "evaluation_manifest.json"
+  ]
+}

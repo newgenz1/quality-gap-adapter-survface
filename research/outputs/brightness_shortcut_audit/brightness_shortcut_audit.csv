@@ -1,0 +1,6 @@
+target_dataset,feature,check,value,n_groups,n_images,n_pairs,reading,note
+survface_experiment,brightness,identity_eta_squared,0.80424,4782,9913,10639,1.0 = brightness is constant within an identity; 0.0 = unrelated,"high value means brightness is an acquisition-session attribute, so the effective sample size is closer to the identity count than to the pair count"
+survface_experiment,brightness,camera_eta_squared,0.030564,12,9913,10639,share of brightness variance explained by camera id,separates a camera-level effect from an identity/session-level one
+survface_experiment,brightness,delta_brightness_auc,0.662662,,9913,10639,0.5 = no information; higher means pairs can be partially matched on brightness alone,"scored with -|brightness_ref - brightness_probe| and nothing else; the adapter uses only probe brightness, so this bounds the leak rather than measuring the adapter directly"
+survface_experiment,brightness,same_camera_rate_genuine,0.235526,,9913,10639,share of genuine pairs shot on the same camera,compare with the impostor rate to see whether camera identity tracks the label
+survface_experiment,brightness,same_camera_rate_impostor,0.35439,,9913,10639,share of impostor pairs shot on the same camera,"if this is not far from the genuine rate, camera is not driving the label"

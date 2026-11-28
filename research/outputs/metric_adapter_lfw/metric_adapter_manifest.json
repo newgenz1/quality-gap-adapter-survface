@@ -1,0 +1,24 @@
+{
+  "code_version": "metric_adapter.py/1.0.0",
+  "generated_utc": "2026-08-29T10:10:43.146535+00:00",
+  "status": "additive method-4 experiment; no main artefact overwritten",
+  "train_dir": "research/outputs/main_experiment",
+  "target_dirs": [
+    "main_experiment",
+    "xqlfw_experiment",
+    "survface_experiment"
+  ],
+  "alpha": 0.01,
+  "beta": 0.05,
+  "model": "logistic regression over compact pair-embedding statistics and observable quality features",
+  "uses_condition_label": false,
+  "outputs": [
+    "metric_adapter_model.json",
+    "metric_adapter_thresholds.json",
+    "metric_adapter_metrics.csv",
+    "metric_adapter_decisions.csv",
+    "coverage_sweep_metrics.csv",
+    "metric_adapter_report.html",
+    "metric_adapter_manifest.json"
+  ]
+}

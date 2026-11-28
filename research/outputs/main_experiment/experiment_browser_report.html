@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Face Verification Research Run Report</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --panel: #ffffff;
+      --text: #1d2733;
+      --muted: #667386;
+      --line: #d8dee8;
+      --ok: #146c43;
+      --ok-bg: #e8f5ee;
+      --warn: #8a5a00;
+      --warn-bg: #fff4d6;
+      --best: #eef4ff;
+      --code-bg: #f1f3f6;
+      --accent: #2457c5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    main {
+      width: min(1280px, calc(100% - 32px));
+      margin: 24px auto 48px;
+    }
+
+    h1, h2 {
+      margin: 0 0 12px;
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: 28px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-top: 28px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 16px;
+      box-shadow: 0 1px 2px rgba(20, 28, 38, 0.04);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fbfcfe;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #f2f5f9;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .best {
+      background: var(--best);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .ok {
+      color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .warn {
+      color: var(--warn);
+      background: var(--warn-bg);
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: var(--code-bg);
+      border-radius: 5px;
+      padding: 2px 5px;
+      color: #1f355d;
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: Consolas, "Courier New", monospace;
+      background: var(--code-bg);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 820px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      main {
+        width: min(100% - 20px, 1180px);
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="panel">
+    <h1>Face Verification Research Run Report</h1>
+    <p>รายงานนี้สรุปว่าไฟล์ไหนคือผลลัพธ์หลัก ไฟล์ไหนเป็นหลักฐาน และต้องรันคำสั่งอะไรตามลำดับจาก repository root.</p>
+    <div class="grid">
+      <div class="stat"><span>Experiment ID</span><strong>main_v1</strong></div>
+      <div class="stat"><span>Primary metric view</span><strong>POOLED / end-to-end</strong></div>
+      <div class="stat"><span>Target alpha</span><strong>FMR <= 0.01</strong></div>
+      <div class="stat"><span>Validation</span><strong>147 passed</strong></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>1. ต้องดูไฟล์ไหนก่อน</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ลำดับ</th>
+            <th>ไฟล์</th>
+            <th>ใช้ดูอะไร</th>
+            <th>สถานะ</th>
+            <th>ควรใช้ในงานวิจัยอย่างไร</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">1</td>
+            <td><a href="test_metrics.csv">test_metrics.csv</a></td>
+            <td>ตารางผลหลักบน test set: FMR, FNMR, TAR แยก strategy / condition / evaluation mode</td>
+            <td><span class="badge ok">ผลหลัก</span></td>
+            <td>ใช้ตารางนี้เป็นผลลัพธ์หลัก โดยกรอง <code>condition=POOLED</code> และ <code>evaluation_mode=end_to_end</code></td>
+          </tr>
+          <tr>
+            <td class="num">2</td>
+            <td><a href="statistical_summary.csv">statistical_summary.csv</a></td>
+            <td>ช่วงความเชื่อมั่น bootstrap 95% และค่า delta ระหว่าง quality-conditioned กับ global</td>
+            <td><span class="badge ok">สถิติหลัก</span></td>
+            <td>ใช้ตรวจว่าความต่างคร่อม 0 หรือไม่ ก่อนเขียนว่าวิธีหนึ่งดีกว่าอีกวิธี</td>
+          </tr>
+          <tr>
+            <td class="num">3</td>
+            <td><a href="test_decisions.csv">test_decisions.csv</a></td>
+            <td>ผลตัดสินรายคู่ภาพ 13,000 แถว พร้อม threshold ที่ใช้ในแต่ละ strategy</td>
+            <td><span class="badge ok">ตรวจย้อนกลับ</span></td>
+            <td>ใช้ audit ว่าคู่ไหนถูก accept/reject และ trace กลับไปหา pair ได้</td>
+          </tr>
+          <tr>
+            <td class="num">4</td>
+            <td><a href="evaluation_manifest.json">evaluation_manifest.json</a></td>
+            <td>metadata ของการ evaluate และผล lock verification</td>
+            <td><span class="badge ok">หลักฐาน</span></td>
+            <td>ใช้ประกอบ reproducibility และยืนยันว่า threshold ไม่ถูกแก้ตอน evaluate</td>
+          </tr>
+          <tr>
+            <td class="num">5</td>
+            <td><a href="experiment_lock.json">experiment_lock.json</a></td>
+            <td>SHA-256 ของ artefacts ที่ถูก freeze ก่อนเปิด test scores</td>
+            <td><span class="badge ok">กัน leakage</span></td>
+            <td>ใช้ยืนยันว่า calibrate บน dev แล้ว lock ก่อน evaluate test</td>
+          </tr>
+          <tr>
+            <td class="num">6</td>
+            <td><a href="global_thresholds.json">global_thresholds.json</a>, <a href="quality_conditioned_thresholds.json">quality_conditioned_thresholds.json</a>, <a href="oracle_thresholds.json">oracle_thresholds.json</a></td>
+            <td>threshold ที่ calibrate จาก dev set เท่านั้น</td>
+            <td><span class="badge ok">calibration</span></td>
+            <td>ใช้อธิบายวิธีเลือก operating point ของแต่ละ strategy</td>
+          </tr>
+          <tr>
+            <td class="num">7</td>
+            <td><a href="dev_scores.csv">dev_scores.csv</a>, <a href="test_scores.csv">test_scores.csv</a></td>
+            <td>similarity score รายคู่ภาพก่อนตัดสินใจ</td>
+            <td><span class="badge warn">ข้อมูลกลาง</span></td>
+            <td>อย่าใช้ test scores เพื่อเลือก threshold; ใช้ dev scores calibrate เท่านั้น</td>
+          </tr>
+          <tr>
+            <td class="num">8</td>
+            <td><a href="split_manifest.json">split_manifest.json</a>, <a href="pair_protocol_manifest.json">pair_protocol_manifest.json</a></td>
+            <td>หลักฐานการแบ่ง identity-disjoint และ pair protocol</td>
+            <td><span class="badge ok">protocol</span></td>
+            <td>ใช้เขียนบทวิธีวิจัยว่าข้อมูลไม่รั่วระหว่าง dev/test</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. ผลลัพธ์หลักที่ควรรายงาน</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Strategy</th>
+            <th class="num">Alpha</th>
+            <th class="num">FMR</th>
+            <th class="num">FNMR</th>
+            <th class="num">TAR</th>
+            <!-- <th>ผ่าน alpha?</th> -->
+            <th>หมายเหตุ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>global</td>
+            <td class="num">0.01</td>
+            <td class="num">0.00826196</td>
+            <td class="num">0.06433333</td>
+            <td class="num">0.93566667</td>
+            <!-- <td><span class="badge ok">true</span></td> -->
+            <td>baseline ใช้ threshold เดียวกับทุก condition</td>
+          </tr>
+          <tr class="best">
+            <td>quality conditioned</td>
+            <td class="num">0.01</td>
+            <td class="num">0.00574307</td>
+            <td class="num">0.06233333</td>
+            <td class="num">0.93766667</td>
+            <!-- <td><span class="badge ok">true</span></td> -->
+            <td>วิธีที่เสนอ ใช้ quality bin จาก probe blur score</td>
+          </tr>
+          <tr>
+            <td>oracle</td>
+            <td class="num">0.01</td>
+            <td class="num">0.00604534</td>
+            <td class="num">0.06100000</td>
+            <td class="num">0.93900000</td>
+            <!-- <td><span class="badge ok">true</span></td> -->
+            <td>diagnostic upper reference; ไม่ใช่วิธี deploy ได้จริง</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Bootstrap 95% CI ที่ใช้สรุปความต่าง</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Quantity</th>
+            <th class="num">CI low</th>
+            <th class="num">CI high</th>
+            <th>อ่านผลอย่างไร</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>global_FMR</td>
+            <td class="num">0.00523831</td>
+            <td class="num">0.01178957</td>
+            <td>ช่วงความไม่แน่นอนของ FMR สำหรับ baseline</td>
+          </tr>
+          <tr>
+            <td>quality_conditioned_FMR</td>
+            <td class="num">0.00331442</td>
+            <td class="num">0.00852422</td>
+            <td>ช่วงความไม่แน่นอนของ FMR สำหรับวิธีที่เสนอ</td>
+          </tr>
+          <tr>
+            <td>global_FNMR</td>
+            <td class="num">0.05266405</td>
+            <td class="num">0.07729925</td>
+            <td>ช่วงความไม่แน่นอนของ FNMR สำหรับ baseline</td>
+          </tr>
+          <tr>
+            <td>quality_conditioned_FNMR</td>
+            <td class="num">0.05066012</td>
+            <td class="num">0.07559435</td>
+            <td>ช่วงความไม่แน่นอนของ FNMR สำหรับวิธีที่เสนอ</td>
+          </tr>
+          <tr class="best">
+            <td>delta_FNMR_quality_minus_global</td>
+            <td class="num">-0.00396314</td>
+            <td class="num">-0.00033001</td>
+            <td>ไม่คร่อม 0 และเป็นลบทั้งช่วง: quality-conditioned ลด FNMR เมื่อเทียบกับ global ใน protocol นี้</td>
+          </tr>
+          <tr class="best">
+            <td>delta_FMR_quality_minus_global</td>
+            <td class="num">-0.00482807</td>
+            <td class="num">-0.00072166</td>
+            <td>ไม่คร่อม 0 และเป็นลบทั้งช่วง: quality-conditioned ลด FMR เมื่อเทียบกับ global ใน protocol นี้</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>4. คำสั่งที่ใช้รันซ้ำตั้งแต่ต้น</h2>
+    <p>รันจาก repository root: <code>C:\Users\User\Documents\GitHub\Face_recog</code></p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ขั้น</th>
+            <th>คำสั่ง</th>
+            <th>สร้างไฟล์อะไร</th>
+            <th>ทำหน้าที่อะไร</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">0</td>
+            <td><pre>python -m research.pilot --self-test</pre></td>
+            <td><code>research/outputs/self_test.json</code></td>
+            <td>ตรวจ contract ของ embedder และ degradation โดยยังไม่ใช้ dataset</td>
+          </tr>
+          <tr>
+            <td class="num">1</td>
+            <td><pre>python -m research.experiment capacity</pre></td>
+            <td><code>dataset_capacity.csv</code>, <code>dataset_capacity_summary.json</code></td>
+            <td>ตรวจว่า LFW มี identities/images/pair capacity พอไหม</td>
+          </tr>
+          <tr>
+            <td class="num">2</td>
+            <td><pre>python -m research.experiment split</pre></td>
+            <td><code>dev_identities.csv</code>, <code>test_identities.csv</code>, <code>split_manifest.json</code></td>
+            <td>แบ่ง dev/test แบบ identity-disjoint</td>
+          </tr>
+          <tr>
+            <td class="num">3</td>
+            <td><pre>python -m research.experiment pairs</pre></td>
+            <td><code>dev_pairs.csv</code>, <code>test_pairs.csv</code>, <code>pair_protocol_manifest.json</code></td>
+            <td>สร้าง genuine/impostor pairs สำหรับ dev และ test</td>
+          </tr>
+          <tr>
+            <td class="num">4</td>
+            <td><pre>python -m research.experiment features-dev --providers CUDAExecutionProvider CPUExecutionProvider</pre></td>
+            <td><code>dev_image_features.csv</code>, <code>dev_embeddings.npy</code></td>
+            <td>detect, align, embed และวัด quality ของภาพใน dev</td>
+          </tr>
+          <tr>
+            <td class="num">5</td>
+            <td><pre>python -m research.experiment features-test --providers CUDAExecutionProvider CPUExecutionProvider</pre></td>
+            <td><code>test_image_features.csv</code>, <code>test_embeddings.npy</code></td>
+            <td>detect, align, embed และวัด quality ของภาพใน test</td>
+          </tr>
+          <tr>
+            <td class="num">6</td>
+            <td><pre>python -m research.experiment scores-dev
+python -m research.experiment scores-test</pre></td>
+            <td><code>dev_scores.csv</code>, <code>test_scores.csv</code></td>
+            <td>คำนวณ cosine similarity รายคู่ภาพ</td>
+          </tr>
+          <tr>
+            <td class="num">7</td>
+            <td><pre>python -m research.experiment --alpha 0.01 calibrate-global
+python -m research.experiment --alpha 0.01 calibrate-quality
+python -m research.experiment --alpha 0.01 calibrate-oracle</pre></td>
+            <td><code>global_thresholds.json</code>, <code>quality_conditioned_thresholds.json</code>, <code>oracle_thresholds.json</code></td>
+            <td>เลือก threshold จาก dev เท่านั้น</td>
+          </tr>
+          <tr>
+            <td class="num">8</td>
+            <td><pre>python -m research.experiment --alpha 0.01 lock</pre></td>
+            <td><code>experiment_lock.json</code></td>
+            <td>freeze artefacts ก่อนเปิดผล test</td>
+          </tr>
+          <tr>
+            <td class="num">9</td>
+            <td><pre>python -m research.experiment --alpha 0.01 evaluate-test</pre></td>
+            <td><code>test_metrics.csv</code>, <code>test_decisions.csv</code>, <code>evaluation_manifest.json</code></td>
+            <td>วัดผลจริงบน test set หลัง verify lock</td>
+          </tr>
+          <tr>
+            <td class="num">10</td>
+            <td><pre>python -m research.experiment --alpha 0.01 --replicates 1000 bootstrap</pre></td>
+            <td><code>bootstrap_replicates.csv</code>, <code>statistical_summary.csv</code>, <code>statistical_manifest.json</code></td>
+            <td>คำนวณ CI แบบ identity-aware bootstrap</td>
+          </tr>
+          <tr>
+            <td class="num">11</td>
+            <td><pre>python -m research.experiment validate</pre></td>
+            <td>รายงาน validation ใน terminal</td>
+            <td>ตรวจ artefacts, lock และ test suite</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>5. สถานะ validation ล่าสุด</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>รายการ</th>
+            <th>ผล</th>
+            <th>ความหมาย</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>artefacts_missing</td>
+            <td><span class="badge ok">[]</span></td>
+            <td>ไฟล์จำเป็นครบทุกไฟล์</td>
+          </tr>
+          <tr>
+            <td>experiment lock</td>
+            <td><span class="badge ok">verified true</span></td>
+            <td>ไฟล์ที่ล็อกไว้ยัง byte-identical</td>
+          </tr>
+          <tr>
+            <td>files_verified</td>
+            <td>10</td>
+            <td>จำนวน artefacts ที่ lock ตรวจสอบ</td>
+          </tr>
+          <tr>
+            <td>pytest</td>
+            <td><span class="badge ok">147 passed</span></td>
+            <td>test suite ของ research ผ่าน</td>
+          </tr>
+          <tr>
+            <td>ข้อควรระวัง</td>
+            <td><span class="badge warn">ยังต้องตรวจ licence</span></td>
+            <td>model weights licence และ training-data restrictions ยังต้องยืนยันจาก upstream ก่อนใช้ใน thesis/paper อย่างเป็นทางการ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>6. ประโยคสรุปที่เขียนได้อย่างระมัดระวัง</h2>
+    <p>
+      At alpha = 0.01 on the identity-disjoint LFW test split under the controlled clean/low-resolution protocol,
+      the quality-conditioned threshold strategy achieved lower observed FMR and FNMR than the global threshold strategy.
+      The identity-aware bootstrap confidence intervals for both delta FMR and delta FNMR did not include zero.
+    </p>
+    <p class="small">
+      ห้ามขยายความว่าเป็นผลแทนกล้องจริง ประชากรจริง หรือ production deployment จนกว่าจะมี dataset/protocol เสริมและยืนยัน licence/provenance ครบ.
+    </p>
+  </section>
+</main>
+</body>
+</html>

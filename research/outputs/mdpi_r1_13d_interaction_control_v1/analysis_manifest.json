@@ -1,0 +1,13 @@
+{
+  "analysis_id": "mdpi_r1_13d_interaction_control_v1",
+  "completed_utc": "2026-11-23T15:03:13.896935+00:00",
+  "protocol_lock_sha256": "34ff6297711401cb0fb7f7188efd7949a16da606839a6f8fd74af0701b20d841",
+  "outputs": [
+    "frozen_thresholds.csv",
+    "metrics.csv",
+    "paired_contrasts.csv",
+    "pair_predictions.csv",
+    "REPORT.md"
+  ],
+  "input_hashes_unchanged": true
+}

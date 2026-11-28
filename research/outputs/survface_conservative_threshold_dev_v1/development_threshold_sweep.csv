@@ -1,0 +1,7 @@
+alpha_target,method,selected_threshold,calibration_FMR,calibration_TAR,false_matches,genuine_trials,impostor_trials,fit_identity_count,calibration_identity_count,identity_overlap
+0.01,global_cosine,0.525594055653,0.0098,0.11533333333333329,49,1500,5000,600,600,0
+0.01,quality_aware_metric_adapter,0.859351550486,0.01,0.12,50,1500,5000,600,600,0
+0.005,global_cosine,0.592734336853,0.0048,0.06399999999999995,24,1500,5000,600,600,0
+0.005,quality_aware_metric_adapter,0.902681002966,0.005,0.07133333333333336,25,1500,5000,600,600,0
+0.0025,global_cosine,0.635286688805,0.0024,0.04066666666666663,12,1500,5000,600,600,0
+0.0025,quality_aware_metric_adapter,0.923671202264,0.0024,0.048666666666666636,12,1500,5000,600,600,0

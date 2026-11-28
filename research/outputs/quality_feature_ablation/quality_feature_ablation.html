@@ -1,0 +1,32 @@
+<!doctype html><meta charset='utf-8'><title>Quality Feature Ablation</title>
+<style>body{font-family:Arial,sans-serif;margin:28px;line-height:1.45;color:#13202e}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}th,td{border:1px solid #ccd3dc;padding:8px;text-align:left}th{background:#eaf1f8}.pass{color:#0a7a2f;font-weight:700}.fail{color:#b42318;font-weight:700}.note{color:#52606d}</style>
+<h1>Quality Feature Ablation</h1>
+<p>Each row retrains the adapter with a different feature family, then fits constrained selective thresholds on development data only.</p>
+<h2>survface_experiment</h2>
+<table><thead><tr><th>Ablation</th><th>Target coverage</th><th>Actual coverage</th><th>FMR</th><th>FNMR</th><th>TAR</th><th>Inconclusive</th><th>คุม FMR≤1%</th></tr></thead><tbody>
+<tr><td>score_only</td><td>20.00%</td><td>18.82%</td><td>0.73%</td><td>5.81%</td><td>9.76%</td><td>81.18%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_only</td><td>100.00%</td><td>100.00%</td><td>0.73%</td><td>90.24%</td><td>9.76%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_pair_stats</td><td>20.00%</td><td>19.27%</td><td>0.81%</td><td>5.79%</td><td>10.32%</td><td>80.73%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_pair_stats</td><td>100.00%</td><td>100.00%</td><td>0.81%</td><td>89.68%</td><td>10.32%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_quality</td><td>20.00%</td><td>19.46%</td><td>0.85%</td><td>5.81%</td><td>10.94%</td><td>80.54%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_quality</td><td>100.00%</td><td>100.00%</td><td>0.85%</td><td>89.06%</td><td>10.94%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_pair_quality_no_interactions</td><td>20.00%</td><td>19.57%</td><td>0.86%</td><td>5.64%</td><td>11.15%</td><td>80.43%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_pair_quality_no_interactions</td><td>100.00%</td><td>100.00%</td><td>0.86%</td><td>88.85%</td><td>11.15%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>all_quality_aware</td><td>20.00%</td><td>19.45%</td><td>0.79%</td><td>5.58%</td><td>10.90%</td><td>80.55%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>all_quality_aware</td><td>100.00%</td><td>100.00%</td><td>0.79%</td><td>89.10%</td><td>10.90%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_blur_only</td><td>20.00%</td><td>18.98%</td><td>0.81%</td><td>5.73%</td><td>9.96%</td><td>81.02%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_blur_only</td><td>100.00%</td><td>100.00%</td><td>0.81%</td><td>90.04%</td><td>9.96%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_brightness_only</td><td>20.00%</td><td>19.58%</td><td>0.88%</td><td>5.90%</td><td>10.98%</td><td>80.42%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_brightness_only</td><td>100.00%</td><td>100.00%</td><td>0.88%</td><td>89.02%</td><td>10.98%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_contrast_only</td><td>20.00%</td><td>18.93%</td><td>0.83%</td><td>5.73%</td><td>9.96%</td><td>81.07%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_contrast_only</td><td>100.00%</td><td>100.00%</td><td>0.83%</td><td>90.04%</td><td>9.96%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_face_area_only</td><td>20.00%</td><td>18.82%</td><td>0.73%</td><td>5.81%</td><td>9.76%</td><td>81.18%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_face_area_only</td><td>100.00%</td><td>100.00%</td><td>0.73%</td><td>90.24%</td><td>9.76%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_det_score_only</td><td>20.00%</td><td>18.82%</td><td>0.73%</td><td>5.81%</td><td>9.76%</td><td>81.18%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_det_score_only</td><td>100.00%</td><td>100.00%</td><td>0.73%</td><td>90.24%</td><td>9.76%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>all_quality_aware_minus_brightness</td><td>20.00%</td><td>19.15%</td><td>0.75%</td><td>5.68%</td><td>10.43%</td><td>80.85%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>all_quality_aware_minus_brightness</td><td>100.00%</td><td>100.00%</td><td>0.75%</td><td>89.57%</td><td>10.43%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_quality_minus_brightness</td><td>20.00%</td><td>18.97%</td><td>0.81%</td><td>5.70%</td><td>9.94%</td><td>81.03%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>score_plus_quality_minus_brightness</td><td>100.00%</td><td>100.00%</td><td>0.81%</td><td>90.06%</td><td>9.94%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+</tbody></table>
+<p class=note>Use this as supplementary evidence for the phrase quality-aware. The main result should still report the full method.</p>

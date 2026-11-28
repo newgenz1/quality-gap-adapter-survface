@@ -1,0 +1,29 @@
+{
+  "strategy": "oracle",
+  "status": "DIAGNOSTIC UPPER-REFERENCE BASELINE - NOT DEPLOYABLE. Uses the ground-truth degradation condition, which is unavailable at inference time.",
+  "uses_condition_label": true,
+  "conditions": [
+    "clean"
+  ],
+  "calibration_data_sha256": "e1abdaa4b09d52437cecb1644007cc13785aaf5b115dfe832b763fd1da3297d0",
+  "per_alpha": {
+    "0.01": {
+      "clean": {
+        "alpha": 0.01,
+        "selected_threshold": 0.525594055653,
+        "development_FMR": 0.0098,
+        "development_FNMR": 0.8846666666666667,
+        "development_TAR": 0.11533333333333329,
+        "genuine_trials": 1500,
+        "impostor_trials": 5000,
+        "false_matches": 49,
+        "false_non_matches": 1327,
+        "candidate_count": 6501,
+        "tie_rule": "among thresholds achieving the minimum feasible FNMR, choose the HIGHEST threshold (conservative: fewer accepts, never more)",
+        "failure_policy": "end_to_end: unprocessed genuine counts as false non-match; impostor failures excluded from the impostor denominator and reported separately",
+        "reject_all_threshold": 1.0000000000000002,
+        "is_reject_all": false
+      }
+    }
+  }
+}

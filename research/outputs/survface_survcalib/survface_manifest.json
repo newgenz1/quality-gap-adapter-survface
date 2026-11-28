@@ -1,0 +1,69 @@
+{
+  "code_version": "survface_prepare.py/1.0.0",
+  "created_utc": "2026-07-28T12:20:26.651304+00:00",
+  "benchmark": {
+    "name": "QMUL-SurvFace (Surveillance Face Recognition Challenge)",
+    "citation": "Cheng, Z., Zhu, X., Gong, S. Surveillance Face Recognition Challenge. arXiv:1804.09691, 2018.",
+    "project_url": "https://qmul-survface.github.io/",
+    "protocol_url": "https://qmul-survface.github.io/protocols.html",
+    "licence": "academic research purposes only",
+    "degradation": "NATIVE low resolution from real CCTV (~24x20 px average); NOT synthesised by down-sampling",
+    "role_in_this_study": "independent TEST benchmark only; thresholds are never calibrated on SurvFace"
+  },
+  "source_assets": {
+    "root": "/sessions/admiring-lucid-hopper/mnt/Face_recog/research/raw/survface/QMUL-SurvFace-v1.zip",
+    "kind": "zip",
+    "archive_sha256": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+    "positive_table": "QMUL-SurvFace/Face_Verification_Test_Set/positive_pairs_names.mat",
+    "negative_table": "QMUL-SurvFace/Face_Verification_Test_Set/negative_pairs_names.mat"
+  },
+  "seed": 20260727,
+  "orientation_rule": "upstream QMUL-SurvFace pair order preserved (img1=reference, img2=probe); NOT re-randomised",
+  "build_report": {
+    "positive_rows": 5320,
+    "negative_rows": 5320,
+    "pairs_built": 10639,
+    "genuine": 5320,
+    "impostor": 5319,
+    "unique_images": 9913,
+    "identities": 4863,
+    "duplicate_pairs_skipped": 1,
+    "cross_list_contradictions": 0,
+    "label_identity_conflicts": 0,
+    "label_identity_conflict_examples": [],
+    "identity_pattern": "^(?P<identity>\\d+)",
+    "image_scope": "Face_Verification_Test_Set/verification_images/",
+    "images_in_scope": 10051
+  },
+  "validation": {
+    "split": "test",
+    "pairs": 10639,
+    "genuine": 5320,
+    "impostor": 5319,
+    "unique_keys": 10639,
+    "validated": true
+  },
+  "alpha_feasibility": {
+    "impostor_trials": 5319,
+    "smallest_non_zero_observable_FMR": 0.00018800526414739614,
+    "targets": {
+      "0.01": {
+        "recommended_min_impostor_trials": 1000,
+        "available": true,
+        "reason": ""
+      },
+      "0.001": {
+        "recommended_min_impostor_trials": 10000,
+        "available": false,
+        "reason": "only 5319 impostor trials; 10000 recommended so that alpha=0.001 is estimable rather than resolved by a handful of trials"
+      }
+    }
+  },
+  "conditions_note": "SurvFace images are already natively low-resolution. Do NOT apply this project's synthetic degradation: run features/scores with --clean-only.",
+  "identity_note": "Identities are parsed from filenames purely to give the identity-aware bootstrap its clusters. The genuine/impostor label always comes from the official matched/unmatched list, never from the filenames.",
+  "outputs": [
+    "test_pairs.csv",
+    "test_identities.csv",
+    "survface_manifest.json"
+  ]
+}

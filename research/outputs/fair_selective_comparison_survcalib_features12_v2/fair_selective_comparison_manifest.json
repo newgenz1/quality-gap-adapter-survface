@@ -1,0 +1,31 @@
+{
+  "code_version": "fair_selective_comparison.py/1.1.0",
+  "generated_utc": "2026-10-25T04:44:05.769401+00:00",
+  "metric_decisions": "research\\outputs\\metric_adapter_survcalib_features12_v2\\metric_adapter_decisions.csv",
+  "target_dirs": [
+    "main_experiment",
+    "xqlfw_experiment",
+    "survface_experiment"
+  ],
+  "baseline_dirs": {
+    "main_experiment": "lfw_survcalib",
+    "xqlfw_experiment": "xqlfw_survcalib",
+    "survface_experiment": "survface_survcalib"
+  },
+  "coverage_levels": [
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "alpha": 0.01,
+  "primary_metric_scope": "operational_all",
+  "appendix_metric_scope": "decided_conditional",
+  "selection_rule": "top absolute margin from each method's frozen threshold; labels not used for selection",
+  "outputs": [
+    "fair_selective_comparison.csv",
+    "fair_selective_comparison.html",
+    "fair_selective_comparison_manifest.json"
+  ]
+}

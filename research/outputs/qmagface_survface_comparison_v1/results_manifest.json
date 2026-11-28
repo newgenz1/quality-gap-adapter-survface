@@ -1,0 +1,50 @@
+{
+  "completed_utc": "2026-10-28T09:06:19.016084+00:00",
+  "protocol_lock_sha256_at_evaluation": "53e3cd2918db5279d3b1b8b9521095f05ae696bd468d6c5dbf181380359d5914",
+  "threshold_lock_sha256": "bb0b344d9624864978f1a5e3b701c56240080e418c6d212b31a94133e0ee303d",
+  "test_pair_count": 6500,
+  "test_identity_count": 600,
+  "method_order": [
+    "buffalo_l_global_cosine",
+    "buffalo_l_pair_mean_adapter",
+    "buffalo_l_quality_gap_adapter",
+    "magface50_cosine",
+    "qmagface50"
+  ],
+  "targets": [
+    0.01,
+    0.005
+  ],
+  "primary_comparison": "buffalo_l_quality_gap_adapter minus qmagface50 at development-FMR target 0.01",
+  "bootstrap": {
+    "method": "identity-cluster resampling; genuine weight by identity multiplicity; impostor weight by endpoint multiplicity product",
+    "replicates": 5000,
+    "seed": 20261102
+  },
+  "inputs_sha256": {
+    "research\\outputs\\qmagface_survface_comparison_v1\\protocol_lock.json": "53e3cd2918db5279d3b1b8b9521095f05ae696bd468d6c5dbf181380359d5914",
+    "research\\outputs\\qmagface_survface_comparison_v1\\frozen_thresholds.csv": "79e5e3e5b305e88b97bc6e8cb75331f88e57da82d87df00b2977f106dfebfa9c",
+    "research\\outputs\\qmagface_survface_comparison_v1\\threshold_lock.json": "bb0b344d9624864978f1a5e3b701c56240080e418c6d212b31a94133e0ee303d",
+    "research\\outputs\\qmagface_survface_comparison_v1\\test_identities.csv": "17af7e938d9d88d017d3283929e6090982dd9118d4382ca6e4fd58ddd94fc11f",
+    "research\\outputs\\qmagface_survface_comparison_v1\\test_images.csv": "48a01c528ae6a8d77016a8fd74891c7c1027939fe7e6b45e5bdc762e86f53e1e",
+    "research\\outputs\\qmagface_survface_comparison_v1\\test_pairs.csv": "6a435c9d33fab3bd22e5f90a28fa89c1d3f5024fab68b3f2e897a6040ce3fbac",
+    "research\\outputs\\qmagface_survface_comparison_v1\\test_scores.csv": "9f5802af7e89eaf1bab96bc8f31d257c9f965561c9681d34d89669b145e6dea2",
+    "research\\outputs\\qmagface_survface_comparison_v1\\test_image_features.csv": "a943b21d9d7c1c17d4df05bdb1e0448ae916b9d25bbdf2510c5e89979c38fd02",
+    "research\\outputs\\qmagface_survface_comparison_v1\\test_embeddings.npy": "e591665a2dc5dcc32114bdfa454dbdf49f847ff2bd5e3b8829537e672a6ae332",
+    "research\\outputs\\qmagface_survface_comparison_v1\\test_scores_manifest.json": "49f7a2a19289f77a7ce159604c5206a145d98ec786a5377e5be465bad3524f4f",
+    "research\\outputs\\qmagface_survface_comparison_v1\\test_magface\\extract_manifest.json": "00378fc8d02a5930bb3c2fe563819a6a4c83b3021692b9ee39a82076a40ef714",
+    "research\\outputs\\qmagface_survface_comparison_v1\\test_magface\\magface_image_features.csv": "5c459e393c1bc338cfeaae40ada152fd619cc780c889110feee3cc9b7e4d3a7b",
+    "research\\outputs\\qmagface_survface_comparison_v1\\test_magface\\magface_embeddings.npy": "acff4358b5a0d8a959ee45dd1569b3c59c16662a2681a723d6f7093dc2b10168",
+    "research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+    "research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98",
+    "research\\qmagface_extract_embeddings.py": "9f999ae8cb1b33968b05846b074dc55266da40bd3005eb96a264d739b847ce34",
+    "research\\analyze_qmagface_survface_comparison.py": "515e073ddeb180d0d9aae639ca283f0b3650b706923d29bdac16d96ee51f346b"
+  },
+  "outputs_sha256": {
+    "head_to_head_metrics.csv": "b6868b3233855264e4b21774f4e7144fa3b797f59be33246f37b7d943febfbcd",
+    "paired_comparisons.csv": "836a183b82ad02dae1f60db712950b1865a8195332fabad496fa86daf33089fe",
+    "pair_predictions.csv": "96a1d5f7ae5e62d3105e6610d1cd9b8957e0744f6b5b97675d6610af8e106fbf",
+    "REPORT.md": "0cd8b2e3360bd3a2a4f633bb57cee28a03efe805ee59b2790c9b08b23f0da035",
+    "RESULTS_SUMMARY.md": "d1cbcbdc1ded5dd60c90309066bfc4a9b8b257c84e40f8856b77dee7678ab378"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "code_version": "fair_selective_comparison.py/1.1.0",
+  "generated_utc": "2026-10-25T05:15:38.482507+00:00",
+  "metric_decisions": "research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_decisions.csv",
+  "target_dirs": [
+    "main_experiment",
+    "xqlfw_experiment",
+    "survface_experiment"
+  ],
+  "baseline_dirs": {
+    "main_experiment": "survface_holdout_adapter_split_v1/baselines/main_experiment",
+    "xqlfw_experiment": "survface_holdout_adapter_split_v1/baselines/xqlfw_experiment",
+    "survface_experiment": "survface_holdout_adapter_split_v1/baselines/survface_experiment"
+  },
+  "coverage_levels": [
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "alpha": 0.01,
+  "primary_metric_scope": "operational_all",
+  "appendix_metric_scope": "decided_conditional",
+  "selection_rule": "top absolute margin from each method's frozen threshold; labels not used for selection",
+  "outputs": [
+    "fair_selective_comparison.csv",
+    "fair_selective_comparison.html",
+    "fair_selective_comparison_manifest.json"
+  ]
+}

@@ -1,0 +1,19 @@
+strategy,alpha,condition,evaluation_mode,observed_FMR,observed_FNMR,observed_TAR,false_matches,false_non_matches,genuine_trials,impostor_trials,processing_failures_genuine,processing_failures_impostor,meets_alpha_on_test,threshold_source
+global,0.01,clean,recognition_only,0.0,0.20389001,0.79610999,0,304,1491,4965,9,35,True,global_thresholds.json
+global,0.01,clean,end_to_end,0.0,0.20866667,0.79133333,0,313,1500,4965,9,35,True,global_thresholds.json
+global,0.01,low_resolution_32px_area-linear,recognition_only,0.0,0.98925453,0.01074547,0,1473,1489,4960,11,40,True,global_thresholds.json
+global,0.01,low_resolution_32px_area-linear,end_to_end,0.0,0.98933333,0.01066667,0,1484,1500,4960,11,40,True,global_thresholds.json
+global,0.01,POOLED,recognition_only,0.0,0.59630872,0.40369128,0,1777,2980,9925,20,75,True,global_thresholds.json
+global,0.01,POOLED,end_to_end,0.0,0.599,0.401,0,1797,3000,9925,20,75,True,global_thresholds.json
+quality_conditioned,0.01,clean,recognition_only,0.0,0.21596244,0.78403756,0,322,1491,4965,9,35,True,quality_conditioned_thresholds.json
+quality_conditioned,0.01,clean,end_to_end,0.0,0.22066667,0.77933333,0,331,1500,4965,9,35,True,quality_conditioned_thresholds.json
+quality_conditioned,0.01,low_resolution_32px_area-linear,recognition_only,0.0,0.98992612,0.01007388,0,1474,1489,4960,11,40,True,quality_conditioned_thresholds.json
+quality_conditioned,0.01,low_resolution_32px_area-linear,end_to_end,0.0,0.99,0.01,0,1485,1500,4960,11,40,True,quality_conditioned_thresholds.json
+quality_conditioned,0.01,POOLED,recognition_only,0.0,0.60268456,0.39731544,0,1796,2980,9925,20,75,True,quality_conditioned_thresholds.json
+quality_conditioned,0.01,POOLED,end_to_end,0.0,0.60533333,0.39466667,0,1816,3000,9925,20,75,True,quality_conditioned_thresholds.json
+oracle,0.01,clean,recognition_only,0.0,0.20389001,0.79610999,0,304,1491,4965,9,35,True,"oracle_thresholds.json (DIAGNOSTIC, NOT DEPLOYABLE)"
+oracle,0.01,clean,end_to_end,0.0,0.20866667,0.79133333,0,313,1500,4965,9,35,True,"oracle_thresholds.json (DIAGNOSTIC, NOT DEPLOYABLE)"
+oracle,0.01,low_resolution_32px_area-linear,recognition_only,0.0,0.98925453,0.01074547,0,1473,1489,4960,11,40,True,"oracle_thresholds.json (DIAGNOSTIC, NOT DEPLOYABLE)"
+oracle,0.01,low_resolution_32px_area-linear,end_to_end,0.0,0.98933333,0.01066667,0,1484,1500,4960,11,40,True,"oracle_thresholds.json (DIAGNOSTIC, NOT DEPLOYABLE)"
+oracle,0.01,POOLED,recognition_only,0.0,0.59630872,0.40369128,0,1777,2980,9925,20,75,True,"oracle_thresholds.json (DIAGNOSTIC, NOT DEPLOYABLE)"
+oracle,0.01,POOLED,end_to_end,0.0,0.599,0.401,0,1797,3000,9925,20,75,True,"oracle_thresholds.json (DIAGNOSTIC, NOT DEPLOYABLE)"

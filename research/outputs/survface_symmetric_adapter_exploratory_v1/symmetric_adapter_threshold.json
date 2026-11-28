@@ -1,0 +1,7 @@
+{
+  "development_fmr_target": 0.005,
+  "selected_threshold": 0.901533016235,
+  "calibration_fmr": 0.005,
+  "calibration_tAR": 0.07733333333333337,
+  "threshold_policy": "maximize development TAR subject to development FMR <= target"
+}

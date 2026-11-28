@@ -1,0 +1,11 @@
+method,target_development_FMR,score_threshold,calibration_FMR,calibration_TAR,false_matches,impostor_pairs,false_non_matches,genuine_pairs,decision_rule,calibration_source
+buffalo_l_global_cosine,0.01,0.525594055653,0.0098,0.11533333333333329,49,5000,1327,1500,accept same identity iff score >= score_threshold,survface_calib/test identity-held-out threshold calibration partition
+buffalo_l_global_cosine,0.005,0.592734336853,0.0048,0.06399999999999995,24,5000,1404,1500,accept same identity iff score >= score_threshold,survface_calib/test identity-held-out threshold calibration partition
+buffalo_l_pair_mean_adapter,0.01,0.861617560528,0.0098,0.1246666666666667,49,5000,1313,1500,accept same identity iff score >= score_threshold,survface_calib/test identity-held-out threshold calibration partition
+buffalo_l_pair_mean_adapter,0.005,0.901533016235,0.005,0.07733333333333337,25,5000,1384,1500,accept same identity iff score >= score_threshold,survface_calib/test identity-held-out threshold calibration partition
+buffalo_l_quality_gap_adapter,0.01,0.874851233979,0.0098,0.18666666666666665,49,5000,1220,1500,accept same identity iff score >= score_threshold,survface_calib/test identity-held-out threshold calibration partition
+buffalo_l_quality_gap_adapter,0.005,0.903962563763,0.005,0.1293333333333333,25,5000,1306,1500,accept same identity iff score >= score_threshold,survface_calib/test identity-held-out threshold calibration partition
+magface50_cosine,0.01,0.702353783327,0.01,0.05733333333333335,50,5000,1414,1500,accept same identity iff score >= score_threshold,survface_calib/test identity-held-out threshold calibration partition
+magface50_cosine,0.005,0.723810368158,0.0048,0.03600000000000003,24,5000,1446,1500,accept same identity iff score >= score_threshold,survface_calib/test identity-held-out threshold calibration partition
+qmagface50,0.01,0.702353783327,0.01,0.05733333333333335,50,5000,1414,1500,accept same identity iff score >= score_threshold,survface_calib/test identity-held-out threshold calibration partition
+qmagface50,0.005,0.723810368158,0.0048,0.03600000000000003,24,5000,1446,1500,accept same identity iff score >= score_threshold,survface_calib/test identity-held-out threshold calibration partition

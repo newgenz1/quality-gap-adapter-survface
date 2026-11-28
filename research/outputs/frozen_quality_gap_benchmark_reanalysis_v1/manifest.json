@@ -1,0 +1,10 @@
+{
+  "analysis_id": "frozen_quality_gap_benchmark_reanalysis_v1",
+  "completed_utc": "2026-10-28T02:26:21.896226+00:00",
+  "protocol": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\frozen_quality_gap_benchmark_reanalysis_v1\\protocol_lock.json",
+  "metrics": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\frozen_quality_gap_benchmark_reanalysis_v1\\benchmark_metrics.csv",
+  "contrasts": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\frozen_quality_gap_benchmark_reanalysis_v1\\paired_TAR_contrasts.csv",
+  "pair_predictions": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\frozen_quality_gap_benchmark_reanalysis_v1\\pair_predictions.csv",
+  "report": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\frozen_quality_gap_benchmark_reanalysis_v1\\REPORT.md",
+  "status": "completed retrospective analysis; prior artifacts preserved"
+}

@@ -1,0 +1,41 @@
+<!doctype html><meta charset='utf-8'><title>Metric Adapter Report</title>
+<style>body{font-family:Arial,sans-serif;margin:28px;line-height:1.45;color:#13202e}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #ccd3dc;padding:8px;text-align:left}th{background:#eaf1f8}.pass{color:#0a7a2f;font-weight:700}.fail{color:#b42318;font-weight:700}.note{color:#52606d}</style>
+<h1>Method 4: Quality-Aware Metric Adapter</h1>
+<p>ผลนี้เป็น add-on experiment จาก embedding คู่ภาพ + คุณภาพภาพ probe อ่าน artefacts เดิมแบบ read-only และเขียนผลแยกจาก baseline</p>
+<table><thead><tr><th>Dataset</th><th>Method</th><th>FMR</th><th>FNMR</th><th>Coverage</th><th>Inconclusive</th><th>คุม FMR≤1%</th><th>หมายเหตุ</th></tr></thead><tbody>
+<tr><td>main_experiment</td><td>global</td><td>0.83%</td><td>6.43%</td><td>100.00%</td><td>0.00%</td><td class=pass>ผ่าน</td><td class=note>locked baseline</td></tr>
+<tr><td>main_experiment</td><td>quality_conditioned</td><td>0.57%</td><td>6.23%</td><td>100.00%</td><td>0.00%</td><td class=pass>ผ่าน</td><td class=note>locked baseline</td></tr>
+<tr><td>main_experiment</td><td>oracle</td><td>0.60%</td><td>6.10%</td><td>100.00%</td><td>0.00%</td><td class=pass>ผ่าน</td><td class=note>locked baseline</td></tr>
+<tr><td>xqlfw_experiment</td><td>global</td><td>1.49%</td><td>17.43%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>locked baseline</td></tr>
+<tr><td>xqlfw_experiment</td><td>quality_conditioned</td><td>1.45%</td><td>19.20%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>locked baseline</td></tr>
+<tr><td>xqlfw_experiment</td><td>oracle</td><td>1.05%</td><td>19.60%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>locked baseline</td></tr>
+<tr><td>survface_experiment</td><td>global</td><td>44.76%</td><td>22.05%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>locked baseline</td></tr>
+<tr><td>survface_experiment</td><td>quality_conditioned</td><td>34.12%</td><td>30.08%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>locked baseline</td></tr>
+<tr><td>survface_experiment</td><td>oracle</td><td>40.14%</td><td>25.13%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>locked baseline</td></tr>
+<tr><td>main_experiment</td><td>metric_adapter</td><td>0.00%</td><td>57.60%</td><td>100.00%</td><td>0.00%</td><td class=pass>ผ่าน</td><td class=note>forced decision from adapted embedding-quality probability</td></tr>
+<tr><td>main_experiment</td><td>metric_selective</td><td>0.00%</td><td>1.23%</td><td>27.35%</td><td>72.65%</td><td class=pass>ผ่าน</td><td class=note>selective method; inconclusive is a non-decision and must be read with coverage</td></tr>
+<tr><td>xqlfw_experiment</td><td>metric_adapter</td><td>0.00%</td><td>84.17%</td><td>100.00%</td><td>0.00%</td><td class=pass>ผ่าน</td><td class=note>forced decision from adapted embedding-quality probability</td></tr>
+<tr><td>xqlfw_experiment</td><td>metric_selective</td><td>0.00%</td><td>1.20%</td><td>18.48%</td><td>81.52%</td><td class=pass>ผ่าน</td><td class=note>selective method; inconclusive is a non-decision and must be read with coverage</td></tr>
+<tr><td>survface_experiment</td><td>metric_adapter</td><td>0.81%</td><td>89.06%</td><td>100.00%</td><td>0.00%</td><td class=pass>ผ่าน</td><td class=note>forced decision from adapted embedding-quality probability</td></tr>
+<tr><td>survface_experiment</td><td>metric_selective</td><td>0.81%</td><td>4.55%</td><td>17.41%</td><td>82.59%</td><td class=pass>ผ่าน</td><td class=note>selective method; inconclusive is a non-decision and must be read with coverage</td></tr>
+</tbody></table>
+<p class=note>metric_selective ต้องอ่านคู่กับ coverage เพราะบางคู่ถูกส่งเป็น inconclusive</p>
+<h2>Coverage-Controlled Sweep</h2>
+<p>ตารางนี้ใช้ threshold เดียวกัน แต่เปลี่ยนระดับ coverage เพื่อวัด trade-off ระหว่าง error กับจำนวนคู่ที่ระบบยอมตัดสินใจ</p>
+<table><thead><tr><th>Dataset</th><th>Target coverage</th><th>Actual coverage</th><th>FMR</th><th>FNMR</th><th>Inconclusive</th><th>คุม FMR≤1%</th></tr></thead><tbody>
+<tr><td>main_experiment</td><td>20.00%</td><td>29.12%</td><td>0.00%</td><td>1.63%</td><td>70.88%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>main_experiment</td><td>40.00%</td><td>63.54%</td><td>0.00%</td><td>3.30%</td><td>36.46%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>main_experiment</td><td>60.00%</td><td>77.19%</td><td>0.00%</td><td>5.67%</td><td>22.81%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>main_experiment</td><td>80.00%</td><td>81.24%</td><td>0.00%</td><td>19.17%</td><td>18.76%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>main_experiment</td><td>100.00%</td><td>100.00%</td><td>0.00%</td><td>57.60%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>20.00%</td><td>18.16%</td><td>0.00%</td><td>2.17%</td><td>81.84%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>40.00%</td><td>41.83%</td><td>0.00%</td><td>7.07%</td><td>58.17%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>60.00%</td><td>56.81%</td><td>0.00%</td><td>16.53%</td><td>43.19%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>80.00%</td><td>67.70%</td><td>0.00%</td><td>35.97%</td><td>32.30%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>100.00%</td><td>100.00%</td><td>0.00%</td><td>84.17%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>20.00%</td><td>16.59%</td><td>0.00%</td><td>7.67%</td><td>83.41%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>40.00%</td><td>33.72%</td><td>0.00%</td><td>18.36%</td><td>66.28%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>60.00%</td><td>51.54%</td><td>0.00%</td><td>33.27%</td><td>48.46%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>80.00%</td><td>71.84%</td><td>0.00%</td><td>55.64%</td><td>28.16%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>100.00%</td><td>100.00%</td><td>0.81%</td><td>89.06%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+</tbody></table>

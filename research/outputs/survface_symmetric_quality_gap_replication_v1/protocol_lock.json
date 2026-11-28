@@ -1,0 +1,101 @@
+{
+  "experiment_id": "survface_symmetric_quality_gap_replication_v1",
+  "created_utc": "2026-10-28T02:35:10.281376+00:00",
+  "status": "second score-blind identity-disjoint post-selection replication; not yet processed or scored",
+  "research_scope": "1:1 face verification; existing QMUL-SurvFace training_set; frozen backbone and adapters",
+  "selection_history": "The candidate was selected after exploratory evaluation on previous SurvFace identity cohorts and existing benchmark outcomes. This cohort tests replication of that frozen candidate; study-wide selection remains retrospective.",
+  "source": "unused identities from the existing QMUL-SurvFace training_set; no added dataset",
+  "archive_sha256": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+  "selection": {
+    "seed": 20261105,
+    "identity_count": 600,
+    "rule": "sample 179 identities with exactly two source images and 421 with at least three; cap four images per identity; use identity IDs and image counts only",
+    "eligible_remaining": {
+      "total": 2319,
+      "exactly_2_images": 688,
+      "at_least_3_images": 1631
+    },
+    "identity_sha256": "d48b813f93a8ba310e31ab502d968e64dee571e12cce5688791ebd0e6a6236a5",
+    "overlap_counts": {
+      "adapter_fit": 0,
+      "threshold_calibration": 0,
+      "official_test": 0,
+      "first_internal_validation": 0,
+      "feature_ablation_validation": 0,
+      "quality_gap_validation": 0
+    }
+  },
+  "pair_protocol": {
+    "seed": 20261106,
+    "genuine_pairs": 1500,
+    "impostor_pairs": 5000,
+    "max_genuine_pairs_per_identity": 4,
+    "max_impostor_pairs_per_identity_pair": 1,
+    "report": {
+      "split": "test",
+      "pairs": 6500,
+      "genuine": 1500,
+      "impostor": 5000,
+      "unique_keys": 6500,
+      "validated": true
+    }
+  },
+  "feature_pipeline": {
+    "condition": "native SurvFace low-resolution crops",
+    "detection_alignment": "none; resize supplied face crop to 112x112",
+    "backbone": "frozen buffalo_l/w600k_r50.onnx"
+  },
+  "frozen_thresholds": {
+    "global_cosine": 0.592734336853,
+    "original_adapter": 0.902681002966,
+    "symmetric_pair_mean": 0.901533016235,
+    "symmetric_mean_plus_gap": 0.903962563763
+  },
+  "threshold_source": "existing identity-disjoint SurvFace development calibration partition; no threshold selection on replication identities",
+  "development_fmr_target": 0.005,
+  "primary_comparison": "symmetric mean-plus-gap adapter minus symmetric pair-mean adapter TAR at the frozen 0.50% development-FMR candidate operating point",
+  "success_rule": {
+    "fmr": "quality-gap adapter point FMR <= 1.00% and one-sided 95% identity-cluster bootstrap upper bound <= 1.00%",
+    "incremental_benefit": "lower bound of paired two-sided 95% identity-cluster bootstrap CI for TAR difference versus symmetric pair-mean adapter is > 0"
+  },
+  "uncertainty": {
+    "method": "identity-cluster bootstrap; impostor pair weight is product of endpoint identity weights",
+    "replicates": 5000,
+    "seed": 20261107,
+    "tar_and_delta_ci": "two-sided 95% percentile interval",
+    "fmr_upper_bound": "one-sided 95th percentile"
+  },
+  "processing_failure_policy": "failed genuine attempts count as non-accepts; failed impostor attempts are excluded from FMR denominator and reported",
+  "frozen_model_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_model.json": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98"
+  },
+  "frozen_threshold_file_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_threshold.json": "2f6744a6cc07fb0aeabc4d85c4cd9e8997feb56e4bbec5ffa33e53b3302fac9e",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_threshold.json": "6aaf14ff40db753c9e033420ba72f6c5920d6c33d95fa935d1a8a61ac11f6b9e"
+  },
+  "source_input_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\raw\\survface\\QMUL-SurvFace-v1.zip": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\dev_identities.csv": "5a2a3dfaf7c187bcb0af9c250759da10e7a6065de823a794ca00ceb5bcd45c68",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\test_identities.csv": "48a7f54b484f0fecaa31d8e28476734d3912ae839755f763a9f63aaf81df82a9",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_pairs.csv": "1775e440107c3c1c0fb58683db26180b10c593f174adb0dd0b439f6f3ddd01e9",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_threshold.json": "6aaf14ff40db753c9e033420ba72f6c5920d6c33d95fa935d1a8a61ac11f6b9e",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_threshold.json": "2f6744a6cc07fb0aeabc4d85c4cd9e8997feb56e4bbec5ffa33e53b3302fac9e",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_model.json": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\protocol_lock.json": "6e550d54c959b7bad0c4c23e21e22fd65569888799c77d57a377dc60bfea040e",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_identities.csv": "ec66d47f5267fc7e4ca1254c07d5cb6b69f00156632b32d912c50cbac957323c",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_identity_validation_v1\\test_identities.csv": "f7c7f5655d8c2023af71d446ea39b27b395dc48679af55a5e57f6acd598422b0",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_ablation_validation_v1\\test_identities.csv": "2a4312b107351b3660e15d665e7404acbb5abcbf06bc073620faae13742f34dc",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\prepare_survface_quality_gap_replication.py": "1d98969ccde6c057c7e8bf6de391c84cc1f4078a65447185aedd809e74411c73"
+  },
+  "threshold_selection_used_replication_scores": false,
+  "outputs_before_scoring": [
+    "test_identities.csv",
+    "test_images.csv",
+    "test_pairs.csv",
+    "protocol_lock.json"
+  ]
+}

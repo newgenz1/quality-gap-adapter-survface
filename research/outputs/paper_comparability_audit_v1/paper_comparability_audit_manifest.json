@@ -1,0 +1,202 @@
+{
+  "generated_utc": "2026-10-25T06:28:30.557533+00:00",
+  "status": "retrospective comparability audit; no fitting, threshold changes, or prior-file edits",
+  "survface_protocol": {
+    "archive_sha256": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+    "official_positive_table": "QMUL-SurvFace/Face_Verification_Test_Set/positive_pairs_names.mat",
+    "official_negative_table": "QMUL-SurvFace/Face_Verification_Test_Set/negative_pairs_names.mat",
+    "positive_rows": 5320,
+    "negative_rows_raw": 5320,
+    "negative_rows_unique": 5319,
+    "duplicate_negative_pairs": [
+      {
+        "pair": [
+          "7508_cam1_1.jpg",
+          "9587_cam2_65.jpg"
+        ],
+        "count": 2
+      }
+    ],
+    "prepared_pairs": 10639,
+    "prepared_matches_unique_archive_rows": true,
+    "official_matlab_source": "QMUL-SurvFace/Face_Verification_Evaluation/test_face_verification.m",
+    "official_matlab_source_sha256": "6e14fcbc8264c1e1228e09c8eec9650356c2577c87d1577a3378415fdbad60e2",
+    "scorer_checks": {
+      "expected_score_vector_size_5320": true,
+      "distance_score_lower_is_more_similar": true,
+      "nearest_far_operating_point": true,
+      "ten_fold_mean_accuracy": true
+    },
+    "interpretation": "Prepared pairs match every unique labeled pair in the released archive. The released MATLAB scorer expects 5,320 scores per class and therefore counts the duplicate negative row as a repeated trial. The challenge web description says one pair per 5,319 test identities, so the release files and prose differ by one genuine row; report the exact archive/scorer used."
+  },
+  "survface_frozen_rates": [
+    {
+      "method": "global",
+      "threshold_source": "frozen QMUL-SurvFace development holdout",
+      "threshold": 0.525594055653,
+      "genuine_accepts": 665,
+      "genuine_attempts_archive_rows": 5320,
+      "TAR_archive_rows": 0.125,
+      "false_accepts": 59,
+      "impostor_attempts_archive_rows_including_duplicate": 5320,
+      "FMR_archive_rows_including_duplicate": 0.011090225563909775,
+      "impostor_attempts_unique": 5319,
+      "FMR_unique_pairs": 0.011092310584696372,
+      "processing_failures": 0,
+      "note": "Frozen operating point; test labels did not select this threshold."
+    },
+    {
+      "method": "adapter",
+      "threshold_source": "frozen QMUL-SurvFace development holdout",
+      "threshold": 0.859351550486,
+      "genuine_accepts": 680,
+      "genuine_attempts_archive_rows": 5320,
+      "TAR_archive_rows": 0.12781954887218044,
+      "false_accepts": 57,
+      "impostor_attempts_archive_rows_including_duplicate": 5320,
+      "FMR_archive_rows_including_duplicate": 0.010714285714285714,
+      "impostor_attempts_unique": 5319,
+      "FMR_unique_pairs": 0.01071630005640158,
+      "processing_failures": 0,
+      "note": "Frozen operating point; test labels did not select this threshold."
+    }
+  ],
+  "survface_test_roc_diagnostics": [
+    {
+      "method": "global",
+      "operating_point_rule": "released_matlab_nearest_FAR",
+      "test_distance_threshold": 0.46200000000000024,
+      "TAR": 0.1137218045112782,
+      "FMR": 0.009962406015037594,
+      "false_accepts": 53,
+      "impostor_trials_including_duplicate": 5320,
+      "note": "Test-set ROC diagnostic; not the frozen development-calibrated operating point. Adapter output is mapped to distance 2*(1-p) for the released [0,2] grid."
+    },
+    {
+      "method": "global",
+      "operating_point_rule": "strict_FAR_at_most_1pct_grid",
+      "test_distance_threshold": 0.46300000000000024,
+      "TAR": 0.11466165413533834,
+      "FMR": 0.009962406015037594,
+      "false_accepts": 53,
+      "impostor_trials_including_duplicate": 5320,
+      "note": "Test-set ROC diagnostic; not the frozen development-calibrated operating point. Adapter output is mapped to distance 2*(1-p) for the released [0,2] grid."
+    },
+    {
+      "method": "adapter",
+      "operating_point_rule": "released_matlab_nearest_FAR",
+      "test_distance_threshold": 0.2740000000000001,
+      "TAR": 0.12424812030075189,
+      "FMR": 0.009962406015037594,
+      "false_accepts": 53,
+      "impostor_trials_including_duplicate": 5320,
+      "note": "Test-set ROC diagnostic; not the frozen development-calibrated operating point. Adapter output is mapped to distance 2*(1-p) for the released [0,2] grid."
+    },
+    {
+      "method": "adapter",
+      "operating_point_rule": "strict_FAR_at_most_1pct_grid",
+      "test_distance_threshold": 0.2740000000000001,
+      "TAR": 0.12424812030075189,
+      "FMR": 0.009962406015037594,
+      "false_accepts": 53,
+      "impostor_trials_including_duplicate": 5320,
+      "note": "Test-set ROC diagnostic; not the frozen development-calibrated operating point. Adapter output is mapped to distance 2*(1-p) for the released [0,2] grid."
+    }
+  ],
+  "survface_archive_weighted_rate_ci": [
+    {
+      "method": "global",
+      "metric": "TAR",
+      "point_estimate": 0.125,
+      "ci_low": 0.11579305536622007,
+      "ci_high": 0.13434253998754908,
+      "ci_level": 0.95,
+      "n_pair_rows_including_archive_duplicate": 10640,
+      "n_identities": 4863,
+      "n_replicates": 5000,
+      "n_valid": 5000,
+      "seed": 20261025,
+      "note": "Identity-cluster percentile bootstrap of frozen decisions; duplicate negative row weighted as in released archive."
+    },
+    {
+      "method": "global",
+      "metric": "FMR",
+      "point_estimate": 0.011090225563909775,
+      "ci_low": 0.006519937234362945,
+      "ci_high": 0.016732308397364316,
+      "ci_level": 0.95,
+      "n_pair_rows_including_archive_duplicate": 10640,
+      "n_identities": 4863,
+      "n_replicates": 5000,
+      "n_valid": 5000,
+      "seed": 20261025,
+      "note": "Identity-cluster percentile bootstrap of frozen decisions; duplicate negative row weighted as in released archive."
+    },
+    {
+      "method": "adapter",
+      "metric": "TAR",
+      "point_estimate": 0.12781954887218044,
+      "ci_low": 0.1185886533084809,
+      "ci_high": 0.13726621088488578,
+      "ci_level": 0.95,
+      "n_pair_rows_including_archive_duplicate": 10640,
+      "n_identities": 4863,
+      "n_replicates": 5000,
+      "n_valid": 5000,
+      "seed": 20261025,
+      "note": "Identity-cluster percentile bootstrap of frozen decisions; duplicate negative row weighted as in released archive."
+    },
+    {
+      "method": "adapter",
+      "metric": "FMR",
+      "point_estimate": 0.010714285714285714,
+      "ci_low": 0.006203212436970675,
+      "ci_high": 0.016288882930973192,
+      "ci_level": 0.95,
+      "n_pair_rows_including_archive_duplicate": 10640,
+      "n_identities": 4863,
+      "n_replicates": 5000,
+      "n_valid": 5000,
+      "seed": 20261025,
+      "note": "Identity-cluster percentile bootstrap of frozen decisions; duplicate negative row weighted as in released archive."
+    }
+  ],
+  "xqlfw_score_level_10fold": [
+    {
+      "method": "global",
+      "accuracy_scored_only_10fold_mean": 0.922512148041141,
+      "accuracy_scored_only_fold_sd": 0.004110911686491129,
+      "accuracy_all_attempts_fail_closed_10fold_mean": 0.9138333333333334,
+      "accuracy_all_attempts_fold_sd": 0.00458459578572839,
+      "processed_pairs": 5897,
+      "total_pairs": 6000,
+      "processing_failures": 103,
+      "fold_protocol": "released XQLFW order; KFold(10, shuffle=False); thresholds 0..1.999 by 0.001",
+      "note": "Retrospective score-level 10-fold accuracy; thresholds are refit per fold on XQLFW. This is a benchmark-comparability diagnostic, not the SurvFace-calibrated transfer result."
+    },
+    {
+      "method": "adapter",
+      "accuracy_scored_only_10fold_mean": 0.9050377673141782,
+      "accuracy_scored_only_fold_sd": 0.008188906050523205,
+      "accuracy_all_attempts_fail_closed_10fold_mean": 0.8966666666666667,
+      "accuracy_all_attempts_fold_sd": 0.008819171036881956,
+      "processed_pairs": 5897,
+      "total_pairs": 6000,
+      "processing_failures": 103,
+      "fold_protocol": "released XQLFW order; KFold(10, shuffle=False); thresholds 0..1.999 by 0.001",
+      "note": "Retrospective score-level 10-fold accuracy; thresholds are refit per fold on XQLFW. This is a benchmark-comparability diagnostic, not the SurvFace-calibrated transfer result."
+    }
+  ],
+  "xqlfw_source_pair_file_sha256": "636852f90b886f3f56c73b13c9775f7ffcd37662dbb189c694f6a0a605b63b84",
+  "input_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\raw\\survface\\QMUL-SurvFace-v1.zip": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\raw\\xqlfw\\xqlfw_pairs.txt": "636852f90b886f3f56c73b13c9775f7ffcd37662dbb189c694f6a0a605b63b84",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\raw\\xqlfw\\xqlfw.zip": "1af459679fba23a12f4d83c82a81523eb930a4aec759eebefcbdde69a678962c",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_pairs.csv": "1775e440107c3c1c0fb58683db26180b10c593f174adb0dd0b439f6f3ddd01e9",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\xqlfw_experiment\\test_pairs.csv": "f7b30d871029adb1ff0abe6b5cf5027f10baa4604af206e0298f41046a6afa34",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_holdout_adapter_split_v1\\baselines\\survface_experiment\\test_decisions.csv": "47f256705179480d48238f31fc40e4e4e9c48628c25ff5ba5047606aed0b061f",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_holdout_adapter_split_v1\\baselines\\xqlfw_experiment\\test_decisions.csv": "6a2ca32ea92ab1add9441a6188b1598d9f24c5bf4ea5fdc75695efe46c3a2b47",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_decisions.csv": "a3b48c3faec045f22570415255567f37358a744e994d6100e6620a8c1dd3ebca"
+  },
+  "caveat": "Benchmark outcomes were previously inspected. ROC operating points and XQLFW fold thresholds are secondary, retrospective diagnostics; neither restores blind-test status."
+}

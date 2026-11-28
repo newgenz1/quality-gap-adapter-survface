@@ -1,0 +1,406 @@
+{
+  "experiment_id": "mdpi_r1_fresh_idtest_cohort_v1",
+  "created_utc": "2026-11-25T14:30:12.105204+00:00",
+  "status": "cohort, pairs, frozen models, frozen thresholds, success rule, and analysis plan locked; no embedding, quality feature, or score has been computed for this cohort",
+  "purpose": "Reviewer 1 comment 1 (MDPI inventions-4704448, R1): a same-source QMUL-SurvFace cohort that has never been scored. It was not defined before feature selection (the feature family was selected after exploratory analyses), but none of its identities or images has been scored, inspected, or used in any earlier analysis.",
+  "data_source": "QMUL-SurvFace Face_Identification_Test_Set (gallery, mated_probe, unmated_probe) identities absent from the training set, the official verification test set, and all previous project manifests",
+  "archive_sha256": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+  "identity_selection": {
+    "seed_for_image_subsampling": 20261125,
+    "rule": "identity = numeric prefix of '<id>_cam<k>_<idx>' file name; exclude identities present in training_set, Face_Verification_Test_Set, or any identity/image/pair CSV under research/outputs; remove byte-identical duplicate images within an identity; keep identities with >= 2 unique images; cap at 4 images per identity, subsampled with the fixed seed using file names only",
+    "candidate_identities_in_identification_test_set": 5265,
+    "eligible_identities": 423,
+    "duplicate_images_removed": 0,
+    "selected_identity_sha256": "24362ce0647b2dca5b18773bffe6735b4a0029f0a1ad195ca7e0238f70b4dd37",
+    "overlap_counts": {
+      "fit": 0,
+      "threshold_calibration": 0,
+      "survface_training_set": 0,
+      "official_verification_test_set": 0,
+      "all_previous_identity_image_and_pair_manifests": 0
+    },
+    "excluded_manifest_sources": [
+      {
+        "path": "research/outputs/detect_crop_noalign_ablation_v1/lfw/test_pairs.csv",
+        "identity_values": 840,
+        "sha256": "b84aae52276d5dafbd2aca954319a2ef1aac07b06dd2e7ff7f3cd5aaf21291a6"
+      },
+      {
+        "path": "research/outputs/detect_crop_noalign_ablation_v1/xqlfw/test_pairs.csv",
+        "identity_values": 3743,
+        "sha256": "f7b30d871029adb1ff0abe6b5cf5027f10baa4604af206e0298f41046a6afa34"
+      },
+      {
+        "path": "research/outputs/lfw_nodetect_ablation/test_pairs.csv",
+        "identity_values": 840,
+        "sha256": "e7f9c5f07644986f794e2f0fa6f80d39e1c32cfa8ac8151bd9280695f80d6a7c"
+      },
+      {
+        "path": "research/outputs/lfw_survcalib/dev_identities.csv",
+        "identity_values": 600,
+        "sha256": "5a2a3dfaf7c187bcb0af9c250759da10e7a6065de823a794ca00ceb5bcd45c68"
+      },
+      {
+        "path": "research/outputs/lfw_survcalib/dev_pairs.csv",
+        "identity_values": 600,
+        "sha256": "d1325b2e4fac407d174310b3d13461f919042af4a8c7080e791439f2304e0b63"
+      },
+      {
+        "path": "research/outputs/lfw_survcalib/test_identities.csv",
+        "identity_values": 840,
+        "sha256": "b420f94a1ec6006970892a153d05dd137ee4f3c8c14e5c6780d31ec402595bce"
+      },
+      {
+        "path": "research/outputs/lfw_survcalib/test_pairs.csv",
+        "identity_values": 840,
+        "sha256": "e7f9c5f07644986f794e2f0fa6f80d39e1c32cfa8ac8151bd9280695f80d6a7c"
+      },
+      {
+        "path": "research/outputs/main_experiment/dev_identities.csv",
+        "identity_values": 840,
+        "sha256": "ed62430f110b14084f930a5db09ba940f2e01ceb63e10d5cc31452e4bd243741"
+      },
+      {
+        "path": "research/outputs/main_experiment/dev_images.csv",
+        "identity_values": 840,
+        "sha256": "8485a804051c7a28e81390861bb6936aeae68974fcc60307621c6ae20c661902"
+      },
+      {
+        "path": "research/outputs/main_experiment/dev_pairs.csv",
+        "identity_values": 840,
+        "sha256": "7589bb677b8cb7203fbdf15ec2058f1b75ab3c09054428325a333298f475a38a"
+      },
+      {
+        "path": "research/outputs/main_experiment/test_identities.csv",
+        "identity_values": 840,
+        "sha256": "b420f94a1ec6006970892a153d05dd137ee4f3c8c14e5c6780d31ec402595bce"
+      },
+      {
+        "path": "research/outputs/main_experiment/test_images.csv",
+        "identity_values": 840,
+        "sha256": "9343a4a3b63ef3879175e6700a0b2f9164993f625131a02ca3297c508dd26e00"
+      },
+      {
+        "path": "research/outputs/main_experiment/test_pairs.csv",
+        "identity_values": 840,
+        "sha256": "e7f9c5f07644986f794e2f0fa6f80d39e1c32cfa8ac8151bd9280695f80d6a7c"
+      },
+      {
+        "path": "research/outputs/qmagface_survface_comparison_v1/test_identities.csv",
+        "identity_values": 600,
+        "sha256": "17af7e938d9d88d017d3283929e6090982dd9118d4382ca6e4fd58ddd94fc11f"
+      },
+      {
+        "path": "research/outputs/qmagface_survface_comparison_v1/test_images.csv",
+        "identity_values": 600,
+        "sha256": "48a01c528ae6a8d77016a8fd74891c7c1027939fe7e6b45e5bdc762e86f53e1e"
+      },
+      {
+        "path": "research/outputs/qmagface_survface_comparison_v1/test_pairs.csv",
+        "identity_values": 600,
+        "sha256": "6a435c9d33fab3bd22e5f90a28fa89c1d3f5024fab68b3f2e897a6040ce3fbac"
+      },
+      {
+        "path": "research/outputs/qmagface_survface_comparison_v2/test_identities.csv",
+        "identity_values": 519,
+        "sha256": "6554956fc5ee64b8b7113b7be67583f2577d3780a31401e3090dc72e2d8536ad"
+      },
+      {
+        "path": "research/outputs/qmagface_survface_comparison_v2/test_images.csv",
+        "identity_values": 519,
+        "sha256": "8027e6467d7880f616d5127f6233a98838cc3a0897910ce2bae5da8674ea1f21"
+      },
+      {
+        "path": "research/outputs/qmagface_survface_comparison_v2/test_pairs.csv",
+        "identity_values": 519,
+        "sha256": "1dbab104d2878e8537cf06fe371951f08bf5809f2dbc10a9509155ecd867eddc"
+      },
+      {
+        "path": "research/outputs/survface_ablation_validation_v1/test_identities.csv",
+        "identity_values": 600,
+        "sha256": "2a4312b107351b3660e15d665e7404acbb5abcbf06bc073620faae13742f34dc"
+      },
+      {
+        "path": "research/outputs/survface_ablation_validation_v1/test_images.csv",
+        "identity_values": 600,
+        "sha256": "0200c69ab078389973a7c1e941547b09c6174ebf30bac2808b240c20a306c63b"
+      },
+      {
+        "path": "research/outputs/survface_ablation_validation_v1/test_pairs.csv",
+        "identity_values": 600,
+        "sha256": "e8aba351e6d386f95d2f018cb0eeff16feee4213051d82f13e7538646e07da0b"
+      },
+      {
+        "path": "research/outputs/survface_calib/dev_identities.csv",
+        "identity_values": 600,
+        "sha256": "5a2a3dfaf7c187bcb0af9c250759da10e7a6065de823a794ca00ceb5bcd45c68"
+      },
+      {
+        "path": "research/outputs/survface_calib/dev_images.csv",
+        "identity_values": 600,
+        "sha256": "647e2eea50a94887d3a381b6fd8966c4d1573dd29ec171557702c86e06bb770b"
+      },
+      {
+        "path": "research/outputs/survface_calib/dev_pairs.csv",
+        "identity_values": 600,
+        "sha256": "d1325b2e4fac407d174310b3d13461f919042af4a8c7080e791439f2304e0b63"
+      },
+      {
+        "path": "research/outputs/survface_calib/test_identities.csv",
+        "identity_values": 600,
+        "sha256": "48a7f54b484f0fecaa31d8e28476734d3912ae839755f763a9f63aaf81df82a9"
+      },
+      {
+        "path": "research/outputs/survface_calib/test_images.csv",
+        "identity_values": 600,
+        "sha256": "182f3aa39444249a8a175013e4468aa7b9a36f7138be44ded6cffc69e78ef6b8"
+      },
+      {
+        "path": "research/outputs/survface_calib/test_pairs.csv",
+        "identity_values": 600,
+        "sha256": "283757601cd8d33455a9e798aa367e96d6610f3a3a218b0ba810e9f20e62a747"
+      },
+      {
+        "path": "research/outputs/survface_experiment/dev_identities.csv",
+        "identity_values": 840,
+        "sha256": "ed62430f110b14084f930a5db09ba940f2e01ceb63e10d5cc31452e4bd243741"
+      },
+      {
+        "path": "research/outputs/survface_experiment/dev_pairs.csv",
+        "identity_values": 840,
+        "sha256": "7589bb677b8cb7203fbdf15ec2058f1b75ab3c09054428325a333298f475a38a"
+      },
+      {
+        "path": "research/outputs/survface_experiment/test_identities.csv",
+        "identity_values": 4863,
+        "sha256": "0aba7fef7268b4d57f1f4767088e16b5a678c95fc391c063c932087fb53faddd"
+      },
+      {
+        "path": "research/outputs/survface_experiment/test_pairs.csv",
+        "identity_values": 4863,
+        "sha256": "1775e440107c3c1c0fb58683db26180b10c593f174adb0dd0b439f6f3ddd01e9"
+      },
+      {
+        "path": "research/outputs/survface_identity_validation_v1/test_identities.csv",
+        "identity_values": 600,
+        "sha256": "f7c7f5655d8c2023af71d446ea39b27b395dc48679af55a5e57f6acd598422b0"
+      },
+      {
+        "path": "research/outputs/survface_identity_validation_v1/test_images.csv",
+        "identity_values": 600,
+        "sha256": "04f87e6c94b6b82493b3091e5c867589b548d29607e42b1da06078937e1e18f1"
+      },
+      {
+        "path": "research/outputs/survface_identity_validation_v1/test_pairs.csv",
+        "identity_values": 600,
+        "sha256": "c61d56fe000de341e4e10afc188721497e7137a9b673fc1bba6d65de46388b55"
+      },
+      {
+        "path": "research/outputs/survface_original_adapter_confirmation_v1/test_identities.csv",
+        "identity_values": 600,
+        "sha256": "16fd3fa757b29f88b3a6defa445a3ac807ac365e99830a2bd3b65a8797c00d01"
+      },
+      {
+        "path": "research/outputs/survface_original_adapter_confirmation_v1/test_images.csv",
+        "identity_values": 600,
+        "sha256": "e8164c311323d3ee4c615d5f8ff6c815700998a83e84f608464cd79464f05b78"
+      },
+      {
+        "path": "research/outputs/survface_original_adapter_confirmation_v1/test_pairs.csv",
+        "identity_values": 600,
+        "sha256": "1e128653d28c9b08e848546d98cc534cfab64ae559ec374af63fde909eff2160"
+      },
+      {
+        "path": "research/outputs/survface_survcalib/dev_identities.csv",
+        "identity_values": 600,
+        "sha256": "5a2a3dfaf7c187bcb0af9c250759da10e7a6065de823a794ca00ceb5bcd45c68"
+      },
+      {
+        "path": "research/outputs/survface_survcalib/dev_pairs.csv",
+        "identity_values": 600,
+        "sha256": "d1325b2e4fac407d174310b3d13461f919042af4a8c7080e791439f2304e0b63"
+      },
+      {
+        "path": "research/outputs/survface_survcalib/test_identities.csv",
+        "identity_values": 4863,
+        "sha256": "0aba7fef7268b4d57f1f4767088e16b5a678c95fc391c063c932087fb53faddd"
+      },
+      {
+        "path": "research/outputs/survface_survcalib/test_pairs.csv",
+        "identity_values": 4863,
+        "sha256": "1775e440107c3c1c0fb58683db26180b10c593f174adb0dd0b439f6f3ddd01e9"
+      },
+      {
+        "path": "research/outputs/survface_symmetric_quality_gap_replication_v1/test_identities.csv",
+        "identity_values": 600,
+        "sha256": "0af54dce36752dcee83ef32257a67aa2a00efed405931ab69ef6d3c7b35ec681"
+      },
+      {
+        "path": "research/outputs/survface_symmetric_quality_gap_replication_v1/test_images.csv",
+        "identity_values": 600,
+        "sha256": "ffc03f304dacbecf7f3b1821666d0d467d1f11b20235e7e3e7c813658c5f451c"
+      },
+      {
+        "path": "research/outputs/survface_symmetric_quality_gap_replication_v1/test_pairs.csv",
+        "identity_values": 600,
+        "sha256": "aa4861e5c1e16fb823d0e2815f2589951e701492876553c4e814c0e6ad43326a"
+      },
+      {
+        "path": "research/outputs/survface_symmetric_quality_gap_validation_v1/test_identities.csv",
+        "identity_values": 600,
+        "sha256": "ec66d47f5267fc7e4ca1254c07d5cb6b69f00156632b32d912c50cbac957323c"
+      },
+      {
+        "path": "research/outputs/survface_symmetric_quality_gap_validation_v1/test_images.csv",
+        "identity_values": 600,
+        "sha256": "7fe08ad73c3182490d6cb8ce8815e0ffeabe55efc8295bb254b5efd146285d5d"
+      },
+      {
+        "path": "research/outputs/survface_symmetric_quality_gap_validation_v1/test_pairs.csv",
+        "identity_values": 600,
+        "sha256": "ff2ed3a26b8f3ccc471f398bb99eae7a5f48fe4a028ab447bcedc6656c628386"
+      },
+      {
+        "path": "research/outputs/xqlfw_experiment/dev_identities.csv",
+        "identity_values": 840,
+        "sha256": "ed62430f110b14084f930a5db09ba940f2e01ceb63e10d5cc31452e4bd243741"
+      },
+      {
+        "path": "research/outputs/xqlfw_experiment/dev_pairs.csv",
+        "identity_values": 840,
+        "sha256": "7589bb677b8cb7203fbdf15ec2058f1b75ab3c09054428325a333298f475a38a"
+      },
+      {
+        "path": "research/outputs/xqlfw_experiment/test_identities.csv",
+        "identity_values": 3743,
+        "sha256": "b4379b72c3ee14a7c46bfcbefb0217035c40c4a6a227a6d0e1df99af1595b0e3"
+      },
+      {
+        "path": "research/outputs/xqlfw_experiment/test_pairs.csv",
+        "identity_values": 3743,
+        "sha256": "f7b30d871029adb1ff0abe6b5cf5027f10baa4604af206e0298f41046a6afa34"
+      },
+      {
+        "path": "research/outputs/xqlfw_nodetect_ablation/test_pairs.csv",
+        "identity_values": 3743,
+        "sha256": "f7b30d871029adb1ff0abe6b5cf5027f10baa4604af206e0298f41046a6afa34"
+      },
+      {
+        "path": "research/outputs/xqlfw_survcalib/dev_identities.csv",
+        "identity_values": 600,
+        "sha256": "5a2a3dfaf7c187bcb0af9c250759da10e7a6065de823a794ca00ceb5bcd45c68"
+      },
+      {
+        "path": "research/outputs/xqlfw_survcalib/dev_pairs.csv",
+        "identity_values": 600,
+        "sha256": "d1325b2e4fac407d174310b3d13461f919042af4a8c7080e791439f2304e0b63"
+      },
+      {
+        "path": "research/outputs/xqlfw_survcalib/test_identities.csv",
+        "identity_values": 3743,
+        "sha256": "b4379b72c3ee14a7c46bfcbefb0217035c40c4a6a227a6d0e1df99af1595b0e3"
+      },
+      {
+        "path": "research/outputs/xqlfw_survcalib/test_pairs.csv",
+        "identity_values": 3743,
+        "sha256": "f7b30d871029adb1ff0abe6b5cf5027f10baa4604af206e0298f41046a6afa34"
+      }
+    ]
+  },
+  "pair_protocol": {
+    "seed": 20261126,
+    "genuine_rule": "min(1500, metadata-only genuine capacity); capacity = 1155",
+    "genuine_pairs": 1155,
+    "impostor_pairs": 5000,
+    "max_genuine_pairs_per_identity": 4,
+    "max_impostor_pairs_per_identity_pair": 1,
+    "report": {
+      "split": "test",
+      "pairs": 6155,
+      "genuine": 1155,
+      "impostor": 5000,
+      "unique_keys": 6155,
+      "validated": true
+    },
+    "pair_file_sha256": "3b2fe3ffaa4568a53ad29c8fdb6167bb514f3ad5c80f9d97677059bfac3a458c"
+  },
+  "preprocessing": "identical to the SurvFace pipeline used for all earlier SurvFace cohorts: supplied crops resized to 112x112 without detection or alignment; blur, brightness, and contrast computed on the supplied crop before resizing; failures handled by the Section 3.1 accounting rule",
+  "frozen_systems": {
+    "buffalo_l_global_cosine": {
+      "checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43"
+    },
+    "buffalo_l_pair_mean_adapter_12d": {
+      "model_sha256": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d"
+    },
+    "buffalo_l_quality_gap_adapter_15d": {
+      "model_sha256": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98"
+    },
+    "buffalo_l_13d_no_blur_interactions": {
+      "model_sha256": "512ee9856ca960e87d7110f5b166eeede5028f06578effdae95f2398f0d0d673"
+    },
+    "magface50_cosine": {
+      "checkpoint_sha256": "4e0611e0267a157bd9f6c4d034b424271515a8cac49e5f3cb98d3daf558403e7"
+    },
+    "qmagface50": {
+      "alpha": 0.065984,
+      "beta": 0.103799,
+      "parameters_fitted_on_survface": false
+    }
+  },
+  "threshold_protocol": {
+    "targets": [
+      0.01,
+      0.005
+    ],
+    "rule": "thresholds already selected on the existing 600-identity calibration partition: maximize calibration TAR subject to empirical FMR <= target and one-sided 95% identity-cluster bootstrap upper FMR <= target; copied unchanged",
+    "frozen_threshold_file_sha256": "c8885f1acdbd587fc65aa0d7e26a83509b47c30ad757549368159b4ae6d03af6",
+    "new_cohort_data_used_for_thresholds": false
+  },
+  "primary_hypothesis": "At the 1.00% development-FMR target, the 15-feature quality-gap adapter has higher TAR than the 12-feature pair-mean adapter on this cohort.",
+  "success_criteria_all_required": [
+    "the lower bound of the two-sided 95% identity-cluster bootstrap interval for paired TAR(15D) - TAR(12D) at the 1.00% target is above 0",
+    "the 15D adapter's observed FMR at the 1.00% target is <= 1.00%",
+    "the one-sided 95% identity-cluster bootstrap upper bound of the 15D adapter's FMR at the 1.00% target is <= 1.00%"
+  ],
+  "secondary_outcomes_reported_without_success_claim": [
+    "the same paired contrast and FMR bounds at the 0.50% target",
+    "15D minus 13D paired TAR at both targets",
+    "TAR, FMR (false matches / impostor trials), one-sided 95% FMR upper bound, and AUC for every frozen system",
+    "AUC difference 15D minus 12D",
+    "descriptive same-camera-token and cross-camera-token strata (TAR and FMR per stratum)",
+    "image-quality feature distributions compared with the earlier SurvFace cohorts"
+  ],
+  "statistics": {
+    "bootstrap_replicates": 5000,
+    "bootstrap_seed": 20261127,
+    "resampling": "draw cohort identities with replacement; genuine pair weight is the endpoint multiplicity; impostor pair weight is the product of endpoint multiplicities",
+    "intervals": "two-sided 95% percentile intervals for TAR and paired TAR differences; one-sided 95% upper bound for FMR"
+  },
+  "reporting_commitment": "All outcomes will be reported in the revision whether or not the success criteria are met. After scoring, no model, feature, threshold, preprocessing step, cohort membership, or pair will be changed for this cohort.",
+  "evaluation_reference_code": "scoring and analysis reuse the locked implementations listed in input_sha256 (feature extraction, adapters, and the identity-cluster bootstrap of analyze_qmagface_survface_comparison_v2.py)",
+  "input_sha256": {
+    "research/prepare_mdpi_r1_fresh_idtest_cohort.py": "7a74cd86d64770d8c540fef84a4893e31fba791998f58e79dfaf6800951d6878",
+    "research/raw/survface/QMUL-SurvFace-v1.zip": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+    "research/outputs/survface_symmetric_quality_gap_exploratory_v1/symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98",
+    "research/outputs/survface_symmetric_adapter_exploratory_v2/symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+    "research/outputs/mdpi_r1_13d_interaction_control_v1/13D_no_blur_interactions_model.json": "512ee9856ca960e87d7110f5b166eeede5028f06578effdae95f2398f0d0d673",
+    "models/buffalo_l/w600k_r50.onnx": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+    "models/qmagface/magface_iresnet50_MS1MV2_ddp_fp32.pth": "4e0611e0267a157bd9f6c4d034b424271515a8cac49e5f3cb98d3daf558403e7",
+    "research/outputs/qmagface_survface_comparison_v2/frozen_thresholds.csv": "c47767068784ee17f53c00c1fe7b09db38dcfe8d4218bd7b4235a013c5238768",
+    "research/outputs/qmagface_survface_comparison_v2/threshold_robustness_lock.json": "cf86d09992c1fdf8f29c7a4a899a491ccc5ccb822dd634937e14cd1e022ff4e3",
+    "research/outputs/mdpi_r1_13d_interaction_control_v1/frozen_thresholds.csv": "edfd765602b37c337592e44a92888efdda328bd62be6878f663184282727eb1a",
+    "research/analyze_qmagface_survface_comparison_v2.py": "8cbe0a07c76e3660dd929eeed5a8646968323e66de07311d3564c1f5017e959f",
+    "research/run_mdpi_13d_interaction_control_r1.py": "6fb3872c0697ca0a97ef3457483f697c1f747b494e08180ac1aa214e0c4e6473",
+    "research/metric_adapter.py": "d626d965c97e0375235530e81927475504a5edce850189370401788676f9f0d9",
+    "research/symmetric_quality_adapter_exploratory.py": "fa163250a5bb60fc4aff4896f53ef471014f0fa3a6e876ed315d903d0022c4db",
+    "research/symmetric_quality_gap_exploratory.py": "3aae55378700a31752bec216bdac557c66b4c172b8a2f17486e511ff1755c722"
+  },
+  "outputs_written_before_any_scoring": [
+    "test_identities.csv",
+    "test_images.csv",
+    "test_pairs.csv",
+    "frozen_thresholds.csv",
+    "protocol_lock.json",
+    "README.md"
+  ]
+}

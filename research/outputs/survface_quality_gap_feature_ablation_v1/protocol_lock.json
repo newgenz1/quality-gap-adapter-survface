@@ -1,0 +1,105 @@
+{
+  "analysis_id": "survface_quality_gap_feature_ablation_v1",
+  "created_utc": "2026-10-28T02:46:35.917714+00:00",
+  "status": "retrospective exploratory feature ablation; previous candidate outcomes were inspected",
+  "research_scope": "1:1 face verification; existing QMUL-SurvFace; frozen recognition backbone",
+  "operating_point": {
+    "development_fmr_target": 0.005,
+    "threshold_rule": "maximize calibration TAR subject to empirical calibration FMR <= target",
+    "calibration_partition": "existing 600-identity SurvFace threshold-calibration partition, disjoint from fitting"
+  },
+  "variants": [
+    "pair_mean",
+    "pair_mean_plus_blur_gap",
+    "pair_mean_plus_brightness_gap",
+    "pair_mean_plus_contrast_gap",
+    "pair_mean_plus_all_gaps"
+  ],
+  "fit_identity_count": 600,
+  "calibration_identity_count": 600,
+  "fit_calibration_overlap": 0,
+  "fit_seed": 20260727,
+  "primary_comparison": "each gap-feature ablation and all-gaps variant versus pair_mean at the frozen 0.50% development-FMR operating point",
+  "uncertainty": {
+    "method": "paired identity-cluster bootstrap; impostor pair weight is product of endpoint identity weights",
+    "replicates": 5000,
+    "seed": 20261108
+  },
+  "caveats": [
+    "The evaluation cohorts and benchmark outcomes were previously inspected; all ablation results are exploratory.",
+    "AUC is a ranking diagnostic; fixed-threshold TAR/FMR measure the frozen SurvFace operating point.",
+    "No attribution of causal image quality is claimed from feature ablation alone."
+  ],
+  "input_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\ablate_survface_quality_gap_features.py": "41ebb5ba469ef47e1b9f67cf6f0b8bc01a6eaa54f1990a1e0ead252995a51549",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\reanalyze_frozen_quality_gap_benchmarks.py": "afb1dd14caa915751c5ec0ff7a67058dcf8ec93a1d88a4bca2df4c1e14691f6c",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\symmetric_quality_adapter_exploratory.py": "fa163250a5bb60fc4aff4896f53ef471014f0fa3a6e876ed315d903d0022c4db",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\symmetric_quality_gap_exploratory.py": "3aae55378700a31752bec216bdac557c66b4c172b8a2f17486e511ff1755c722",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\metric_adapter.py": "d626d965c97e0375235530e81927475504a5edce850189370401788676f9f0d9",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\evaluate_survface_identity_validation.py": "0c351b8c254555a6afce532fbf1dd0c3653b4d32e1e2975f122eefb34590a412",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_threshold.json": "2f6744a6cc07fb0aeabc4d85c4cd9e8997feb56e4bbec5ffa33e53b3302fac9e",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_threshold.json": "6aaf14ff40db753c9e033420ba72f6c5920d6c33d95fa935d1a8a61ac11f6b9e",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\dev_scores.csv": "a282211cec34c736f7359e35c1904658a298926d0950cb4c5a2b14a18b3930c3",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\dev_image_features.csv": "f8051121195139f2fb2c9eb49c041eb720b968128c6159e5023e913db4805675",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\dev_embeddings.npy": "76e04e2987def941857c0b5c9c3b264b96cb8eadad6b2b86cfcad79d803c50df",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\test_scores.csv": "880f97a9c4e6e0d712d5d0570eda5fc20b3559aa5c2b3c8e2fe02c8d25b9d112",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\test_image_features.csv": "998ff49dc985b2fd2995833fa72c5d4f8a5fca9d1aedb0f1560831bd667383c5",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\test_embeddings.npy": "5fb7af653c9d1954a04ea7b7eeb23855be577419c59cb3006ba880d10bf1a6ba",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_scores.csv": "f2dd117b4f92edb494d2cf8bf1aefbe3a1df423f8239565f1386693a3590bf8c",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_image_features.csv": "81df65b2529be1b00437310886d27c1cffee35e02f4a6ee8b7a9cffca6cf9152",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_embeddings.npy": "74b00fccbf02874df0dfc0c3491bfc5e180cdab89fb697232aa6dde1fd4139f2",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_pairs.csv": "ff2ed3a26b8f3ccc471f398bb99eae7a5f48fe4a028ab447bcedc6656c628386",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_replication_v1\\test_scores.csv": "3ef96865a0b21fb1141b736cd9a5b0bdb525c7f3b23f5b41ef2e4735c66e21a6",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_replication_v1\\test_image_features.csv": "adcb6bd11f8da7bdce8571ce0662784b46b05e12afd3b62e85190f415f972efc",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_replication_v1\\test_embeddings.npy": "fcc4cb3d8608ba7808d58be462847ae95114ecbe66a3fd1235952d55078e0a00",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_replication_v1\\test_pairs.csv": "aa4861e5c1e16fb823d0e2815f2589951e701492876553c4e814c0e6ad43326a",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_scores.csv": "9dc366ca62cd894d4a02f439a3df65020f425ace9791d871ed860d57f50d42f4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_image_features.csv": "4abf8d7d92a6efb15306a13dd42b46ef1b4598cd727dff1c83c56d5f0d49e7f4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_embeddings.npy": "22ad5e5f72933e95be2093ee3a3b18772884c33ad4ab40721fbd1f9a2bb2f5b7",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_pairs.csv": "1775e440107c3c1c0fb58683db26180b10c593f174adb0dd0b439f6f3ddd01e9"
+  },
+  "thresholds": [
+    {
+      "method": "pair_mean",
+      "development_fmr_target": 0.005,
+      "selected_threshold": 0.901533016235,
+      "development_fmr": 0.005,
+      "threshold_source": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\test",
+      "feature_names": "similarity_score;embedding_l2_distance;embedding_abs_diff_mean;embedding_abs_diff_std;embedding_abs_diff_max;embedding_product_mean;embedding_product_std;similarity_x_log_pair_blur_mean;l2_x_log_pair_blur_mean;pair_blur_mean;pair_brightness_mean;pair_contrast_mean"
+    },
+    {
+      "method": "pair_mean_plus_blur_gap",
+      "development_fmr_target": 0.005,
+      "selected_threshold": 0.903312237954,
+      "development_fmr": 0.005,
+      "threshold_source": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\test",
+      "feature_names": "similarity_score;embedding_l2_distance;embedding_abs_diff_mean;embedding_abs_diff_std;embedding_abs_diff_max;embedding_product_mean;embedding_product_std;similarity_x_log_pair_blur_mean;l2_x_log_pair_blur_mean;pair_blur_mean;pair_brightness_mean;pair_contrast_mean;pair_blur_abs_gap"
+    },
+    {
+      "method": "pair_mean_plus_brightness_gap",
+      "development_fmr_target": 0.005,
+      "selected_threshold": 0.904345216632,
+      "development_fmr": 0.005,
+      "threshold_source": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\test",
+      "feature_names": "similarity_score;embedding_l2_distance;embedding_abs_diff_mean;embedding_abs_diff_std;embedding_abs_diff_max;embedding_product_mean;embedding_product_std;similarity_x_log_pair_blur_mean;l2_x_log_pair_blur_mean;pair_blur_mean;pair_brightness_mean;pair_contrast_mean;pair_brightness_abs_gap"
+    },
+    {
+      "method": "pair_mean_plus_contrast_gap",
+      "development_fmr_target": 0.005,
+      "selected_threshold": 0.888726025004,
+      "development_fmr": 0.005,
+      "threshold_source": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\test",
+      "feature_names": "similarity_score;embedding_l2_distance;embedding_abs_diff_mean;embedding_abs_diff_std;embedding_abs_diff_max;embedding_product_mean;embedding_product_std;similarity_x_log_pair_blur_mean;l2_x_log_pair_blur_mean;pair_blur_mean;pair_brightness_mean;pair_contrast_mean;pair_contrast_abs_gap"
+    },
+    {
+      "method": "pair_mean_plus_all_gaps",
+      "development_fmr_target": 0.005,
+      "selected_threshold": 0.903962563763,
+      "development_fmr": 0.005,
+      "threshold_source": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\test",
+      "feature_names": "similarity_score;embedding_l2_distance;embedding_abs_diff_mean;embedding_abs_diff_std;embedding_abs_diff_max;embedding_product_mean;embedding_product_std;similarity_x_log_pair_blur_mean;l2_x_log_pair_blur_mean;pair_blur_mean;pair_brightness_mean;pair_contrast_mean;pair_blur_abs_gap;pair_brightness_abs_gap;pair_contrast_abs_gap"
+    }
+  ]
+}

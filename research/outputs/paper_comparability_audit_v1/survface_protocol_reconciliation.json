@@ -1,0 +1,28 @@
+{
+  "archive_sha256": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+  "official_positive_table": "QMUL-SurvFace/Face_Verification_Test_Set/positive_pairs_names.mat",
+  "official_negative_table": "QMUL-SurvFace/Face_Verification_Test_Set/negative_pairs_names.mat",
+  "positive_rows": 5320,
+  "negative_rows_raw": 5320,
+  "negative_rows_unique": 5319,
+  "duplicate_negative_pairs": [
+    {
+      "pair": [
+        "7508_cam1_1.jpg",
+        "9587_cam2_65.jpg"
+      ],
+      "count": 2
+    }
+  ],
+  "prepared_pairs": 10639,
+  "prepared_matches_unique_archive_rows": true,
+  "official_matlab_source": "QMUL-SurvFace/Face_Verification_Evaluation/test_face_verification.m",
+  "official_matlab_source_sha256": "6e14fcbc8264c1e1228e09c8eec9650356c2577c87d1577a3378415fdbad60e2",
+  "scorer_checks": {
+    "expected_score_vector_size_5320": true,
+    "distance_score_lower_is_more_similar": true,
+    "nearest_far_operating_point": true,
+    "ten_fold_mean_accuracy": true
+  },
+  "interpretation": "Prepared pairs match every unique labeled pair in the released archive. The released MATLAB scorer expects 5,320 scores per class and therefore counts the duplicate negative row as a repeated trial. The challenge web description says one pair per 5,319 test identities, so the release files and prose differ by one genuine row; report the exact archive/scorer used."
+}

@@ -1,0 +1,6 @@
+cohort,identity_count,genuine_attempts,impostor_attempts,global_TAR,global_FMR,adapter_TAR,adapter_FMR,adapter_FMR_upper_95_one_sided,delta_TAR_adapter_minus_global_pp,paired_delta_CI_low_95_pp,paired_delta_CI_high_95_pp,paired_CI_excludes_zero,paired_CI_status
+first_internal_validation,600,1500,5000,0.07133333333333333,0.0042,0.08066666666666666,0.004,0.00694596656603731,0.9333333333333332,0.33376724521584317,1.6129303425385595,True,previously reported paired CI
+feature_ablation_validation,600,1500,5000,0.072,0.0048,0.08533333333333333,0.0046,0.007619923273855103,1.3333333333333335,0.7128854109651142,1.9972474716906392,True,previously reported paired CI
+quality_gap_validation,600,1500,5000,0.07333333333333333,0.0064,0.082,0.005,0.008333664283823141,0.8666666666666669,0.3333277814790147,1.451235260697867,True,previously reported paired CI
+quality_gap_replication,600,1500,5000,0.08733333333333333,0.003,0.092,0.0032,0.005749710733026955,0.4666666666666666,-0.06835386875346627,1.0445807535628573,False,secondary paired contrast computed retrospectively; not the cohort's primary comparison
+new_original_adapter_confirmation,600,1500,5000,0.08133333333333333,0.0028,0.09666666666666666,0.0022,0.004240068854181612,1.5333333333333337,0.749778610046446,2.440710661836444,True,predeclared paired CI

@@ -1,0 +1,16 @@
+{
+  "split": "test",
+  "score_rows": 6000,
+  "processed": 6000,
+  "failed": 0,
+  "rows_by_condition": {
+    "clean": 6000
+  },
+  "genuine_rows": 3000,
+  "impostor_rows": 3000,
+  "genuine_processed": 3000,
+  "impostor_processed": 3000,
+  "output": "research/outputs/xqlfw_nodetect_ablation/test_scores.csv",
+  "code_version": "features.py/1.0.0",
+  "generated_utc": "2026-08-29T12:05:13.361625+00:00"
+}

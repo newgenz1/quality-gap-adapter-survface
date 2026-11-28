@@ -1,0 +1,19 @@
+{
+  "strategy": "learned_quality_aware_calibration",
+  "alpha": 0.01,
+  "beta": 0.05,
+  "accept_threshold": 0.861818359462,
+  "reject_threshold": 0.24231230516012914,
+  "development_FMR": 0.01,
+  "development_FNMR": 0.8793333333333333,
+  "development_TAR": 0.1206666666666667,
+  "selective_policy": "learned_calibration uses accept_threshold as a forced-decision threshold. learned_selective accepts above accept_threshold, rejects below reject_threshold, and marks the middle as inconclusive; read it together with coverage.",
+  "features": [
+    "similarity_score",
+    "probe_blur_score",
+    "probe_brightness",
+    "probe_contrast",
+    "probe_face_area",
+    "probe_det_score"
+  ]
+}

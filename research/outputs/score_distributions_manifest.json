@@ -1,0 +1,67 @@
+{
+  "code_version": "figure_score_distributions.py/1.0.0",
+  "generated_utc": "2026-08-22T07:11:43.650206+00:00",
+  "fmr_target": 0.01,
+  "datasets": [
+    {
+      "label": "LFW",
+      "directory": "main_experiment",
+      "split": "test"
+    },
+    {
+      "label": "XQLFW",
+      "directory": "xqlfw_experiment",
+      "split": "test"
+    },
+    {
+      "label": "QMUL-SurvFace",
+      "directory": "survface_experiment",
+      "split": "test"
+    }
+  ],
+  "statistics": [
+    {
+      "label": "LFW",
+      "auc": 0.9795739861038324,
+      "d_prime": 3.010439174916347,
+      "genuine_mean": 0.4672873165692834,
+      "impostor_mean": 0.006485424906282829,
+      "genuine_trials": 2980,
+      "impostor_trials": 9925,
+      "eer": 0.04261854850979665,
+      "eer_threshold": 0.10720769315958023,
+      "eer_gap": 2.1976907342430296e-06
+    },
+    {
+      "label": "XQLFW",
+      "auc": 0.9624854202756516,
+      "d_prime": 2.5406261625713897,
+      "genuine_mean": 0.3440109129038443,
+      "impostor_mean": 0.008939423270008282,
+      "genuine_trials": 2940,
+      "impostor_trials": 2957,
+      "eer": 0.08851934415971324,
+      "eer_threshold": 0.0887310653924942,
+      "eer_gap": 0.00016794002010676878
+    },
+    {
+      "label": "QMUL-SurvFace",
+      "auc": 0.7457389242989029,
+      "d_prime": 0.9433812069454324,
+      "genuine_mean": 0.30275278199241756,
+      "impostor_mean": 0.15217966333087335,
+      "genuine_trials": 5320,
+      "impostor_trials": 5319,
+      "eer": 0.31976689820999193,
+      "eer_threshold": 0.19771897792816162,
+      "eer_gap": 6.011220945761897e-05
+    }
+  ],
+  "evaluation_mode": "recognition_only",
+  "marker_status": "the marker on each DET curve is fitted and measured on the same scores: an in-domain upper reference, not an achieved result",
+  "rendering": "inline SVG computed in Python; no plotting library, no external assets",
+  "outputs": [
+    "score_distributions_figure.html",
+    "score_distributions_manifest.json"
+  ]
+}

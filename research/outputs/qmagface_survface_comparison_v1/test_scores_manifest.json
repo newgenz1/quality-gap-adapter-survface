@@ -1,0 +1,16 @@
+{
+  "split": "test",
+  "score_rows": 6500,
+  "processed": 6500,
+  "failed": 0,
+  "rows_by_condition": {
+    "clean": 6500
+  },
+  "genuine_rows": 1500,
+  "impostor_rows": 5000,
+  "genuine_processed": 1500,
+  "impostor_processed": 5000,
+  "output": "research\\outputs\\qmagface_survface_comparison_v1\\test_scores.csv",
+  "code_version": "features.py/1.1.0",
+  "generated_utc": "2026-10-28T09:06:00.553166+00:00"
+}

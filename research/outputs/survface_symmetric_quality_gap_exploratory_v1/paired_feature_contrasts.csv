@@ -1,0 +1,3 @@
+cohort,contrast,delta_TAR,delta_TAR_ci_low_95,delta_TAR_ci_high_95,bootstrap_replicates
+survface_identity_validation_v1,symmetric_mean_plus_gap_minus_pair_mean,0.06533333333333333,0.05140147422165773,0.0794299731617717,5000
+survface_ablation_validation_v1,symmetric_mean_plus_gap_minus_pair_mean,0.06333333333333334,0.0498645000220936,0.07783681004409343,5000

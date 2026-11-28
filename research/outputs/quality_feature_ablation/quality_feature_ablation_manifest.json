@@ -1,0 +1,121 @@
+{
+  "code_version": "quality_feature_ablation.py/1.0.0",
+  "generated_utc": "2026-08-29T13:02:57.294866+00:00",
+  "status": "additive quality-feature ablation; no main artefact overwritten",
+  "train_dir": "/sessions/rcw-012ey87rzuzze1v1jnpftpiv/mnt/Face_recog/research/outputs/survface_calib",
+  "target_dirs": [
+    "survface_experiment"
+  ],
+  "alpha": 0.01,
+  "coverage_levels": [
+    0.2,
+    1.0
+  ],
+  "feature_sets": {
+    "score_only": [
+      "similarity_score"
+    ],
+    "score_plus_pair_stats": [
+      "embedding_abs_diff_max",
+      "embedding_abs_diff_mean",
+      "embedding_abs_diff_std",
+      "embedding_l2_distance",
+      "embedding_product_mean",
+      "embedding_product_std",
+      "similarity_score"
+    ],
+    "score_plus_quality": [
+      "probe_blur_score",
+      "probe_brightness",
+      "probe_contrast",
+      "probe_det_score",
+      "probe_face_area",
+      "similarity_score"
+    ],
+    "score_pair_quality_no_interactions": [
+      "embedding_abs_diff_max",
+      "embedding_abs_diff_mean",
+      "embedding_abs_diff_std",
+      "embedding_l2_distance",
+      "embedding_product_mean",
+      "embedding_product_std",
+      "probe_blur_score",
+      "probe_brightness",
+      "probe_contrast",
+      "probe_det_score",
+      "probe_face_area",
+      "similarity_score"
+    ],
+    "all_quality_aware": [
+      "embedding_abs_diff_max",
+      "embedding_abs_diff_mean",
+      "embedding_abs_diff_std",
+      "embedding_l2_distance",
+      "embedding_product_mean",
+      "embedding_product_std",
+      "l2_x_det_score",
+      "l2_x_log_blur",
+      "l2_x_log_face_area",
+      "probe_blur_score",
+      "probe_brightness",
+      "probe_contrast",
+      "probe_det_score",
+      "probe_face_area",
+      "similarity_score",
+      "similarity_x_det_score",
+      "similarity_x_log_blur",
+      "similarity_x_log_face_area"
+    ],
+    "score_plus_blur_only": [
+      "probe_blur_score",
+      "similarity_score"
+    ],
+    "score_plus_brightness_only": [
+      "probe_brightness",
+      "similarity_score"
+    ],
+    "score_plus_contrast_only": [
+      "probe_contrast",
+      "similarity_score"
+    ],
+    "score_plus_face_area_only": [
+      "probe_face_area",
+      "similarity_score"
+    ],
+    "score_plus_det_score_only": [
+      "probe_det_score",
+      "similarity_score"
+    ],
+    "all_quality_aware_minus_brightness": [
+      "embedding_abs_diff_max",
+      "embedding_abs_diff_mean",
+      "embedding_abs_diff_std",
+      "embedding_l2_distance",
+      "embedding_product_mean",
+      "embedding_product_std",
+      "l2_x_det_score",
+      "l2_x_log_blur",
+      "l2_x_log_face_area",
+      "probe_blur_score",
+      "probe_contrast",
+      "probe_det_score",
+      "probe_face_area",
+      "similarity_score",
+      "similarity_x_det_score",
+      "similarity_x_log_blur",
+      "similarity_x_log_face_area"
+    ],
+    "score_plus_quality_minus_brightness": [
+      "probe_blur_score",
+      "probe_contrast",
+      "probe_det_score",
+      "probe_face_area",
+      "similarity_score"
+    ]
+  },
+  "outputs": [
+    "quality_feature_ablation.csv",
+    "quality_feature_ablation.html",
+    "quality_feature_ablation_manifest.json"
+  ]
+}

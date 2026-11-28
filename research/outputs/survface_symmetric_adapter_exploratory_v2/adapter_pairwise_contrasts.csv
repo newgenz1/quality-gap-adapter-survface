@@ -1,0 +1,3 @@
+cohort,contrast,delta_TAR,delta_TAR_ci_low_95,delta_TAR_ci_high_95,bootstrap_replicates
+survface_identity_validation_v1,symmetric_adapter_minus_original_adapter,-0.0020000000000000018,-0.007869110792977618,0.003939592908732761,5000
+survface_ablation_validation_v1,symmetric_adapter_minus_original_adapter,-0.0013333333333333253,-0.0073186959414504316,0.004617490442975691,5000

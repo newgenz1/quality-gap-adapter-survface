@@ -1,0 +1,297 @@
+{
+  "experiment_id": "survface_ablation_validation_v1",
+  "created_utc": "2026-10-25T08:14:45.700446+00:00",
+  "status": "cohort and analysis locked before feature extraction and scoring",
+  "research_scope": "1:1 face verification; existing QMUL-SurvFace benchmark source; frozen backbone and adapter feature variants",
+  "validation_role": "new identity-disjoint internal replication cohort from SurvFace training_set",
+  "selection_caveat": "The primary ablation contrast was chosen after exploratory results on earlier SurvFace cohorts; this new cohort is reserved for a prospective replication, not a study-wide preregistration.",
+  "source_archive_sha256": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+  "excluded_partitions": {
+    "fit_identity_count": 600,
+    "threshold_calibration_identity_count": 600,
+    "previous_internal_validation_identity_count": 600,
+    "official_test_identity_count": 4863,
+    "unique_excluded_identity_count": 6663
+  },
+  "remaining_eligible_identity_counts_before_selection": {
+    "total": 3519,
+    "exactly_2_images": 1046,
+    "at_least_3_images": 2473
+  },
+  "selection": {
+    "seed": 20261031,
+    "selected_identity_count": 600,
+    "rule": "sample 179 identities with exactly two images and 421 with at least three; cap each identity at four images; select using IDs and image counts only",
+    "image_count_distribution": {
+      "b2": 179,
+      "b3_4": 421
+    },
+    "identity_hash": "d5f5d43d1adf2987526d50568d093264ed4fbeae2ea124d44d078105c3acc51d",
+    "overlap_counts": {
+      "fit": 0,
+      "threshold_calibration": 0,
+      "previous_internal_validation": 0,
+      "official_test": 0
+    }
+  },
+  "pair_protocol": {
+    "seed": 20261101,
+    "genuine_pairs": 1500,
+    "impostor_pairs": 5000,
+    "max_genuine_pairs_per_identity": 4,
+    "max_impostor_pairs_per_identity_pair": 1,
+    "report": {
+      "split": "test",
+      "pairs": 6500,
+      "genuine": 1500,
+      "impostor": 5000,
+      "unique_keys": 6500,
+      "validated": true
+    }
+  },
+  "feature_pipeline": {
+    "condition": "clean native SurvFace images",
+    "detection_alignment": "none; resize full pre-cropped face to 112x112",
+    "backbone": "buffalo_l/w600k_r50.onnx; frozen"
+  },
+  "frozen_variants": {
+    "cosine_only": [
+      "similarity_score"
+    ],
+    "cosine_plus_pair_statistics": [
+      "similarity_score",
+      "embedding_l2_distance",
+      "embedding_abs_diff_mean",
+      "embedding_abs_diff_std",
+      "embedding_abs_diff_max",
+      "embedding_product_mean",
+      "embedding_product_std"
+    ],
+    "cosine_plus_quality": [
+      "similarity_score",
+      "probe_blur_score",
+      "probe_brightness",
+      "probe_contrast"
+    ],
+    "cosine_pair_quality_no_interactions": [
+      "similarity_score",
+      "embedding_l2_distance",
+      "embedding_abs_diff_mean",
+      "embedding_abs_diff_std",
+      "embedding_abs_diff_max",
+      "embedding_product_mean",
+      "embedding_product_std",
+      "probe_blur_score",
+      "probe_brightness",
+      "probe_contrast"
+    ],
+    "full_12": [
+      "similarity_score",
+      "embedding_l2_distance",
+      "embedding_abs_diff_mean",
+      "embedding_abs_diff_std",
+      "embedding_abs_diff_max",
+      "embedding_product_mean",
+      "embedding_product_std",
+      "similarity_x_log_blur",
+      "l2_x_log_blur",
+      "probe_blur_score",
+      "probe_brightness",
+      "probe_contrast"
+    ],
+    "global_cosine": [
+      "similarity_score"
+    ]
+  },
+  "thresholds": {
+    "global_cosine": {
+      "0.100%": {
+        "threshold": 0.673327445984,
+        "calibration_FMR": 0.001,
+        "calibration_TAR": 0.02200000000000002
+      },
+      "0.500%": {
+        "threshold": 0.592734336853,
+        "calibration_FMR": 0.0048,
+        "calibration_TAR": 0.06399999999999995
+      },
+      "1.000%": {
+        "threshold": 0.525594055653,
+        "calibration_FMR": 0.0098,
+        "calibration_TAR": 0.11533333333333329
+      },
+      "2.000%": {
+        "threshold": 0.480997920036,
+        "calibration_FMR": 0.02,
+        "calibration_TAR": 0.15866666666666662
+      }
+    },
+    "cosine_only": {
+      "0.100%": {
+        "threshold": 0.933066877267,
+        "calibration_FMR": 0.0008,
+        "calibration_TAR": 0.021333333333333315
+      },
+      "0.500%": {
+        "threshold": 0.893728510697,
+        "calibration_FMR": 0.0048,
+        "calibration_TAR": 0.06399999999999995
+      },
+      "1.000%": {
+        "threshold": 0.850694698008,
+        "calibration_FMR": 0.0098,
+        "calibration_TAR": 0.11533333333333329
+      },
+      "2.000%": {
+        "threshold": 0.81479121478,
+        "calibration_FMR": 0.02,
+        "calibration_TAR": 0.15866666666666662
+      }
+    },
+    "cosine_plus_pair_statistics": {
+      "0.100%": {
+        "threshold": 0.945044265867,
+        "calibration_FMR": 0.001,
+        "calibration_TAR": 0.02400000000000002
+      },
+      "0.500%": {
+        "threshold": 0.901150753576,
+        "calibration_FMR": 0.005,
+        "calibration_TAR": 0.06999999999999995
+      },
+      "1.000%": {
+        "threshold": 0.85987053044,
+        "calibration_FMR": 0.01,
+        "calibration_TAR": 0.11599999999999999
+      },
+      "2.000%": {
+        "threshold": 0.821461659011,
+        "calibration_FMR": 0.0198,
+        "calibration_TAR": 0.15933333333333333
+      }
+    },
+    "cosine_plus_quality": {
+      "0.100%": {
+        "threshold": 0.924851367631,
+        "calibration_FMR": 0.001,
+        "calibration_TAR": 0.030000000000000027
+      },
+      "0.500%": {
+        "threshold": 0.888819459095,
+        "calibration_FMR": 0.005,
+        "calibration_TAR": 0.07399999999999995
+      },
+      "1.000%": {
+        "threshold": 0.855132689151,
+        "calibration_FMR": 0.0098,
+        "calibration_TAR": 0.11333333333333329
+      },
+      "2.000%": {
+        "threshold": 0.81581226448,
+        "calibration_FMR": 0.0198,
+        "calibration_TAR": 0.16933333333333334
+      }
+    },
+    "cosine_pair_quality_no_interactions": {
+      "0.100%": {
+        "threshold": 0.941008099891,
+        "calibration_FMR": 0.001,
+        "calibration_TAR": 0.03200000000000003
+      },
+      "0.500%": {
+        "threshold": 0.905779363698,
+        "calibration_FMR": 0.005,
+        "calibration_TAR": 0.07199999999999995
+      },
+      "1.000%": {
+        "threshold": 0.861911083191,
+        "calibration_FMR": 0.01,
+        "calibration_TAR": 0.11733333333333329
+      },
+      "2.000%": {
+        "threshold": 0.822492177246,
+        "calibration_FMR": 0.02,
+        "calibration_TAR": 0.16800000000000004
+      }
+    },
+    "full_12": {
+      "0.100%": {
+        "threshold": 0.946713400005,
+        "calibration_FMR": 0.0008,
+        "calibration_TAR": 0.02400000000000002
+      },
+      "0.500%": {
+        "threshold": 0.902681002966,
+        "calibration_FMR": 0.005,
+        "calibration_TAR": 0.07133333333333336
+      },
+      "1.000%": {
+        "threshold": 0.859351550486,
+        "calibration_FMR": 0.01,
+        "calibration_TAR": 0.12
+      },
+      "2.000%": {
+        "threshold": 0.818321577931,
+        "calibration_FMR": 0.02,
+        "calibration_TAR": 0.17000000000000004
+      }
+    }
+  },
+  "threshold_source": {
+    "partition": "existing 600-identity SurvFace threshold-calibration partition",
+    "selection_rule": "maximize calibration TAR subject to empirical calibration FMR <= alpha, with the conservative highest-threshold tie rule",
+    "operating_points": [
+      "0.100%",
+      "0.500%",
+      "1.000%",
+      "2.000%"
+    ],
+    "selection_or_tuning_on_new_cohort": false
+  },
+  "analysis_plan": {
+    "primary_alpha": 0.01,
+    "primary_contrast": "full_12 minus cosine_plus_pair_statistics in TAR",
+    "primary_fmr_limit": 0.01,
+    "candidate_alpha": 0.005,
+    "secondary_contrasts": [
+      "full_12 minus global_cosine",
+      "cosine_plus_quality minus cosine_only"
+    ],
+    "sensitivity_alphas": [
+      0.001,
+      0.02
+    ],
+    "metrics": [
+      "TAR",
+      "FMR",
+      "one-sided 95% FMR upper bound",
+      "AUC",
+      "processing failures"
+    ],
+    "uncertainty": {
+      "method": "paired identity-cluster bootstrap; genuine weight m_i and impostor weight m_i*m_j",
+      "replicates": 5000,
+      "seed": 20261102,
+      "intervals": "two-sided percentile 95% for TAR/FMR and paired TAR difference; one-sided percentile 95% upper bound for FMR",
+      "multiplicity_adjustment": "none; non-primary contrasts remain exploratory"
+    },
+    "processing_failure_policy": "failed genuine attempts remain in the TAR denominator as non-accepts; failed impostor attempts are excluded from FMR denominator and reported"
+  },
+  "inputs_sha256": {
+    "research\\raw\\survface\\QMUL-SurvFace-v1.zip": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+    "research\\outputs\\survface_calib\\dev_identities.csv": "5a2a3dfaf7c187bcb0af9c250759da10e7a6065de823a794ca00ceb5bcd45c68",
+    "research\\outputs\\survface_calib\\test_identities.csv": "48a7f54b484f0fecaa31d8e28476734d3912ae839755f763a9f63aaf81df82a9",
+    "research\\outputs\\survface_experiment\\test_pairs.csv": "1775e440107c3c1c0fb58683db26180b10c593f174adb0dd0b439f6f3ddd01e9",
+    "research\\outputs\\survface_identity_validation_v1\\test_identities.csv": "f7c7f5655d8c2023af71d446ea39b27b395dc48679af55a5e57f6acd598422b0",
+    "research\\outputs\\adapter_operating_point_sensitivity_exploratory_v1\\operating_point_metrics.csv": "606c793953529af0cd26a39dd6134f8ecb6799f1acadb2d69d8b2ad3561e6b3a",
+    "research\\outputs\\adapter_operating_point_sensitivity_exploratory_v1\\protocol_lock.json": "a82ead259c86380fe878db821142862d93958ccd9954caf1561ccbd5040cc36f",
+    "research\\prepare_survface_ablation_validation.py": "d9197aaf2ead9fcacbe90278569a6ca42d2bf65919d58fc8be9401d12ec65702"
+  },
+  "outputs_before_scoring": [
+    "test_identities.csv",
+    "test_images.csv",
+    "test_pairs.csv",
+    "protocol_lock.json",
+    "README.md"
+  ]
+}

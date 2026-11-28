@@ -1,0 +1,5 @@
+method,metric,point_estimate,ci_low,ci_high,ci_level,n_pair_rows_including_archive_duplicate,n_identities,n_replicates,n_valid,seed,note
+global,TAR,0.125,0.11579305536622007,0.13434253998754908,0.95,10640,4863,5000,5000,20261025,Identity-cluster percentile bootstrap of frozen decisions; duplicate negative row weighted as in released archive.
+global,FMR,0.011090225563909775,0.006519937234362945,0.016732308397364316,0.95,10640,4863,5000,5000,20261025,Identity-cluster percentile bootstrap of frozen decisions; duplicate negative row weighted as in released archive.
+adapter,TAR,0.12781954887218044,0.1185886533084809,0.13726621088488578,0.95,10640,4863,5000,5000,20261025,Identity-cluster percentile bootstrap of frozen decisions; duplicate negative row weighted as in released archive.
+adapter,FMR,0.010714285714285714,0.006203212436970675,0.016288882930973192,0.95,10640,4863,5000,5000,20261025,Identity-cluster percentile bootstrap of frozen decisions; duplicate negative row weighted as in released archive.

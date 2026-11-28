@@ -1,0 +1,26 @@
+{
+  "completed_utc": "2026-11-25T14:43:25.130384+00:00",
+  "protocol_lock_created_utc": "2026-11-25T14:30:12.105204+00:00",
+  "protocol_lock_sha256_at_evaluation": "8d6bd70188e0cc6c46233cf4bc5a5d71786a742916388952d18cfa26affe2129",
+  "locked_inputs_unchanged": true,
+  "magface_device": "cpu",
+  "magface_torch_version": "2.10.0+cpu",
+  "inputs_sha256": {
+    "research/outputs/mdpi_r1_fresh_idtest_cohort_v1/test_scores.csv": "dd1a2d01653656d3cbb63face92020d108a2c81918ecd3bada0d22f5749d3c69",
+    "research/outputs/mdpi_r1_fresh_idtest_cohort_v1/test_image_features.csv": "aed28d882331ff8f2705528141152ec965762b1448a8616145d65a05c41b53f5",
+    "research/outputs/mdpi_r1_fresh_idtest_cohort_v1/test_embeddings.npy": "9d3accd32d5f2f19a11cb3658c676f515a858d86b55b8c76e58091b593545d02",
+    "research/outputs/mdpi_r1_fresh_idtest_cohort_v1/test_scores_manifest.json": "82dcb0ec365c0df12f3075937b5fcb963c787a59d2e9b1fc6332cac1267befdd",
+    "research/outputs/mdpi_r1_fresh_idtest_cohort_v1/test_magface/extract_manifest.json": "bc9903f3c0dbac128730a3199ff76e4792375d7833f3e254dcc999dd6a46d502",
+    "research/outputs/mdpi_r1_fresh_idtest_cohort_v1/test_magface/magface_embeddings.npy": "df5e00c0e42a5eaaa37f96881a18b665b806dc9587927185539f041c948e7db6",
+    "research/evaluate_mdpi_r1_fresh_idtest_cohort.py": "477c4edfe850ea6a564a93f4800a03f1128cb5d59fe68c14e7edcc77b80a421d"
+  },
+  "outputs_sha256": {
+    "head_to_head_metrics.csv": "f3a871ddbc95fc02089e2da27bc57f9e55129d29c48d54d75c728c917a8cc250",
+    "paired_comparisons.csv": "10de5eb2f8c58e91fb37f04025d9756fc1f8f0d297488ab39329a8f6f52802a5",
+    "pair_predictions.csv": "afa596cabc801795e2dbb595105d1f146010d9ee31fa30fcfe6baf46a2758db6",
+    "camera_strata.csv": "86dc8499589e74430539ee397ac088e1ab2e33714ca511eda9c7b4df96e5f2e8",
+    "quality_summary.csv": "96c60aa57ab967707a2d5ea02e237511e5983c82f144ceaea6e8fcfa27a551b2",
+    "success_evaluation.json": "83e40d2121e6e34165c1aab45b2ea5c08038e9629fbe198290a8ad291c2648a3",
+    "REPORT.md": "aec861f9d1344d4bd0bb97acadb08c50481766307660db8a9bb4c408d0208ad4"
+  }
+}

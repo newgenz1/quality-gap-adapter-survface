@@ -1,0 +1,22 @@
+{
+  "generated_utc": "2026-10-25T04:51:33.910144+00:00",
+  "adapter_decisions": "research\\outputs\\metric_adapter_survcalib_features12_v2\\metric_adapter_decisions.csv",
+  "baseline_decisions": {
+    "main_experiment": "research\\outputs\\lfw_survcalib\\test_decisions.csv",
+    "xqlfw_experiment": "research\\outputs\\xqlfw_survcalib\\test_decisions.csv",
+    "survface_experiment": "research\\outputs\\survface_survcalib\\test_decisions.csv"
+  },
+  "score_files": {
+    "main_experiment": "research\\outputs\\main_experiment\\test_scores.csv",
+    "xqlfw_experiment": "research\\outputs\\xqlfw_experiment\\test_scores.csv",
+    "survface_experiment": "research\\outputs\\survface_experiment\\test_scores.csv"
+  },
+  "auc_method": "research.discriminability.roc_auc (Mann-Whitney U, mid-ranks; ties count one half)",
+  "matched_fmr_method": "research.discriminability.matched_fmr_comparison; threshold offset selected using test impostor scores",
+  "fmr_target": 0.01,
+  "matched_fmr_status": "DIAGNOSTIC ONLY; uses held-out test impostor labels/scores and is not deployable",
+  "outputs": [
+    "adapter_score_diagnostics.csv",
+    "adapter_score_diagnostics_manifest.json"
+  ]
+}

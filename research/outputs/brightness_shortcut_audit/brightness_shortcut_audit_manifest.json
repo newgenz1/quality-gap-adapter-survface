@@ -1,0 +1,13 @@
+{
+  "code_version": "brightness_shortcut_audit.py/1.0.0",
+  "generated_utc": "2026-08-29T12:26:54.185442+00:00",
+  "status": "read-only audit; nothing refit, no thresholds chosen",
+  "target_dataset": "survface_experiment",
+  "feature": "brightness",
+  "interpretation_limit": "The adapter consumes probe brightness only, not the pairwise difference, and dev/test identities are disjoint. These checks therefore bound the risk and forbid a quality claim; they do not prove the adapter exploits a shortcut.",
+  "outputs": [
+    "brightness_shortcut_audit.csv",
+    "brightness_shortcut_audit.html",
+    "brightness_shortcut_audit_manifest.json"
+  ]
+}

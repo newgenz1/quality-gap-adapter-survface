@@ -1,0 +1,21 @@
+{
+  "feature": "probe_blur_score",
+  "edges": [
+    473.563597,
+    1177.313279
+  ],
+  "labels": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "initial_bin_count": 3,
+  "final_bin_count": 3,
+  "quantile_method": "numpy.quantile(method='linear')",
+  "initial_edges": [
+    473.563597,
+    1177.313279
+  ],
+  "merge_history": [],
+  "fitting_source": "unique development probe observations"
+}

@@ -1,0 +1,48 @@
+2026-11-25 21:34:16,303 INFO    research.features | [FEAT] test units=1318 todo=1318
+2026-11-25 21:34:17,016 INFO    research.embedder | [EMBEDDER] model=w600k_r50.onnx sha256=4c06341c33c2ca1f providers=['CPUExecutionProvider']
+2026-11-25 21:34:17,016 INFO    research.features | [FEAT] detector=NO_DETECT providers=('CPUExecutionProvider',)
+2026-11-25 21:35:09,256 INFO    research.features | [FEAT] test 200/1318 (3.8 units/s, eta 4.9 min)
+2026-11-25 21:36:06,432 INFO    research.features | [FEAT] test 400/1318 (3.7 units/s, eta 4.2 min)
+2026-11-25 21:36:38,990 INFO    research.features | [FEAT] checkpoint at 500/1318
+2026-11-25 21:37:13,014 INFO    research.features | [FEAT] test 600/1318 (3.4 units/s, eta 3.5 min)
+2026-11-25 21:38:10,760 INFO    research.features | [FEAT] test 800/1318 (3.4 units/s, eta 2.5 min)
+2026-11-25 21:39:13,315 INFO    research.features | [FEAT] test 1000/1318 (3.4 units/s, eta 1.6 min)
+2026-11-25 21:39:13,336 INFO    research.features | [FEAT] checkpoint at 1000/1318
+2026-11-25 21:40:20,554 INFO    research.features | [FEAT] test 1200/1318 (3.3 units/s, eta 0.6 min)
+2026-11-25 21:41:06,520 INFO    research.features | [FEAT] test 1318/1318 (3.2 units/s, eta 0.0 min)
+{
+  "split": "test",
+  "units_total": 1318,
+  "units_processed_this_run": 1318,
+  "success": 1318,
+  "hard_failures": 0,
+  "warnings": 0,
+  "conditions": [
+    "clean"
+  ],
+  "no_detect": true,
+  "crop_no_align": false,
+  "preprocessing_mode": "no_detect_whole_image_resize",
+  "cache_key_includes_role": false,
+  "model_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "detector_sha256": "NO_DETECT",
+  "elapsed_s": 409.6,
+  "code_version": "features.py/1.1.0",
+  "generated_utc": "2026-11-25T14:41:06.682490+00:00"
+}
+{
+  "split": "test",
+  "score_rows": 6155,
+  "processed": 6155,
+  "failed": 0,
+  "rows_by_condition": {
+    "clean": 6155
+  },
+  "genuine_rows": 1155,
+  "impostor_rows": 5000,
+  "genuine_processed": 1155,
+  "impostor_processed": 5000,
+  "output": "research\\outputs\\mdpi_r1_fresh_idtest_cohort_v1\\test_scores.csv",
+  "code_version": "features.py/1.1.0",
+  "generated_utc": "2026-11-25T14:41:08.404157+00:00"
+}

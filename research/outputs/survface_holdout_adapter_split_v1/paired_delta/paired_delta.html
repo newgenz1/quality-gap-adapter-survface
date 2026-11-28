@@ -1,0 +1,35 @@
+<!doctype html><html lang='th'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Paired Delta Bootstrap</title>
+<style>body{font-family:Arial,'Leelawadee UI',sans-serif;margin:28px;line-height:1.5;color:#13202e;background:#f3f6f8}table{border-collapse:collapse;width:100%;font-size:14px;background:#fff;margin:10px 0 22px}th,td{border:1px solid #ccd3dc;padding:8px;text-align:left}th{background:#eaf1f8;font-size:12px;text-transform:uppercase;color:#53616a}.n{text-align:right;font-variant-numeric:tabular-nums}.yes{background:#e2f2e8;color:#23744a;font-weight:700}.no{background:#f7ecd4;color:#8c6414;font-weight:700}.note{color:#6b7780;font-size:13px}</style></head><body>
+<h1>Paired Identity-Level Bootstrap: proposed &minus; baseline</h1>
+<p>ทั้งสองวิธีถูกวัดบนคู่เดียวกันใน replicate เดียวกัน ผลต่างจึงเป็นแบบ paired และ CI แคบกว่าการเอา CI ของสองวิธีมาลบกัน · TAR = คู่ genuine ที่ถูก accept จริง หารด้วย genuine ทั้งหมด</p>
+<h2>main_experiment</h2>
+<table><thead><tr><th>Baseline</th><th>Metric</th><th class='n'>baseline</th><th class='n'>proposed</th><th class='n'>delta</th><th class='n'>95% CI ของ delta</th><th class='n'>p</th><th>CI ไม่คร่อมศูนย์</th></tr></thead><tbody>
+<tr><td>global</td><td>TAR</td><td class='n'>43.13%</td><td class='n'>44.23%</td><td class='n'>+1.10 pp</td><td class='n'>[+0.57 pp, +1.60 pp]</td><td class='n'>0.0000</td><td class='yes'>ใช่</td></tr>
+<tr><td>global</td><td>FMR</td><td class='n'>0.00%</td><td class='n'>0.00%</td><td class='n'>+0.00 pp</td><td class='n'>[+0.00 pp, +0.00 pp]</td><td class='n'>1.0000</td><td class='no'>ไม่</td></tr>
+<tr><td>quality_conditioned</td><td>TAR</td><td class='n'>43.17%</td><td class='n'>44.23%</td><td class='n'>+1.07 pp</td><td class='n'>[+0.54 pp, +1.58 pp]</td><td class='n'>0.0000</td><td class='yes'>ใช่</td></tr>
+<tr><td>quality_conditioned</td><td>FMR</td><td class='n'>0.00%</td><td class='n'>0.00%</td><td class='n'>+0.00 pp</td><td class='n'>[+0.00 pp, +0.00 pp]</td><td class='n'>1.0000</td><td class='no'>ไม่</td></tr>
+<tr><td>oracle</td><td>TAR</td><td class='n'>43.13%</td><td class='n'>44.23%</td><td class='n'>+1.10 pp</td><td class='n'>[+0.57 pp, +1.60 pp]</td><td class='n'>0.0000</td><td class='yes'>ใช่</td></tr>
+<tr><td>oracle</td><td>FMR</td><td class='n'>0.00%</td><td class='n'>0.00%</td><td class='n'>+0.00 pp</td><td class='n'>[+0.00 pp, +0.00 pp]</td><td class='n'>1.0000</td><td class='no'>ไม่</td></tr>
+</tbody></table>
+<h2>survface_experiment</h2>
+<table><thead><tr><th>Baseline</th><th>Metric</th><th class='n'>baseline</th><th class='n'>proposed</th><th class='n'>delta</th><th class='n'>95% CI ของ delta</th><th class='n'>p</th><th>CI ไม่คร่อมศูนย์</th></tr></thead><tbody>
+<tr><td>global</td><td>TAR</td><td class='n'>12.50%</td><td class='n'>12.78%</td><td class='n'>+0.28 pp</td><td class='n'>[-0.10 pp, +0.67 pp]</td><td class='n'>0.1750</td><td class='no'>ไม่</td></tr>
+<tr><td>global</td><td>FMR</td><td class='n'>1.11%</td><td class='n'>1.07%</td><td class='n'>-0.04 pp</td><td class='n'>[-0.29 pp, +0.23 pp]</td><td class='n'>0.8720</td><td class='no'>ไม่</td></tr>
+<tr><td>quality_conditioned</td><td>TAR</td><td class='n'>12.14%</td><td class='n'>12.78%</td><td class='n'>+0.64 pp</td><td class='n'>[+0.24 pp, +1.04 pp]</td><td class='n'>0.0020</td><td class='yes'>ใช่</td></tr>
+<tr><td>quality_conditioned</td><td>FMR</td><td class='n'>1.15%</td><td class='n'>1.07%</td><td class='n'>-0.08 pp</td><td class='n'>[-0.35 pp, +0.21 pp]</td><td class='n'>0.6070</td><td class='no'>ไม่</td></tr>
+<tr><td>oracle</td><td>TAR</td><td class='n'>12.50%</td><td class='n'>12.78%</td><td class='n'>+0.28 pp</td><td class='n'>[-0.10 pp, +0.67 pp]</td><td class='n'>0.1750</td><td class='no'>ไม่</td></tr>
+<tr><td>oracle</td><td>FMR</td><td class='n'>1.11%</td><td class='n'>1.07%</td><td class='n'>-0.04 pp</td><td class='n'>[-0.29 pp, +0.23 pp]</td><td class='n'>0.8720</td><td class='no'>ไม่</td></tr>
+</tbody></table>
+<h2>xqlfw_experiment</h2>
+<table><thead><tr><th>Baseline</th><th>Metric</th><th class='n'>baseline</th><th class='n'>proposed</th><th class='n'>delta</th><th class='n'>95% CI ของ delta</th><th class='n'>p</th><th>CI ไม่คร่อมศูนย์</th></tr></thead><tbody>
+<tr><td>global</td><td>TAR</td><td class='n'>15.90%</td><td class='n'>18.90%</td><td class='n'>+3.00 pp</td><td class='n'>[+2.29 pp, +3.69 pp]</td><td class='n'>0.0000</td><td class='yes'>ใช่</td></tr>
+<tr><td>global</td><td>FMR</td><td class='n'>0.00%</td><td class='n'>0.00%</td><td class='n'>+0.00 pp</td><td class='n'>[+0.00 pp, +0.00 pp]</td><td class='n'>1.0000</td><td class='no'>ไม่</td></tr>
+<tr><td>quality_conditioned</td><td>TAR</td><td class='n'>15.73%</td><td class='n'>18.90%</td><td class='n'>+3.17 pp</td><td class='n'>[+2.44 pp, +3.91 pp]</td><td class='n'>0.0000</td><td class='yes'>ใช่</td></tr>
+<tr><td>quality_conditioned</td><td>FMR</td><td class='n'>0.00%</td><td class='n'>0.00%</td><td class='n'>+0.00 pp</td><td class='n'>[+0.00 pp, +0.00 pp]</td><td class='n'>1.0000</td><td class='no'>ไม่</td></tr>
+<tr><td>oracle</td><td>TAR</td><td class='n'>15.90%</td><td class='n'>18.90%</td><td class='n'>+3.00 pp</td><td class='n'>[+2.29 pp, +3.69 pp]</td><td class='n'>0.0000</td><td class='yes'>ใช่</td></tr>
+<tr><td>oracle</td><td>FMR</td><td class='n'>0.00%</td><td class='n'>0.00%</td><td class='n'>+0.00 pp</td><td class='n'>[+0.00 pp, +0.00 pp]</td><td class='n'>1.0000</td><td class='no'>ไม่</td></tr>
+</tbody></table>
+<p class=note>p เป็น bootstrap two-sided sign p-value (2 x หางที่เล็กกว่าที่ศูนย์) ไม่ใช่ p จาก parametric test · delta ของ FMR ที่เป็นบวกแปลว่าวิธีที่เสนอปลอดภัยน้อยลง จึงต้องอ่านคู่กับ delta ของ TAR เสมอ</p>
+</body></html>

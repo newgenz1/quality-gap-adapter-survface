@@ -1,0 +1,17 @@
+{
+  "split": "test",
+  "score_rows": 13000,
+  "processed": 12905,
+  "failed": 95,
+  "rows_by_condition": {
+    "clean": 6500,
+    "low_resolution_32px_area-linear": 6500
+  },
+  "genuine_rows": 3000,
+  "impostor_rows": 10000,
+  "genuine_processed": 2980,
+  "impostor_processed": 9925,
+  "output": "research\\outputs\\main_experiment\\test_scores.csv",
+  "code_version": "features.py/1.0.0",
+  "generated_utc": "2026-07-27T08:01:49.530850+00:00"
+}

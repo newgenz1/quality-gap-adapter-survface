@@ -1,0 +1,23 @@
+{
+  "code_version": "learned_adapter.py/1.0.0",
+  "generated_utc": "2026-08-29T10:11:26.436467+00:00",
+  "status": "additive method-4 experiment; no main artefact overwritten",
+  "train_dir": "research/outputs/main_experiment",
+  "target_dirs": [
+    "main_experiment",
+    "xqlfw_experiment",
+    "survface_experiment"
+  ],
+  "alpha": 0.01,
+  "beta": 0.05,
+  "model": "logistic regression over cosine similarity and observable quality features",
+  "uses_condition_label": false,
+  "outputs": [
+    "adapter_model.json",
+    "learned_adapter_thresholds.json",
+    "adapter_metrics.csv",
+    "adapter_decisions.csv",
+    "adapter_report.html",
+    "adapter_manifest.json"
+  ]
+}

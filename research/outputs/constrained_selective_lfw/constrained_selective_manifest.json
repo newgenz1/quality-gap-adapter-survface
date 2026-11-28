@@ -1,0 +1,26 @@
+{
+  "code_version": "constrained_selective.py/2.0.0",
+  "generated_utc": "2026-08-29T12:21:20.999010+00:00",
+  "status": "additive proposed-v2 experiment; no main artefact overwritten",
+  "train_dir": "research/outputs/main_experiment",
+  "target_dirs": [
+    "main_experiment",
+    "xqlfw_experiment",
+    "survface_experiment"
+  ],
+  "alpha": 0.01,
+  "coverage_levels": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "outputs": [
+    "constrained_selective_model.json",
+    "constrained_selective_thresholds.json",
+    "constrained_selective_metrics.csv",
+    "constrained_selective_decisions.csv",
+    "constrained_selective_report.html",
+    "constrained_selective_manifest.json"
+  ]
+}

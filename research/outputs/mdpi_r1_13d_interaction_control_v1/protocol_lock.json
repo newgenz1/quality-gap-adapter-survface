@@ -1,0 +1,149 @@
+{
+  "analysis_id": "mdpi_r1_13d_interaction_control_v1",
+  "created_utc": "2026-11-23T15:02:56.887078+00:00",
+  "status": "post-hoc exploratory analysis; all evaluation cohorts were previously inspected",
+  "purpose": "test whether removing the two pair-mean blur interactions improves on the 15-feature model while retaining all three absolute quality gaps",
+  "fit": {
+    "identities": 600,
+    "seed": 20260727,
+    "source": "SurvFace fitting partition"
+  },
+  "calibration": {
+    "identities": 600,
+    "source": "disjoint SurvFace calibration partition"
+  },
+  "targets": [
+    0.01,
+    0.005
+  ],
+  "threshold_rule": "maximize calibration TAR subject to empirical FMR <= target and one-sided 95% identity-cluster bootstrap upper FMR <= target; highest threshold breaks ties",
+  "threshold_bootstrap": {
+    "replicates": 5000,
+    "seed": 20261107,
+    "identity_order_sha256": "5e23445b028588f911d2661d1068583f2c5da0ff27457ec227039be3abb6d0f7",
+    "multiplicity_matrix_sha256": "2cfe216926830f6f184c0cffbc1e41561d2be202456e559dc2ea9225e1edc47f",
+    "resampling": "draw 600 calibration identities with replacement; genuine pair weight is endpoint multiplicity; impostor pair weight is the endpoint multiplicity product"
+  },
+  "evaluation_bootstrap": {
+    "replicates": 5000,
+    "seed_base": 20261123,
+    "unit": "identity cluster; impostor weights are endpoint multiplicity products"
+  },
+  "models": {
+    "12D_pair_mean": {
+      "features": [
+        "similarity_score",
+        "embedding_l2_distance",
+        "embedding_abs_diff_mean",
+        "embedding_abs_diff_std",
+        "embedding_abs_diff_max",
+        "embedding_product_mean",
+        "embedding_product_std",
+        "similarity_x_log_pair_blur_mean",
+        "l2_x_log_pair_blur_mean",
+        "pair_blur_mean",
+        "pair_brightness_mean",
+        "pair_contrast_mean"
+      ],
+      "feature_count": 12,
+      "model_file": "12D_pair_mean_model.json"
+    },
+    "13D_no_blur_interactions": {
+      "features": [
+        "similarity_score",
+        "embedding_l2_distance",
+        "embedding_abs_diff_mean",
+        "embedding_abs_diff_std",
+        "embedding_abs_diff_max",
+        "embedding_product_mean",
+        "embedding_product_std",
+        "pair_blur_mean",
+        "pair_brightness_mean",
+        "pair_contrast_mean",
+        "pair_blur_abs_gap",
+        "pair_brightness_abs_gap",
+        "pair_contrast_abs_gap"
+      ],
+      "feature_count": 13,
+      "model_file": "13D_no_blur_interactions_model.json"
+    },
+    "15D_with_gaps": {
+      "features": [
+        "similarity_score",
+        "embedding_l2_distance",
+        "embedding_abs_diff_mean",
+        "embedding_abs_diff_std",
+        "embedding_abs_diff_max",
+        "embedding_product_mean",
+        "embedding_product_std",
+        "similarity_x_log_pair_blur_mean",
+        "l2_x_log_pair_blur_mean",
+        "pair_blur_mean",
+        "pair_brightness_mean",
+        "pair_contrast_mean",
+        "pair_blur_abs_gap",
+        "pair_brightness_abs_gap",
+        "pair_contrast_abs_gap"
+      ],
+      "feature_count": 15,
+      "model_file": "15D_with_gaps_model.json"
+    }
+  },
+  "removed_from_15D": [
+    "l2_x_log_pair_blur_mean",
+    "similarity_x_log_pair_blur_mean"
+  ],
+  "endpoint_reproduction": {
+    "12D_max_probability_difference": 0.0,
+    "15D_max_probability_difference": 0.0
+  },
+  "evaluation_cohorts": {
+    "internal_validation_1": "research\\outputs\\survface_symmetric_quality_gap_validation_v1",
+    "internal_replication_2": "research\\outputs\\survface_symmetric_quality_gap_replication_v1",
+    "519_identity_holdout": "research\\outputs\\qmagface_survface_comparison_v2",
+    "official_survface_test_retrospective": "research\\outputs\\survface_experiment"
+  },
+  "input_sha256_before_evaluation_parse": {
+    "research\\run_mdpi_13d_interaction_control_r1.py": "6fb3872c0697ca0a97ef3457483f697c1f747b494e08180ac1aa214e0c4e6473",
+    "research\\metric_adapter.py": "d626d965c97e0375235530e81927475504a5edce850189370401788676f9f0d9",
+    "research\\analyze_qmagface_survface_comparison_v2.py": "8cbe0a07c76e3660dd929eeed5a8646968323e66de07311d3564c1f5017e959f",
+    "research\\reanalyze_frozen_quality_gap_benchmarks.py": "afb1dd14caa915751c5ec0ff7a67058dcf8ec93a1d88a4bca2df4c1e14691f6c",
+    "research\\symmetric_quality_adapter_exploratory.py": "fa163250a5bb60fc4aff4896f53ef471014f0fa3a6e876ed315d903d0022c4db",
+    "research\\symmetric_quality_gap_exploratory.py": "3aae55378700a31752bec216bdac557c66b4c172b8a2f17486e511ff1755c722",
+    "research\\outputs\\survface_calib\\test_pairs.csv": "283757601cd8d33455a9e798aa367e96d6610f3a3a218b0ba810e9f20e62a747",
+    "research\\outputs\\survface_calib\\test_identities.csv": "48a7f54b484f0fecaa31d8e28476734d3912ae839755f763a9f63aaf81df82a9",
+    "research\\outputs\\survface_calib\\dev_pairs.csv": "d1325b2e4fac407d174310b3d13461f919042af4a8c7080e791439f2304e0b63",
+    "research\\outputs\\survface_calib\\dev_scores.csv": "a282211cec34c736f7359e35c1904658a298926d0950cb4c5a2b14a18b3930c3",
+    "research\\outputs\\survface_calib\\dev_image_features.csv": "f8051121195139f2fb2c9eb49c041eb720b968128c6159e5023e913db4805675",
+    "research\\outputs\\survface_calib\\dev_embeddings.npy": "76e04e2987def941857c0b5c9c3b264b96cb8eadad6b2b86cfcad79d803c50df",
+    "research\\outputs\\survface_calib\\test_scores.csv": "880f97a9c4e6e0d712d5d0570eda5fc20b3559aa5c2b3c8e2fe02c8d25b9d112",
+    "research\\outputs\\survface_calib\\test_image_features.csv": "998ff49dc985b2fd2995833fa72c5d4f8a5fca9d1aedb0f1560831bd667383c5",
+    "research\\outputs\\survface_calib\\test_embeddings.npy": "5fb7af653c9d1954a04ea7b7eeb23855be577419c59cb3006ba880d10bf1a6ba",
+    "research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+    "research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98",
+    "research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_pairs.csv": "ff2ed3a26b8f3ccc471f398bb99eae7a5f48fe4a028ab447bcedc6656c628386",
+    "research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_scores.csv": "f2dd117b4f92edb494d2cf8bf1aefbe3a1df423f8239565f1386693a3590bf8c",
+    "research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_image_features.csv": "81df65b2529be1b00437310886d27c1cffee35e02f4a6ee8b7a9cffca6cf9152",
+    "research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_embeddings.npy": "74b00fccbf02874df0dfc0c3491bfc5e180cdab89fb697232aa6dde1fd4139f2",
+    "research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_identities.csv": "ec66d47f5267fc7e4ca1254c07d5cb6b69f00156632b32d912c50cbac957323c",
+    "research\\outputs\\survface_symmetric_quality_gap_replication_v1\\test_pairs.csv": "aa4861e5c1e16fb823d0e2815f2589951e701492876553c4e814c0e6ad43326a",
+    "research\\outputs\\survface_symmetric_quality_gap_replication_v1\\test_scores.csv": "3ef96865a0b21fb1141b736cd9a5b0bdb525c7f3b23f5b41ef2e4735c66e21a6",
+    "research\\outputs\\survface_symmetric_quality_gap_replication_v1\\test_image_features.csv": "adcb6bd11f8da7bdce8571ce0662784b46b05e12afd3b62e85190f415f972efc",
+    "research\\outputs\\survface_symmetric_quality_gap_replication_v1\\test_embeddings.npy": "fcc4cb3d8608ba7808d58be462847ae95114ecbe66a3fd1235952d55078e0a00",
+    "research\\outputs\\survface_symmetric_quality_gap_replication_v1\\test_identities.csv": "0af54dce36752dcee83ef32257a67aa2a00efed405931ab69ef6d3c7b35ec681",
+    "research\\outputs\\qmagface_survface_comparison_v2\\test_pairs.csv": "1dbab104d2878e8537cf06fe371951f08bf5809f2dbc10a9509155ecd867eddc",
+    "research\\outputs\\qmagface_survface_comparison_v2\\test_scores.csv": "6ec70fa64728f1769b453165cfa0a5b91b3bc50a379b1f9970d5a43804624b79",
+    "research\\outputs\\qmagface_survface_comparison_v2\\test_image_features.csv": "6951f09c626b1ec0c1393c3d7f6a61f6202d88cb7166a5ab957ba6f8a3a848ed",
+    "research\\outputs\\qmagface_survface_comparison_v2\\test_embeddings.npy": "5a41d214d23d803c8451edac5374205ee65b68969b8fb27412e40881d28dcc0f",
+    "research\\outputs\\qmagface_survface_comparison_v2\\test_identities.csv": "6554956fc5ee64b8b7113b7be67583f2577d3780a31401e3090dc72e2d8536ad",
+    "research\\outputs\\survface_experiment\\test_pairs.csv": "1775e440107c3c1c0fb58683db26180b10c593f174adb0dd0b439f6f3ddd01e9",
+    "research\\outputs\\survface_experiment\\test_scores.csv": "9dc366ca62cd894d4a02f439a3df65020f425ace9791d871ed860d57f50d42f4",
+    "research\\outputs\\survface_experiment\\test_image_features.csv": "4abf8d7d92a6efb15306a13dd42b46ef1b4598cd727dff1c83c56d5f0d49e7f4",
+    "research\\outputs\\survface_experiment\\test_embeddings.npy": "22ad5e5f72933e95be2093ee3a3b18772884c33ad4ab40721fbd1f9a2bb2f5b7",
+    "research\\outputs\\survface_experiment\\test_identities.csv": "0aba7fef7268b4d57f1f4767088e16b5a678c95fc391c063c932087fb53faddd"
+  },
+  "limitations": [
+    "All evaluation cohorts have been viewed in prior analyses; results are not confirmatory.",
+    "This analysis cannot remove the feature-family post-selection issue."
+  ]
+}

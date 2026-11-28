@@ -1,0 +1,15 @@
+{
+  "code_version": "experiment.py/1.1.0",
+  "imported_utc": "2026-08-15T04:12:28.109899+00:00",
+  "calibration_source": "research/outputs/survface_calib",
+  "files": {
+    "dev_identities.csv": "5a2a3dfaf7c187bcb0af9c250759da10e7a6065de823a794ca00ceb5bcd45c68",
+    "dev_pairs.csv": "d1325b2e4fac407d174310b3d13461f919042af4a8c7080e791439f2304e0b63",
+    "dev_scores.csv": "a282211cec34c736f7359e35c1904658a298926d0950cb4c5a2b14a18b3930c3",
+    "global_thresholds.json": "31a890422d29d9d0bc461ff473dd91d2a8b643489ac81c3abdc1179d39349f5c",
+    "quality_bin_definition.json": "977c6fee6a1d89f36b0a90483176ece17697a53b45adb47a70ab443db9e5b32c",
+    "quality_conditioned_thresholds.json": "84bf0013bf9cdffa0e6098990fbc48067953a856398d555a03e4cb40102649c0",
+    "oracle_thresholds.json": "0e26a9465ec9ba603e0e893348138d2d892cc8067037afd9b9b67f57f23e513a"
+  },
+  "note": "Thresholds were fitted on the development split of survface_calib and are reused unchanged. No re-fitting occurred. The benchmark test set is therefore evaluated at operating points chosen without any sight of it."
+}

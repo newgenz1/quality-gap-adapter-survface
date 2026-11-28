@@ -1,0 +1,3 @@
+condition,genuine_trials,impostor_trials,genuine_unprocessed,impostor_unprocessed,auc,eer,eer_threshold,eer_gap,d_prime,genuine_mean,genuine_sd,impostor_mean,impostor_sd,tar_at_fmr_target,threshold_at_fmr_target,achieved_fmr_at_target,fmr_target,evaluation_mode
+clean,2940,2957,60,43,0.962485,0.088519,0.088731,0.000168,2.540626,0.344011,0.176471,0.008939,0.060377,0.818367,0.16601455,0.00980724,0.01,recognition_only
+POOLED,2940,2957,60,43,0.962485,0.088519,0.088731,0.000168,2.540626,0.344011,0.176471,0.008939,0.060377,0.818367,0.16601455,0.00980724,0.01,recognition_only

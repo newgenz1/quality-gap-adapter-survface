@@ -1,0 +1,13 @@
+{
+  "analysis_id": "survface_quality_gap_feature_ablation_v1",
+  "completed_utc": "2026-10-28T02:46:44.282674+00:00",
+  "status": "completed retrospective exploratory feature ablation",
+  "outputs": [
+    "protocol_lock.json",
+    "frozen_thresholds.csv",
+    "ablation_metrics.csv",
+    "paired_TAR_contrasts.csv",
+    "pair_predictions.csv",
+    "REPORT.md"
+  ]
+}

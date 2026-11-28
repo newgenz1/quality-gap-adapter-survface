@@ -1,0 +1,59 @@
+{
+  "experiment_id": "survface_conservative_threshold_dev_v1",
+  "purpose": "development-only threshold sensitivity; not benchmark evaluation",
+  "analysis_motivation": "Initiated after prior review of benchmark outcomes; exploratory and not blind or confirmatory.",
+  "created_runtime": "3.12.0",
+  "fit_source": "research\\outputs\\survface_calib\\dev",
+  "calibration_source": "research\\outputs\\survface_calib\\test",
+  "calibration_split_semantics": "The directory's 'test' split is a 600-identity holdout within the SurvFace training calibration source; it is not an official benchmark test set.",
+  "fit_identity_count": 600,
+  "calibration_identity_count": 600,
+  "fit_calibration_identity_overlap": 0,
+  "adapter_model": "research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_model.json",
+  "adapter_model_sha256": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4",
+  "feature_names": [
+    "similarity_score",
+    "embedding_l2_distance",
+    "embedding_abs_diff_mean",
+    "embedding_abs_diff_std",
+    "embedding_abs_diff_max",
+    "embedding_product_mean",
+    "embedding_product_std",
+    "similarity_x_log_blur",
+    "l2_x_log_blur",
+    "probe_blur_score",
+    "probe_brightness",
+    "probe_contrast"
+  ],
+  "alpha_targets": [
+    0.01,
+    0.005,
+    0.0025
+  ],
+  "threshold_rule": "maximize calibration TAR subject to calibration FMR <= alpha; conservative highest-threshold tie rule",
+  "calibration_TAR_warning": "Threshold and TAR are computed on the same calibration holdout. These TAR values are descriptive and are not independent validation estimates.",
+  "benchmark_test_data_read": false,
+  "input_hashes": {
+    "research\\outputs\\survface_calib\\split_manifest.json": "9ac2b83c8cd6103cf16ab101e85b3e30c2ebbb19304067875937092782728ebe",
+    "research\\outputs\\survface_calib\\dev_embeddings.npy": "76e04e2987def941857c0b5c9c3b264b96cb8eadad6b2b86cfcad79d803c50df",
+    "research\\outputs\\survface_calib\\dev_images.csv": "647e2eea50a94887d3a381b6fd8966c4d1573dd29ec171557702c86e06bb770b",
+    "research\\outputs\\survface_calib\\dev_image_features.csv": "f8051121195139f2fb2c9eb49c041eb720b968128c6159e5023e913db4805675",
+    "research\\outputs\\survface_calib\\dev_pairs.csv": "d1325b2e4fac407d174310b3d13461f919042af4a8c7080e791439f2304e0b63",
+    "research\\outputs\\survface_calib\\dev_scores.csv": "a282211cec34c736f7359e35c1904658a298926d0950cb4c5a2b14a18b3930c3",
+    "research\\outputs\\survface_calib\\dev_identities.csv": "5a2a3dfaf7c187bcb0af9c250759da10e7a6065de823a794ca00ceb5bcd45c68",
+    "research\\outputs\\survface_calib\\dev_features_manifest.json": "738850fa316bc41fba1b1ebf4e753eb03b94302e6ad46fe23bfbe611b79dc05e",
+    "research\\outputs\\survface_calib\\dev_scores_manifest.json": "64d66dd1313bc39da7f38edc49f3304b1e80b593f7f94df66cad5621b74b8dcb",
+    "research\\outputs\\survface_calib\\test_embeddings.npy": "5fb7af653c9d1954a04ea7b7eeb23855be577419c59cb3006ba880d10bf1a6ba",
+    "research\\outputs\\survface_calib\\test_images.csv": "182f3aa39444249a8a175013e4468aa7b9a36f7138be44ded6cffc69e78ef6b8",
+    "research\\outputs\\survface_calib\\test_image_features.csv": "998ff49dc985b2fd2995833fa72c5d4f8a5fca9d1aedb0f1560831bd667383c5",
+    "research\\outputs\\survface_calib\\test_pairs.csv": "283757601cd8d33455a9e798aa367e96d6610f3a3a218b0ba810e9f20e62a747",
+    "research\\outputs\\survface_calib\\test_scores.csv": "880f97a9c4e6e0d712d5d0570eda5fc20b3559aa5c2b3c8e2fe02c8d25b9d112",
+    "research\\outputs\\survface_calib\\test_identities.csv": "48a7f54b484f0fecaa31d8e28476734d3912ae839755f763a9f63aaf81df82a9",
+    "research\\outputs\\survface_calib\\test_features_manifest.json": "426f9a69d4afbae08929af68c55724d5954f76b43b391d10aba488de120ebd6a",
+    "research\\outputs\\survface_calib\\test_scores_manifest.json": "65898d601f36dfc4d624ad76260d99cc4fd80c1d8d4e4730181ee50acd06db20"
+  },
+  "outputs": [
+    "development_threshold_sweep.csv",
+    "development_threshold_sweep_manifest.json"
+  ]
+}

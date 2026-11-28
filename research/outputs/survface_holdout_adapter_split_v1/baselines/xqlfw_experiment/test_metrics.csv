@@ -1,0 +1,13 @@
+strategy,alpha,condition,evaluation_mode,observed_FMR,observed_FNMR,observed_TAR,false_matches,false_non_matches,genuine_trials,impostor_trials,processing_failures_genuine,processing_failures_impostor,meets_alpha_on_test,threshold_source
+global,0.01,clean,recognition_only,0.0,0.8377551,0.1622449,0,2463,2940,2957,60,43,True,global_thresholds.json
+global,0.01,clean,end_to_end,0.0,0.841,0.159,0,2523,3000,2957,60,43,True,global_thresholds.json
+global,0.01,POOLED,recognition_only,0.0,0.8377551,0.1622449,0,2463,2940,2957,60,43,True,global_thresholds.json
+global,0.01,POOLED,end_to_end,0.0,0.841,0.159,0,2523,3000,2957,60,43,True,global_thresholds.json
+quality_conditioned,0.01,clean,recognition_only,0.0,0.83945578,0.16054422,0,2468,2940,2957,60,43,True,quality_conditioned_thresholds.json
+quality_conditioned,0.01,clean,end_to_end,0.0,0.84266667,0.15733333,0,2528,3000,2957,60,43,True,quality_conditioned_thresholds.json
+quality_conditioned,0.01,POOLED,recognition_only,0.0,0.83945578,0.16054422,0,2468,2940,2957,60,43,True,quality_conditioned_thresholds.json
+quality_conditioned,0.01,POOLED,end_to_end,0.0,0.84266667,0.15733333,0,2528,3000,2957,60,43,True,quality_conditioned_thresholds.json
+oracle,0.01,clean,recognition_only,0.0,0.8377551,0.1622449,0,2463,2940,2957,60,43,True,"oracle_thresholds.json (DIAGNOSTIC, NOT DEPLOYABLE)"
+oracle,0.01,clean,end_to_end,0.0,0.841,0.159,0,2523,3000,2957,60,43,True,"oracle_thresholds.json (DIAGNOSTIC, NOT DEPLOYABLE)"
+oracle,0.01,POOLED,recognition_only,0.0,0.8377551,0.1622449,0,2463,2940,2957,60,43,True,"oracle_thresholds.json (DIAGNOSTIC, NOT DEPLOYABLE)"
+oracle,0.01,POOLED,end_to_end,0.0,0.841,0.159,0,2523,3000,2957,60,43,True,"oracle_thresholds.json (DIAGNOSTIC, NOT DEPLOYABLE)"

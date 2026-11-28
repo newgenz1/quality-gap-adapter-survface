@@ -1,0 +1,42 @@
+<!doctype html><html lang='th'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Alignment Ablation</title>
+<style>body{font-family:Arial,'Leelawadee UI',sans-serif;margin:28px;line-height:1.5;color:#13202e;background:#f3f6f8}table{border-collapse:collapse;width:100%;font-size:14px;background:#fff;margin:10px 0 22px}th,td{border:1px solid #ccd3dc;padding:8px;text-align:left}th{background:#eaf1f8;font-size:12px;text-transform:uppercase;color:#53616a}.n{text-align:right;font-variant-numeric:tabular-nums}.warn{border-left:4px solid #a13b2b;background:#f8e2de;padding:10px 12px;border-radius:0 6px 6px 0;margin:12px 0}.note{color:#6b7780;font-size:13px}</style></head><body>
+<h1>Alignment Ablation: แยกผลของคุณภาพภาพออกจากผลของการ align</h1>
+<p>อ่านลงคอลัมน์ = ผลของ <b>ชุดข้อมูล</b> · อ่านข้ามแถว = ผลของ <b>การ align</b> ทุกเซลล์ใช้ pair protocol และโมเดลเดียวกัน</p>
+<table><thead><tr><th>ชุดข้อมูล</th><th>Pipeline</th><th class='n'>nG</th><th class='n'>nI</th><th class='n'>AUC</th><th class='n'>EER</th><th class='n'>d-prime</th><th class='n'>TAR ceiling @FMR 1%</th></tr></thead><tbody>
+<tr><td>LFW clean</td><td>detect+align</td><td class='n'>1491</td><td class='n'>4965</td><td class='n'>0.9805</td><td class='n'>3.62%</td><td class='n'>5.094</td><td class='n'>96.31%</td></tr>
+<tr><td>LFW clean</td><td>no-detect</td><td class='n'>1500</td><td class='n'>5000</td><td class='n'>0.9630</td><td class='n'>9.86%</td><td class='n'>2.537</td><td class='n'>72.60%</td></tr>
+<tr><td>LFW 32px</td><td>detect+align</td><td class='n'>1489</td><td class='n'>4960</td><td class='n'>0.9788</td><td class='n'>4.63%</td><td class='n'>3.373</td><td class='n'>93.28%</td></tr>
+<tr><td>XQLFW</td><td>detect+align</td><td class='n'>2940</td><td class='n'>2957</td><td class='n'>0.9625</td><td class='n'>8.85%</td><td class='n'>2.541</td><td class='n'>81.84%</td></tr>
+<tr><td>XQLFW</td><td>no-detect</td><td class='n'>3000</td><td class='n'>3000</td><td class='n'>0.7264</td><td class='n'>33.23%</td><td class='n'>0.823</td><td class='n'>5.83%</td></tr>
+<tr><td>QMUL-SurvFace</td><td>no-detect</td><td class='n'>5320</td><td class='n'>5319</td><td class='n'>0.7457</td><td class='n'>31.98%</td><td class='n'>0.943</td><td class='n'>11.52%</td></tr>
+</tbody></table>
+<h2>เทียบบนคู่เดียวกันเป๊ะ (common pair intersection)</h2>
+<p>ตารางบนใช้จำนวนคู่ไม่เท่ากัน เพราะ detector ล้มเหลวบางภาพที่ pipeline no-detect ยังฝังได้ ตารางนี้จึงจำกัดเฉพาะ pair_id ที่ <b>ทั้งสอง pipeline ประมวลผลสำเร็จ</b> สิ่งเดียวที่ต่างกันระหว่างสองแถวคือกระบวนการเตรียมภาพ</p>
+<table><thead><tr><th>Contrast</th><th>ชุดข้อมูล</th><th>Pipeline</th><th class='n'>nG</th><th class='n'>nI</th><th class='n'>ตัดออก (G/I)</th><th class='n'>AUC</th><th class='n'>EER</th><th class='n'>d-prime</th><th class='n'>TAR ceiling</th></tr></thead><tbody>
+<tr><td>alignment_effect_on_clean_lfw</td><td>LFW clean</td><td>detect+align</td><td class='n'>1491</td><td class='n'>4965</td><td class='n'>0 / 0</td><td class='n'>0.9805</td><td class='n'>3.62%</td><td class='n'>5.094</td><td class='n'>96.31%</td></tr>
+<tr><td>alignment_effect_on_clean_lfw</td><td>LFW clean</td><td>no-detect</td><td class='n'>1491</td><td class='n'>4965</td><td class='n'>9 / 35</td><td class='n'>0.9636</td><td class='n'>9.66%</td><td class='n'>2.548</td><td class='n'>72.70%</td></tr>
+<tr><td>alignment_effect_on_xqlfw</td><td>XQLFW</td><td>detect+align</td><td class='n'>2940</td><td class='n'>2957</td><td class='n'>0 / 0</td><td class='n'>0.9625</td><td class='n'>8.85%</td><td class='n'>2.541</td><td class='n'>81.84%</td></tr>
+<tr><td>alignment_effect_on_xqlfw</td><td>XQLFW</td><td>no-detect</td><td class='n'>2940</td><td class='n'>2957</td><td class='n'>60 / 43</td><td class='n'>0.7315</td><td class='n'>32.93%</td><td class='n'>0.846</td><td class='n'>5.99%</td></tr>
+</tbody></table>
+<h2>ผลของปัจจัยเดียว</h2>
+<table><thead><tr><th>Contrast</th><th>คุมอะไรไว้</th><th>เปลี่ยนอะไร</th><th>Metric</th><th class='n'>จาก</th><th class='n'>เป็น</th><th class='n'>delta</th><th>pair matched</th></tr></thead><tbody>
+<tr><td>alignment_effect_on_clean_lfw</td><td>LFW clean images, identical pair set</td><td>alignment/preprocessing only</td><td>d_prime</td><td class='n'>5.094</td><td class='n'>2.548</td><td class='n'>-2.545</td><td>คู่เดียวกันเป๊ะ</td></tr>
+<tr><td>alignment_effect_on_clean_lfw</td><td>LFW clean images, identical pair set</td><td>alignment/preprocessing only</td><td>tar_at_fmr_target</td><td class='n'>96.31%</td><td class='n'>72.70%</td><td class='n'>-23.61 pp</td><td>คู่เดียวกันเป๊ะ</td></tr>
+<tr><td>alignment_effect_on_xqlfw</td><td>XQLFW images, identical pair set</td><td>alignment/preprocessing only</td><td>d_prime</td><td class='n'>2.541</td><td class='n'>0.846</td><td class='n'>-1.694</td><td>คู่เดียวกันเป๊ะ</td></tr>
+<tr><td>alignment_effect_on_xqlfw</td><td>XQLFW images, identical pair set</td><td>alignment/preprocessing only</td><td>tar_at_fmr_target</td><td class='n'>81.84%</td><td class='n'>5.99%</td><td class='n'>-75.85 pp</td><td>คู่เดียวกันเป๊ะ</td></tr>
+<tr><td>alignment_effect_on_clean_lfw</td><td>LFW clean images</td><td>alignment</td><td>d_prime</td><td class='n'>5.094</td><td class='n'>2.537</td><td class='n'>-2.557</td><td>คนละชุดคู่</td></tr>
+<tr><td>alignment_effect_on_clean_lfw</td><td>LFW clean images</td><td>alignment</td><td>tar_at_fmr_target</td><td class='n'>96.31%</td><td class='n'>72.60%</td><td class='n'>-23.71 pp</td><td>คนละชุดคู่</td></tr>
+<tr><td>alignment_effect_on_xqlfw</td><td>XQLFW images</td><td>alignment</td><td>d_prime</td><td class='n'>2.541</td><td class='n'>0.823</td><td class='n'>-1.718</td><td>คนละชุดคู่</td></tr>
+<tr><td>alignment_effect_on_xqlfw</td><td>XQLFW images</td><td>alignment</td><td>tar_at_fmr_target</td><td class='n'>81.84%</td><td class='n'>5.83%</td><td class='n'>-76.00 pp</td><td>คนละชุดคู่</td></tr>
+<tr><td>data_effect_nodetect_lfw_to_survface</td><td>no-detect pipeline</td><td>dataset</td><td>d_prime</td><td class='n'>2.537</td><td class='n'>0.943</td><td class='n'>-1.593</td><td>คนละชุดคู่</td></tr>
+<tr><td>data_effect_nodetect_lfw_to_survface</td><td>no-detect pipeline</td><td>dataset</td><td>tar_at_fmr_target</td><td class='n'>72.60%</td><td class='n'>11.52%</td><td class='n'>-61.08 pp</td><td>คนละชุดคู่</td></tr>
+<tr><td>data_effect_nodetect_lfw_to_xqlfw</td><td>no-detect pipeline</td><td>dataset</td><td>d_prime</td><td class='n'>2.537</td><td class='n'>0.823</td><td class='n'>-1.714</td><td>คนละชุดคู่</td></tr>
+<tr><td>data_effect_nodetect_lfw_to_xqlfw</td><td>no-detect pipeline</td><td>dataset</td><td>tar_at_fmr_target</td><td class='n'>72.60%</td><td class='n'>5.83%</td><td class='n'>-66.77 pp</td><td>คนละชุดคู่</td></tr>
+<tr><td>confounded_original_comparison</td><td>nothing (both factors vary)</td><td>dataset AND alignment</td><td>d_prime</td><td class='n'>5.094</td><td class='n'>0.943</td><td class='n'>-4.151</td><td>คนละชุดคู่</td></tr>
+<tr><td>confounded_original_comparison</td><td>nothing (both factors vary)</td><td>dataset AND alignment</td><td>tar_at_fmr_target</td><td class='n'>96.31%</td><td class='n'>11.52%</td><td class='n'>-84.79 pp</td><td>คนละชุดคู่</td></tr>
+</tbody></table>
+<div class='warn'><b>ข้อจำกัดที่ต้องรายงานคู่กันเสมอ:</b> ภาพ LFW และ XQLFW เป็นภาพเต็มเฟรม การรัน no-detect จึงย่อทั้งภาพรวมพื้นหลัง ในขณะที่ภาพ SurvFace เป็นครอปใบหน้าอยู่แล้ว ผลของการ align ที่วัดได้ในตารางนี้จึงเป็น <b>ขอบเขตบน</b> ของผลที่มีจริงในการเทียบกับ SurvFace ไม่ใช่ค่าประมาณแบบจุด</div>
+<p class=note>ทุกแถวเป็น diagnostic: TAR ceiling วาง operating point โดยใช้ impostor score ของ test set จึงห้ามรายงานเป็นผลของวิธีที่ deploy ได้</p>
+</body></html>

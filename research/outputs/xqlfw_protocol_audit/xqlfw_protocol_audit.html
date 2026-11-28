@@ -1,0 +1,9 @@
+<!doctype html><meta charset='utf-8'><title>XQLFW Protocol Audit</title>
+<style>body{font-family:Arial,sans-serif;margin:28px;line-height:1.45;color:#13202e}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #ccd3dc;padding:8px;text-align:left;vertical-align:top}th{background:#eaf1f8}.pass{color:#0a7a2f;font-weight:700}.fail{color:#b42318;font-weight:700}.note{color:#52606d}</style>
+<h1>XQLFW Identity-Overlap Protocol Audit</h1>
+<p>XQLFW derive จาก LFW ดังนั้น calibration identities ต้องไม่ซ้ำกับ XQLFW identities ถ้าจะรายงานเป็น benchmark อิสระสำหรับตีพิมพ์</p>
+<table><thead><tr><th>Calibration source</th><th>Calibration identities</th><th>XQLFW identities</th><th>Overlap</th><th>Status</th><th>ใช้ในรายงาน</th><th>Action</th></tr></thead><tbody>
+<tr><td>LFW dev / main_experiment</td><td>840</td><td>3743</td><td>824</td><td class=fail>FAIL_DIAGNOSTIC_ONLY</td><td>diagnostic only; do not report as independent XQLFW benchmark</td><td class=note>Rebuild the LFW calibration split excluding every XQLFW identity, or calibrate on a non-LFW dataset such as SurvFace.</td></tr>
+<tr><td>SurvFace dev / survface_calib</td><td>600</td><td>3743</td><td>0</td><td class=pass>PASS_DISJOINT</td><td>publish-valid calibration source for XQLFW</td><td class=note>May evaluate XQLFW without identity-overlap leakage from this calibration source.</td></tr>
+</tbody></table>
+<p class=note>Protocol ที่ปลอดภัยที่สุด: ใช้ SurvFace หรือชุดข้อมูลที่ไม่ derive จาก LFW เป็น calibration source เมื่อรายงาน XQLFW หรือ rebuild LFW dev โดย exclude identities ทั้งหมดของ XQLFW ก่อน calibrate threshold.</p>

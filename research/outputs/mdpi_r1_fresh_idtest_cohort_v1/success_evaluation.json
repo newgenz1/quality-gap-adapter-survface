@@ -1,0 +1,31 @@
+{
+  "primary_hypothesis": "At the 1.00% development-FMR target, the 15-feature quality-gap adapter has higher TAR than the 12-feature pair-mean adapter on this cohort.",
+  "criteria": [
+    {
+      "criterion": "the lower bound of the two-sided 95% identity-cluster bootstrap interval for paired TAR(15D) - TAR(12D) at the 1.00% target is above 0",
+      "value": 0.021126463170917396,
+      "met": true
+    },
+    {
+      "criterion": "the 15D adapter's observed FMR at the 1.00% target is <= 1.00%",
+      "value": 0.007,
+      "met": true
+    },
+    {
+      "criterion": "the one-sided 95% identity-cluster bootstrap upper bound of the 15D adapter's FMR at the 1.00% target is <= 1.00%",
+      "value": 0.010791513428768188,
+      "met": false
+    }
+  ],
+  "all_success_criteria_met": false,
+  "primary_contrast": {
+    "development_FMR_target": 0.01,
+    "contrast": "buffalo_l_quality_gap_adapter minus buffalo_l_pair_mean_adapter",
+    "primary": true,
+    "delta_TAR": 0.03636363636363636,
+    "delta_TAR_ci_low_95": 0.021126463170917396,
+    "delta_TAR_ci_high_95": 0.05202959656084654,
+    "bootstrap_replicates": 5000
+  },
+  "auc_difference_gap_minus_pair_mean": 0.06644606060606073
+}

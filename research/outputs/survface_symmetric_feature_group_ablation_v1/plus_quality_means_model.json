@@ -1,0 +1,85 @@
+{
+  "weights": [
+    0.18764198621695777,
+    -0.198624359578273,
+    -0.23335679460853645,
+    -0.08341906753375616,
+    -0.035081454949354086,
+    0.19840327253506265,
+    0.031957785022742394,
+    -0.17006923050764572,
+    0.20271468116499633,
+    -0.048816583679216985
+  ],
+  "intercept": -0.19881720896115684,
+  "preprocessor": {
+    "feature_names": [
+      "similarity_score",
+      "embedding_l2_distance",
+      "embedding_abs_diff_mean",
+      "embedding_abs_diff_std",
+      "embedding_abs_diff_max",
+      "embedding_product_mean",
+      "embedding_product_std",
+      "pair_blur_mean",
+      "pair_brightness_mean",
+      "pair_contrast_mean"
+    ],
+    "transforms": {
+      "similarity_score": "raw",
+      "embedding_l2_distance": "raw",
+      "embedding_abs_diff_mean": "raw",
+      "embedding_abs_diff_std": "raw",
+      "embedding_abs_diff_max": "raw",
+      "embedding_product_mean": "raw",
+      "embedding_product_std": "raw",
+      "pair_blur_mean": "log1p",
+      "pair_brightness_mean": "raw",
+      "pair_contrast_mean": "raw"
+    },
+    "medians": {
+      "similarity_score": 0.16315504163503647,
+      "embedding_l2_distance": 1.2937116697745945,
+      "embedding_abs_diff_mean": 0.04560813479616854,
+      "embedding_abs_diff_std": 0.03436521434139135,
+      "embedding_abs_diff_max": 0.1808909848332405,
+      "embedding_product_mean": 0.0003186622018584812,
+      "embedding_product_std": 0.0019881098895780736,
+      "pair_blur_mean": 907.1807145,
+      "pair_brightness_mean": 88.37854250000001,
+      "pair_contrast_mean": 34.00576125
+    },
+    "means": [
+      0.19201059660036116,
+      1.2640236321894947,
+      0.04459605222755875,
+      0.033631446765483686,
+      0.1811999389437691,
+      0.00037502069620391006,
+      0.0020010564231882776,
+      6.7668296078652315,
+      90.53488431846154,
+      34.61887976469231
+    ],
+    "scales": [
+      0.16039462899395754,
+      0.1349928424326001,
+      0.004805171945280311,
+      0.003638248274461188,
+      0.026821402734720355,
+      0.00031327075954606405,
+      0.00011755204995767183,
+      0.8413959521994276,
+      24.21763635070778,
+      9.034493317295004
+    ]
+  },
+  "train_loss": 0.5884430221747239,
+  "iterations": 1600,
+  "class_weight_positive": 2.1666666666666665,
+  "class_weight_negative": 0.65,
+  "model_type": "logistic_regression",
+  "output": "probability_same_person",
+  "uses_condition_label": false,
+  "feature_family": "compact pair-embedding statistics plus probe image quality"
+}

@@ -1,0 +1,19 @@
+bins_fitted_on,bins_source_dir,applied_to,target_dir,split,feature,bin,count,share,observations,max_share,effective_bins,bins_at_min_share,fitted_bin_count,source_edges,target_min,target_q25,target_median,target_q75,target_max,collapsed
+LFW dev,main_experiment,LFW,main_experiment,test,probe_blur_score,low,4288,0.331094,12951,0.33897,2.9998,3,3,10.373222;101.131934,3.02281,9.109714,24.214247,130.155879,2035.99965,False
+LFW dev,main_experiment,LFW,main_experiment,test,probe_blur_score,medium,4273,0.329936,12951,0.33897,2.9998,3,3,10.373222;101.131934,3.02281,9.109714,24.214247,130.155879,2035.99965,False
+LFW dev,main_experiment,LFW,main_experiment,test,probe_blur_score,high,4390,0.33897,12951,0.33897,2.9998,3,3,10.373222;101.131934,3.02281,9.109714,24.214247,130.155879,2035.99965,False
+LFW dev,main_experiment,XQLFW,xqlfw_experiment,test,probe_blur_score,low,2005,0.337428,5942,0.385392,2.9734,3,3,10.373222;101.131934,2.635322,8.334622,16.810215,215.98695,4038.929005,False
+LFW dev,main_experiment,XQLFW,xqlfw_experiment,test,probe_blur_score,medium,1647,0.277179,5942,0.385392,2.9734,3,3,10.373222;101.131934,2.635322,8.334622,16.810215,215.98695,4038.929005,False
+LFW dev,main_experiment,XQLFW,xqlfw_experiment,test,probe_blur_score,high,2290,0.385392,5942,0.385392,2.9734,3,3,10.373222;101.131934,2.635322,8.334622,16.810215,215.98695,4038.929005,False
+LFW dev,main_experiment,QMUL-SurvFace,survface_experiment,test,probe_blur_score,low,0,0.0,10639,0.951593,1.2139,2,3,10.373222;101.131934,10.919278,352.235411,755.834945,1469.291817,21087.147272,True
+LFW dev,main_experiment,QMUL-SurvFace,survface_experiment,test,probe_blur_score,medium,515,0.048407,10639,0.951593,1.2139,2,3,10.373222;101.131934,10.919278,352.235411,755.834945,1469.291817,21087.147272,True
+LFW dev,main_experiment,QMUL-SurvFace,survface_experiment,test,probe_blur_score,high,10124,0.951593,10639,0.951593,1.2139,2,3,10.373222;101.131934,10.919278,352.235411,755.834945,1469.291817,21087.147272,True
+SurvFace-train dev,survface_calib,LFW,main_experiment,test,probe_blur_score,low,12796,0.988032,12951,0.988032,1.0688,2,3,473.563597;1177.313279,3.02281,9.109714,24.214247,130.155879,2035.99965,True
+SurvFace-train dev,survface_calib,LFW,main_experiment,test,probe_blur_score,medium,150,0.011582,12951,0.988032,1.0688,2,3,473.563597;1177.313279,3.02281,9.109714,24.214247,130.155879,2035.99965,True
+SurvFace-train dev,survface_calib,LFW,main_experiment,test,probe_blur_score,high,5,0.000386,12951,0.988032,1.0688,2,3,473.563597;1177.313279,3.02281,9.109714,24.214247,130.155879,2035.99965,True
+SurvFace-train dev,survface_calib,XQLFW,xqlfw_experiment,test,probe_blur_score,low,5492,0.924268,5942,0.924268,1.3377,2,3,473.563597;1177.313279,2.635322,8.334622,16.810215,215.98695,4038.929005,True
+SurvFace-train dev,survface_calib,XQLFW,xqlfw_experiment,test,probe_blur_score,medium,410,0.069,5942,0.924268,1.3377,2,3,473.563597;1177.313279,2.635322,8.334622,16.810215,215.98695,4038.929005,True
+SurvFace-train dev,survface_calib,XQLFW,xqlfw_experiment,test,probe_blur_score,high,40,0.006732,5942,0.924268,1.3377,2,3,473.563597;1177.313279,2.635322,8.334622,16.810215,215.98695,4038.929005,True
+SurvFace-train dev,survface_calib,QMUL-SurvFace,survface_experiment,test,probe_blur_score,low,3577,0.336216,10639,0.336216,2.9999,3,3,473.563597;1177.313279,10.919278,352.235411,755.834945,1469.291817,21087.147272,False
+SurvFace-train dev,survface_calib,QMUL-SurvFace,survface_experiment,test,probe_blur_score,medium,3527,0.331516,10639,0.336216,2.9999,3,3,473.563597;1177.313279,10.919278,352.235411,755.834945,1469.291817,21087.147272,False
+SurvFace-train dev,survface_calib,QMUL-SurvFace,survface_experiment,test,probe_blur_score,high,3535,0.332268,10639,0.336216,2.9999,3,3,473.563597;1177.313279,10.919278,352.235411,755.834945,1469.291817,21087.147272,False

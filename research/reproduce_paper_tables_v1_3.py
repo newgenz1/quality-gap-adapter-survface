@@ -1,0 +1,194 @@
+"""Rebuild the v1.3 manuscript tables from saved experiment artifacts.
+
+This reporting utility does not rerun inference, fit models, or select
+thresholds. It writes a separate reproducibility snapshot and input hashes.
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Iterable
+
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "research/outputs/paper_tables_v1.3"
+
+
+def read_csv(path: Path) -> list[dict[str, str]]:
+    with path.open("r", encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def one(rows: Iterable[dict[str, str]], **criteria: str) -> dict[str, str]:
+    matches = [r for r in rows if all(r.get(k) == v for k, v in criteria.items())]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one row for {criteria}; found {len(matches)}")
+    return matches[0]
+
+
+def pct(value: str | float, digits: int = 2) -> str:
+    return f"{100.0 * float(value):.{digits}f}%"
+
+
+def signed_pp(value: str | float, digits: int = 2) -> str:
+    return f"{100.0 * float(value):+.{digits}f}"
+
+
+def ci_pp(row: dict[str, str]) -> str:
+    return f"[{signed_pp(row['delta_TAR_ci_low_95'])}, {signed_pp(row['delta_TAR_ci_high_95'])}]"
+
+
+def main() -> Path:
+    inputs = {
+        "operating_metrics": ROOT / "research/outputs/frozen_quality_gap_operating_points_v1/benchmark_metrics.csv",
+        "operating_contrasts": ROOT / "research/outputs/frozen_quality_gap_operating_points_v1/paired_TAR_contrasts.csv",
+        "validation_metrics": ROOT / "research/outputs/survface_symmetric_quality_gap_validation_v1/validation_metrics.csv",
+        "validation_contrasts": ROOT / "research/outputs/survface_symmetric_quality_gap_validation_v1/paired_contrasts.csv",
+        "replication_metrics": ROOT / "research/outputs/survface_symmetric_quality_gap_replication_v1/replication_metrics.csv",
+        "replication_contrasts": ROOT / "research/outputs/survface_symmetric_quality_gap_replication_v1/paired_TAR_contrasts.csv",
+        "ablation_metrics": ROOT / "research/outputs/survface_quality_gap_feature_ablation_v1/ablation_metrics.csv",
+        "ablation_contrasts": ROOT / "research/outputs/survface_quality_gap_feature_ablation_v1/paired_TAR_contrasts.csv",
+    }
+    data = {name: read_csv(path) for name, path in inputs.items()}
+
+    datasets = [
+        ("LFW pooled", "LFW"),
+        ("XQLFW", "XQLFW"),
+        ("QMUL-SurvFace official", "QMUL-SurvFace official test"),
+    ]
+    methods = [
+        ("global_cosine", "Global"),
+        ("symmetric_pair_mean", "Pair-mean"),
+        ("symmetric_mean_plus_gap", "Pair-mean + gaps"),
+    ]
+    sections = [
+        "# Reproduced Manuscript Tables — v1.3",
+        "",
+        "Generated from saved, versioned CSV artifacts. No inference, model fitting, or threshold selection is performed by this script.",
+        "",
+        "## Table 1A — Primary benchmark TAR at the frozen 1.00% development-FMR target",
+        "",
+        "| Benchmark | Global TAR | Pair-mean TAR | Pair-mean + gaps TAR | ΔTAR vs. pair-mean (95% CI) |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for label, dataset in datasets:
+        vals = {
+            method: one(data["operating_metrics"], dataset=dataset, method=method, development_fmr_target="0.01")
+            for method, _ in methods
+        }
+        delta = one(
+            data["operating_contrasts"], dataset=dataset,
+            contrast="symmetric_mean_plus_gap_minus_symmetric_pair_mean",
+            development_fmr_target="0.01",
+        )
+        sections.append(
+            f"| {label} | {pct(vals['global_cosine']['TAR'])} | "
+            f"{pct(vals['symmetric_pair_mean']['TAR'])} | {pct(vals['symmetric_mean_plus_gap']['TAR'])} | "
+            f"{signed_pp(delta['delta_TAR'])} pp {ci_pp(delta)} |"
+        )
+
+    sections += [
+        "",
+        "## Table 1B — Frozen-threshold FMR and AUC at the same operating point",
+        "",
+        "| Benchmark | Global FMR | Pair-mean FMR | Pair-mean + gaps FMR | AUC: global / pair-mean / gaps |",
+        "|---|---:|---:|---:|---|",
+    ]
+    for label, dataset in datasets:
+        vals = {
+            method: one(data["operating_metrics"], dataset=dataset, method=method, development_fmr_target="0.01")
+            for method, _ in methods
+        }
+        fmrs = " / ".join(pct(vals[m]["FMR"]) for m, _ in methods)
+        aucs = " / ".join(f"{float(vals[m]['AUC']):.4f}" for m, _ in methods)
+        sections.append(f"| {label} | " + " | ".join(pct(vals[m]["FMR"]) for m, _ in methods) + f" | {aucs} |")
+
+    sections += [
+        "",
+        "## Table 2 — Frozen 0.50% candidate on disjoint SurvFace cohorts",
+        "",
+        "| Cohort | Pair-mean TAR | Pair-mean + gaps TAR | ΔTAR (95% CI) | Gap FMR | One-sided 95% FMR upper bound |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    cohort_sources = [
+        ("Internal validation 1", "validation_metrics", "validation_contrasts", None),
+        ("Internal replication 2", "replication_metrics", "replication_contrasts", None),
+    ]
+    for label, metrics_key, contrasts_key, _ in cohort_sources:
+        pair = one(data[metrics_key], method="symmetric_pair_mean")
+        gap = one(data[metrics_key], method="symmetric_mean_plus_gap")
+        delta = one(data[contrasts_key], contrast="symmetric_mean_plus_gap_minus_symmetric_pair_mean")
+        sections.append(
+            f"| {label} | {pct(pair['TAR'])} | {pct(gap['TAR'])} | {signed_pp(delta['delta_TAR'])} pp {ci_pp(delta)} | "
+            f"{pct(gap['FMR'])} | {pct(gap['FMR_upper_95_one_sided'])} |"
+        )
+    off_pair = one(data["operating_metrics"], dataset="QMUL-SurvFace official test", method="symmetric_pair_mean", development_fmr_target="0.005")
+    off_gap = one(data["operating_metrics"], dataset="QMUL-SurvFace official test", method="symmetric_mean_plus_gap", development_fmr_target="0.005")
+    off_delta = one(data["operating_contrasts"], dataset="QMUL-SurvFace official test", contrast="symmetric_mean_plus_gap_minus_symmetric_pair_mean", development_fmr_target="0.005")
+    sections.append(
+        f"| Official SurvFace test (retrospective) | {pct(off_pair['TAR'])} | {pct(off_gap['TAR'])} | "
+        f"{signed_pp(off_delta['delta_TAR'])} pp {ci_pp(off_delta)} | {pct(off_gap['FMR'])} | {pct(off_gap['FMR_upper_95_one_sided'])} |"
+    )
+    sections += [
+        "",
+        "The official test row is retrospective and descriptive; the FMR rule was prospectively locked only for the internal identity cohorts.",
+        "",
+        "## Table 3 — Individual quality-gap ablation at the frozen 0.50% target",
+        "",
+        "| Variant | Internal replication TAR | Internal replication FMR | ΔTAR vs. pair-mean (95% CI) | Official SurvFace TAR | Official FMR | Official ΔTAR vs. pair-mean (95% CI) |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    ablation_variants = [
+        ("pair_mean", "Pair-mean only"),
+        ("pair_mean_plus_blur_gap", "+ blur gap"),
+        ("pair_mean_plus_brightness_gap", "+ brightness gap"),
+        ("pair_mean_plus_contrast_gap", "+ contrast gap"),
+        ("pair_mean_plus_all_gaps", "+ all three gaps"),
+    ]
+    for method, label in ablation_variants:
+        rep = one(data["ablation_metrics"], dataset="second_gap_replication", method=method)
+        official = one(data["ablation_metrics"], dataset="official_survface_test", method=method)
+        if method == "pair_mean":
+            rep_delta = official_delta = "—"
+        else:
+            rep_ci = one(data["ablation_contrasts"], dataset="second_gap_replication", contrast=f"{method}_minus_pair_mean")
+            off_ci = one(data["ablation_contrasts"], dataset="official_survface_test", contrast=f"{method}_minus_pair_mean")
+            rep_delta = f"{signed_pp(rep_ci['delta_TAR'])} pp {ci_pp(rep_ci)}"
+            official_delta = f"{signed_pp(off_ci['delta_TAR'])} pp {ci_pp(off_ci)}"
+        sections.append(
+            f"| {label} | {pct(rep['TAR'])} | {pct(rep['FMR'])} | {rep_delta} | "
+            f"{pct(official['TAR'])} | {pct(official['FMR'])} | {official_delta} |"
+        )
+
+    sections += [
+        "",
+        "## Source artifacts",
+        "",
+        *[f"- `{path.relative_to(ROOT).as_posix()}`" for path in inputs.values()],
+        "",
+    ]
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    output = OUT / "REPRODUCED_TABLES.md"
+    output.write_text("\n".join(sections), encoding="utf-8")
+    hashes = {}
+    for path in [Path(__file__), *inputs.values()]:
+        hashes[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+    manifest = {
+        "analysis_id": "paper_tables_v1.3",
+        "created_utc": datetime.now(timezone.utc).isoformat(),
+        "status": "tables reconstructed from saved artifacts; retrospective analyses remain descriptive",
+        "output": str(output),
+        "input_sha256": hashes,
+    }
+    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    print(output)
+    return output
+
+
+if __name__ == "__main__":
+    main()

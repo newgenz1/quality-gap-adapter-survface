@@ -1,0 +1,22 @@
+{
+  "analysis_id": "paper_tables_v1.2",
+  "created_utc": "2026-10-28T06:23:20.590476+00:00",
+  "status": "tables reconstructed from saved artifacts; retrospective analyses remain descriptive",
+  "output": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\paper_tables_v1.2\\REPRODUCED_TABLES.md",
+  "input_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\reproduce_paper_tables_v1_2.py": "dcdf9c6f5c95512cc91b8033f55fd836be07684e0161c38b04a3edaa62afcc93",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\frozen_quality_gap_operating_points_v1\\benchmark_metrics.csv": "46b55af981e6b38f4b03abb1a6d0dc768de1cfac7d11c32d44bb97acb0fe6687",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\frozen_quality_gap_operating_points_v1\\paired_TAR_contrasts.csv": "23d5d43bebc99428acd2329e0006c9e7454aef58a61450c3243d0e91a5168ff5",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\validation_metrics.csv": "8e80297a154f38fe5acaf84995bbba391319114c160223bca8feefed8bf66d95",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\paired_contrasts.csv": "816b5e46393d73a8a2d7679108f6eb2b5523dce86f89a4cf81a2fd3fa0a8a44e",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_replication_v1\\replication_metrics.csv": "3438c65df48d082d22498bccdaedc2e520e8ae494e6abc35e975d363f3f2e145",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_replication_v1\\paired_TAR_contrasts.csv": "967d73731f51ecb794b072ab71c03bb1e8b6eec2f4e67d60b274840f8782d5e1",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_quality_gap_feature_ablation_v1\\ablation_metrics.csv": "0176d9c95aee58c7a12914febb3c0006067068c5a57da397378b2360cc89c7cd",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_quality_gap_feature_ablation_v1\\paired_TAR_contrasts.csv": "8de1c1764d15df35aef67618a3822a7412c2e36db8db54d891a900c64eba9929",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_official_quality_gap_camera_audit_v1\\camera_stratified_metrics.csv": "264b86430e9a85fcf122694a538591cbc45fae1d7786c9f9195a35806e6eb8d2",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_official_quality_gap_camera_audit_v1\\camera_stratified_TAR_contrasts.csv": "81eca766294c52447a51a24398185b173f76ff1d0d5cf61d4d60a57e014d49c0",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\original_adapter_validation_consistency_v1\\cohort_comparison.csv": "e407cf09da20e6d9c33627c999b46c6f054880be42e8176723f8ea5b2e7e4a8a",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\detect_crop_noalign_ablation_v1\\preprocessing_metrics.csv": "79dd51ece8e06f676ac8ab21763df8f6d7dd45664a731aed5d50e4ee5cc40fd7",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\detect_crop_noalign_ablation_v1\\paired_preprocessing_contrasts.csv": "5afd760158df8f196fa02792b805c9b28f7160c50cc233e15c4f0e4121a311bc"
+  }
+}

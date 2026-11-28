@@ -1,0 +1,56 @@
+{
+  "generated_utc": "2026-10-25T05:36:27.956768+00:00",
+  "status": "retrospective uncertainty analysis; no model fit or threshold selection",
+  "target_dataset": "survface_experiment",
+  "experiment_dir": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_holdout_adapter_split_v1",
+  "resampling_unit": "identity; impostor pair weight is w[ref] * w[probe]",
+  "interval": "two-sided percentile bootstrap conditional on frozen model and decisions",
+  "ci_level": 0.95,
+  "n_replicates": 5000,
+  "seed": 20261025,
+  "point_estimates": [
+    {
+      "comparison": "global",
+      "method": "global",
+      "TAR": 0.125,
+      "FMR": 0.011092310584696372
+    },
+    {
+      "comparison": "global",
+      "method": "proposed_metric_adapter",
+      "TAR": 0.12781954887218044,
+      "FMR": 0.01071630005640158
+    },
+    {
+      "comparison": "quality_conditioned",
+      "method": "quality_conditioned",
+      "TAR": 0.12142857142857143,
+      "FMR": 0.011468321112991163
+    },
+    {
+      "comparison": "quality_conditioned",
+      "method": "proposed_metric_adapter",
+      "TAR": 0.12781954887218044,
+      "FMR": 0.01071630005640158
+    },
+    {
+      "comparison": "oracle",
+      "method": "oracle",
+      "TAR": 0.125,
+      "FMR": 0.011092310584696372
+    },
+    {
+      "comparison": "oracle",
+      "method": "proposed_metric_adapter",
+      "TAR": 0.12781954887218044,
+      "FMR": 0.01071630005640158
+    }
+  ],
+  "input_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_decisions.csv": "a3b48c3faec045f22570415255567f37358a744e994d6100e6620a8c1dd3ebca",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_holdout_adapter_split_v1\\baselines\\survface_experiment\\test_decisions.csv": "47f256705179480d48238f31fc40e4e4e9c48628c25ff5ba5047606aed0b061f",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_scores.csv": "9dc366ca62cd894d4a02f439a3df65020f425ace9791d871ed860d57f50d42f4"
+  },
+  "script_sha256": "ba682b9299ac567d79d0c215f14691a3d31add6d84dc2ba1d3090d2dc7debb4c",
+  "output": "absolute_rate_ci.csv"
+}

@@ -1,0 +1,17 @@
+# Datasets, model weights, and embeddings must not be committed
+research/raw/*
+!research/raw/README.md
+models/*
+!models/README.md
+research/external/
+*.npy
+*.npz
+*.onnx
+*.pth
+*.pt
+*.zip
+*.jpg
+*.jpeg
+.env
+__pycache__/
+*.pyc

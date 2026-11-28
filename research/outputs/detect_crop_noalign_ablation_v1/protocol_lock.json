@@ -1,0 +1,85 @@
+{
+  "analysis_id": "detect_crop_noalign_ablation_v1",
+  "created_utc": "2026-10-28T02:59:37.233782+00:00",
+  "status": "retrospective exploratory preprocessing ablation; benchmark results were already inspected",
+  "scope": "1:1 face verification; existing LFW and XQLFW clean test pair lists; no changes to the primary adapter or thesis scope",
+  "question": "Within each existing benchmark pair protocol, how do detect+five-point-align, detect+bounding-box-crop without landmark alignment, and whole-frame no-detect resizing differ?",
+  "pipelines": {
+    "detect_align": "Existing pipeline: detect largest face, five-point ArcFace alignment, resize to 112x112.",
+    "detect_crop_no_align": "Reuse the exact largest-face detector bbox recorded by each benchmark detect+align run; floor left/top and ceil right/bottom, clip to image, crop, resize to 112x112 with INTER_LINEAR; skip landmark alignment.",
+    "no_detect": "Existing reference ablation: resize the entire image/frame to 112x112 with INTER_LINEAR."
+  },
+  "fixed_factors": [
+    "same source images",
+    "same pair IDs and labels within each dataset",
+    "same frozen recognition checkpoint",
+    "same 112x112 ArcFace embedder input and normalization"
+  ],
+  "comparisons": [
+    "detect_align vs detect_crop_no_align uses the identical saved detector bbox per image and the common successfully processed pair intersection",
+    "detect_crop_no_align vs no_detect_whole_frame compares detector-box crop against whole-frame resize on the common successfully processed pair intersection"
+  ],
+  "metrics": "AUC, EER, d-prime, and TAR at an empirical 1% test-FMR operating point; the last metric is diagnostic only and is not a calibrated/deployable result.",
+  "failure_policy": "Report failures by pipeline; pair-matched analyses use only pair IDs successfully processed by all compared pipelines.",
+  "known_limitations": [
+    "The SurvFace source images are already face crops; no detector-crop condition is created for SurvFace because detector reliability on these tiny crops is not established.",
+    "Cross-dataset comparisons are descriptive, not pair-matched. This analysis does not prove image quality is causal.",
+    "This is retrospective because prior benchmark outcomes have been inspected."
+  ],
+  "datasets": {
+    "LFW": {
+      "source_pair_file": "research\\outputs\\lfw_nodetect_ablation\\test_pairs.csv",
+      "pair_count": 6500,
+      "pair_file_sha256": "e7f9c5f07644986f794e2f0fa6f80d39e1c32cfa8ac8151bd9280695f80d6a7c"
+    },
+    "XQLFW": {
+      "source_pair_file": "research\\outputs\\xqlfw_nodetect_ablation\\test_pairs.csv",
+      "pair_count": 6000,
+      "pair_file_sha256": "f7b30d871029adb1ff0abe6b5cf5027f10baa4604af206e0298f41046a6afa34"
+    }
+  },
+  "model_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "detector_sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+  "code_sha256_before_run": "1ac81e748a7e7daad60b5cad2b470165313f82184ca90f1889f84de6bbfb984a",
+  "resolved_pair_files": {
+    "lfw": {
+      "path": "research\\outputs\\detect_crop_noalign_ablation_v1\\lfw\\test_pairs.csv",
+      "sha256": "b84aae52276d5dafbd2aca954319a2ef1aac07b06dd2e7ff7f3cd5aaf21291a6",
+      "verified_image_references": 13000,
+      "image_path_resolution": "LFW paths use byte-hash-verified extracted images; XQLFW paths remain in the verified archive"
+    },
+    "xqlfw": {
+      "path": "research\\outputs\\detect_crop_noalign_ablation_v1\\xqlfw\\test_pairs.csv",
+      "sha256": "f7b30d871029adb1ff0abe6b5cf5027f10baa4604af206e0298f41046a6afa34",
+      "verified_image_references": 12000,
+      "image_path_resolution": "LFW paths use byte-hash-verified extracted images; XQLFW paths remain in the verified archive"
+    }
+  },
+  "path_resolution_check": "Every reference and probe image was SHA-256 checked against its pair-table digest before extraction.",
+  "uncertainty": {
+    "method": "paired identity-cluster bootstrap; genuine weight=reference identity multiplicity, impostor weight=product of endpoint identity multiplicities",
+    "replicates": 5000,
+    "seed": 20261028,
+    "interval": "percentile 95% CI for paired differences"
+  },
+  "cached_detector_feature_sources": {
+    "LFW": {
+      "path": "research/outputs/main_experiment/test_image_features.csv"
+    },
+    "XQLFW": {
+      "path": "research/outputs/xqlfw_experiment/test_image_features.csv"
+    }
+  },
+  "execution_note": "The direct-redetection prototype was stopped before any pair-level scoring; final preprocessing variant reuses existing detector boxes to hold detection exactly fixed and reduce computation.",
+  "scored_artifact_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\preprocessing_mode_ablation_v1.py": "10bef21c1df4e163f2be808781d8262713dfc959a7c62db10a5ce1785c5d04bb",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\features.py": "1ac81e748a7e7daad60b5cad2b470165313f82184ca90f1889f84de6bbfb984a",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\detect_crop_noalign_ablation_v1\\protocol_lock.json": "36718848ec517759866298ba53d6c4956927baa7936350985ee4dc1089d154dd",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\main_experiment\\test_scores.csv": "da925e2c772a27700429c73d12ceafd0d34617abd6f699ded1c709cc326af25a",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\detect_crop_noalign_ablation_v1\\lfw\\test_scores.csv": "d1a21dbd6cb2d93dd8e56600db6bed458d09d62792c963a11c47216aa2d165f2",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\lfw_nodetect_ablation\\test_scores.csv": "41d54082301a3f25af17910e697ca901d3c59d0ee3aed34dd5936d1bcbf665f9",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\xqlfw_experiment\\test_scores.csv": "6e9b35666885179c17944292f02d621175e48f2bb8a59a110669452d8ef0199f",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\detect_crop_noalign_ablation_v1\\xqlfw\\test_scores.csv": "6f31b1f53edf0e10abba549670a4c814a661aacb6fd6d065a056475c5f3b03a9",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\xqlfw_nodetect_ablation\\test_scores.csv": "c5a84b56ee4444d5772bb5d47dfb04cc48db9f50119a829f51cb31590c012386"
+  }
+}

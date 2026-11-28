@@ -1,0 +1,12 @@
+{
+  "experiment_id": "survface_symmetric_adapter_exploratory_v2",
+  "completed_utc": "2026-10-28T02:00:51.252029+00:00",
+  "protocol_lock": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\protocol_lock.json",
+  "model": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json",
+  "threshold": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_threshold.json",
+  "metrics": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\validation_metrics.csv",
+  "pair_order_sensitivity": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\pair_order_sensitivity.csv",
+  "pairwise_contrasts": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\adapter_pairwise_contrasts.csv",
+  "report": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\REPORT.md",
+  "status": "completed exploratory analysis; no prior model or result files modified"
+}

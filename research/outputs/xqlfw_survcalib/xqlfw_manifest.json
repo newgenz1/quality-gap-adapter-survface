@@ -1,0 +1,90 @@
+{
+  "code_version": "xqlfw_prepare.py/1.0.0",
+  "created_utc": "2026-07-30T10:19:10.775115+00:00",
+  "benchmark": {
+    "name": "XQLFW (Cross-Quality Labeled Faces in the Wild)",
+    "citation": "Knoche, M., Hoermann, S., Rigoll, G. Cross-Quality LFW: A Database for Analyzing Cross-Resolution Image Face Recognition in Unconstrained Environments. IEEE FG 2021. doi:10.1109/FG52635.2021.9666960",
+    "project_url": "https://martlgap.github.io/xqlfw/",
+    "role_in_this_study": "independent TEST benchmark only; thresholds are never calibrated on XQLFW"
+  },
+  "source_assets": {
+    "pairs_file": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\raw\\xqlfw\\xqlfw_pairs.txt",
+    "database": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\raw\\xqlfw\\xqlfw.zip",
+    "database_kind": "zip",
+    "pairs_file_sha256": "636852f90b886f3f56c73b13c9775f7ffcd37662dbb189c694f6a0a605b63b84",
+    "database_sha256": "1af459679fba23a12f4d83c82a81523eb930a4aec759eebefcbdde69a678962c"
+  },
+  "seed": 20260727,
+  "orientation_rule": "upstream XQLFW pair order preserved (img1=reference, img2=probe); deliberately NOT re-randomised, so results stay comparable with published XQLFW numbers",
+  "build_report": {
+    "protocol_lines": 6000,
+    "pairs_built": 6000,
+    "genuine": 3000,
+    "impostor": 3000,
+    "unique_images": 7263,
+    "duplicate_pairs_detected": 0,
+    "duplicate_pairs_kept": false,
+    "duplicate_examples": []
+  },
+  "validation": {
+    "split": "test",
+    "pairs": 6000,
+    "genuine": 3000,
+    "impostor": 3000,
+    "unique_keys": 6000,
+    "validated": true
+  },
+  "identities": 3743,
+  "leakage_check": {
+    "status": "FAIL_DIAGNOSTIC_ONLY",
+    "overlap": 824,
+    "overlap_examples": [
+      "Aaron_Peirsol",
+      "Abdel_Nasser_Assidi",
+      "Abdoulaye_Wade",
+      "Abdullah_Gul",
+      "Abdullah_al-Attiyah",
+      "Abel_Pacheco",
+      "Adel_Al-Jubeir",
+      "Adrien_Brody",
+      "Ahmed_Chalabi",
+      "Ahmet_Necdet_Sezer",
+      "Ai_Sugiyama",
+      "Aicha_El_Ouafi",
+      "Aitor_Gonzalez",
+      "Alan_Ball",
+      "Albrecht_Mentz",
+      "Alejandro_Atchugarry",
+      "Alejandro_Avila",
+      "Alejandro_Toledo",
+      "Aleksander_Kwasniewski",
+      "Alex_Penelas"
+    ],
+    "calibration_identities": 840,
+    "xqlfw_identities": 3743,
+    "calibration_source": "LFW development split",
+    "warning": "XQLFW shares identities with the LFW development split used to fit thresholds. Metrics from this run are for advisor/protocol review only and must not be reported as publish-valid benchmark results."
+  },
+  "alpha_feasibility": {
+    "impostor_trials": 3000,
+    "smallest_non_zero_observable_FMR": 0.0003333333333333333,
+    "targets": {
+      "0.01": {
+        "recommended_min_impostor_trials": 1000,
+        "available": true,
+        "reason": ""
+      },
+      "0.001": {
+        "recommended_min_impostor_trials": 10000,
+        "available": false,
+        "reason": "only 3000 impostor trials; 10000 recommended so that alpha=0.001 is estimable rather than resolved by a handful of trials"
+      }
+    }
+  },
+  "conditions_note": "XQLFW already encodes the quality variation in the data itself. Do NOT additionally apply this project's synthetic low-resolution degradation to XQLFW probes: run features with --clean-only.",
+  "outputs": [
+    "test_pairs.csv",
+    "test_identities.csv",
+    "xqlfw_manifest.json"
+  ]
+}

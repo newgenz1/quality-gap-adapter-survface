@@ -1,0 +1,38 @@
+{
+  "experiment_id": "survface_symmetric_quality_gap_validation_v1",
+  "evaluated_utc": "2026-10-28T02:21:20.321293+00:00",
+  "status": "completed on the fresh locked identity cohort",
+  "protocol_lock_sha256": "6e550d54c959b7bad0c4c23e21e22fd65569888799c77d57a377dc60bfea040e",
+  "evaluated_input_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\protocol_lock.json": "6e550d54c959b7bad0c4c23e21e22fd65569888799c77d57a377dc60bfea040e",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_identities.csv": "ec66d47f5267fc7e4ca1254c07d5cb6b69f00156632b32d912c50cbac957323c",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_images.csv": "7fe08ad73c3182490d6cb8ce8815e0ffeabe55efc8295bb254b5efd146285d5d",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_pairs.csv": "ff2ed3a26b8f3ccc471f398bb99eae7a5f48fe4a028ab447bcedc6656c628386",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_scores.csv": "f2dd117b4f92edb494d2cf8bf1aefbe3a1df423f8239565f1386693a3590bf8c",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_image_features.csv": "81df65b2529be1b00437310886d27c1cffee35e02f4a6ee8b7a9cffca6cf9152",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_embeddings.npy": "74b00fccbf02874df0dfc0c3491bfc5e180cdab89fb697232aa6dde1fd4139f2",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_features_manifest.json": "50d0affec8ae719becf9dafa39e64cb11329d3f416a3163adc0aaf8adf2251be",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_scores_manifest.json": "a64ee65651c35de77332bb831acadc2ce6518c62b80a663439ea6ea4f0bc18e5",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_model.json": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\evaluate_survface_quality_gap_validation.py": "c871b81377bc22bf4052fbfaef3d01b53ed3747cf48a4a6cd57efa8d56253323",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\symmetric_quality_adapter_exploratory.py": "fa163250a5bb60fc4aff4896f53ef471014f0fa3a6e876ed315d903d0022c4db",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\symmetric_quality_gap_exploratory.py": "3aae55378700a31752bec216bdac557c66b4c172b8a2f17486e511ff1755c722"
+  },
+  "processing_successes": 6500,
+  "pair_count": 6500,
+  "primary_contrast": {
+    "contrast": "symmetric_mean_plus_gap_minus_symmetric_pair_mean",
+    "delta_TAR": 0.05133333333333334,
+    "delta_TAR_ci_low_95": 0.03817738912381302,
+    "delta_TAR_ci_high_95": 0.064891601926833,
+    "bootstrap_replicates": 5000
+  },
+  "fmr_point": 0.0048,
+  "fmr_upper_95_one_sided": 0.00797997232471608,
+  "passes_combined_primary_rule": true,
+  "selection_caveat": "The quality-gap feature was chosen after exploratory evaluation on earlier SurvFace cohorts. This cohort is new and score-blind, but the study-wide method-selection process is not preregistered.",
+  "metrics_file": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\validation_metrics.csv",
+  "contrasts_file": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\paired_contrasts.csv"
+}

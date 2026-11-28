@@ -1,0 +1,3 @@
+calibration_source,calibration_identities,xqlfw_identities,overlap_count,status,role_in_report,recommended_action
+LFW dev / main_experiment,840,3743,824,FAIL_DIAGNOSTIC_ONLY,diagnostic only; do not report as independent XQLFW benchmark,"Rebuild the LFW calibration split excluding every XQLFW identity, or calibrate on a non-LFW dataset such as SurvFace."
+SurvFace dev / survface_calib,600,3743,0,PASS_DISJOINT,publish-valid calibration source for XQLFW,May evaluate XQLFW without identity-overlap leakage from this calibration source.

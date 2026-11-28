@@ -1,0 +1,12 @@
+{
+  "analysis_id": "frozen_quality_gap_operating_points_v1",
+  "completed_utc": "2026-10-28T02:32:42.786604+00:00",
+  "output_files": [
+    "frozen_thresholds.csv",
+    "benchmark_metrics.csv",
+    "paired_TAR_contrasts.csv",
+    "pair_predictions.csv",
+    "REPORT.md"
+  ],
+  "status": "completed retrospective analysis; earlier results preserved"
+}

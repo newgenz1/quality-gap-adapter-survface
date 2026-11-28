@@ -1,0 +1,25 @@
+{
+  "strategy": "quality_aware_metric_adapter",
+  "alpha": 0.01,
+  "beta": 0.05,
+  "accept_threshold": 0.873365133016,
+  "reject_threshold": 0.24535462113133896,
+  "development_FMR": 0.01,
+  "development_FNMR": 0.8826666666666667,
+  "development_TAR": 0.11733333333333329,
+  "selective_policy": "metric_adapter uses accept_threshold as a forced-decision threshold. metric_selective accepts above accept_threshold, rejects below reject_threshold, and marks the middle as inconclusive; coverage is part of the result.",
+  "features": [
+    "similarity_score",
+    "embedding_l2_distance",
+    "embedding_abs_diff_mean",
+    "embedding_abs_diff_std",
+    "embedding_abs_diff_max",
+    "embedding_product_mean",
+    "embedding_product_std",
+    "similarity_x_log_blur",
+    "l2_x_log_blur",
+    "probe_blur_score",
+    "probe_brightness",
+    "probe_contrast"
+  ]
+}

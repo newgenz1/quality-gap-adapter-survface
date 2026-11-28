@@ -1,0 +1,128 @@
+{
+  "experiment_id": "adapter_operating_point_sensitivity_exploratory_v1",
+  "created_utc": "2026-10-25T08:10:49.515875+00:00",
+  "code_version": "adapter_operating_point_sensitivity_exploratory.py/1.0.0",
+  "status": "exploratory retrospective sensitivity analysis",
+  "research_scope": "1:1 face verification; existing frozen-backbone adapter and fixed feature variants",
+  "purpose": "measure how TAR and FMR change across four source-calibrated operating points using existing SurvFace data",
+  "partitions": {
+    "fit": "existing 600-identity SurvFace fitting split",
+    "threshold_calibration": "existing disjoint 600-identity SurvFace calibration split",
+    "evaluation": "existing 600-identity identity-disjoint internal validation cohort",
+    "fit_calibration_validation_overlap": 0,
+    "evaluation_source": "QMUL-SurvFace training source; not external validation"
+  },
+  "alpha_targets": [
+    {
+      "alpha": 0.001,
+      "label": "0.1%"
+    },
+    {
+      "alpha": 0.005,
+      "label": "0.5%"
+    },
+    {
+      "alpha": 0.01,
+      "label": "1%"
+    },
+    {
+      "alpha": 0.02,
+      "label": "2%"
+    }
+  ],
+  "primary_operating_point": "1.0% source calibration FMR target",
+  "candidate_operating_point": "0.5% source calibration FMR target",
+  "sensitivity_operating_points": [
+    "0.1%",
+    "2.0%"
+  ],
+  "variants": {
+    "global_cosine": [
+      "cosine similarity"
+    ],
+    "cosine_only": [
+      "similarity_score"
+    ],
+    "cosine_plus_pair_statistics": [
+      "similarity_score",
+      "embedding_l2_distance",
+      "embedding_abs_diff_mean",
+      "embedding_abs_diff_std",
+      "embedding_abs_diff_max",
+      "embedding_product_mean",
+      "embedding_product_std"
+    ],
+    "cosine_plus_quality": [
+      "similarity_score",
+      "probe_blur_score",
+      "probe_brightness",
+      "probe_contrast"
+    ],
+    "cosine_pair_quality_no_interactions": [
+      "similarity_score",
+      "embedding_l2_distance",
+      "embedding_abs_diff_mean",
+      "embedding_abs_diff_std",
+      "embedding_abs_diff_max",
+      "embedding_product_mean",
+      "embedding_product_std",
+      "probe_blur_score",
+      "probe_brightness",
+      "probe_contrast"
+    ],
+    "full_12": [
+      "similarity_score",
+      "embedding_l2_distance",
+      "embedding_abs_diff_mean",
+      "embedding_abs_diff_std",
+      "embedding_abs_diff_max",
+      "embedding_product_mean",
+      "embedding_product_std",
+      "similarity_x_log_blur",
+      "l2_x_log_blur",
+      "probe_blur_score",
+      "probe_brightness",
+      "probe_contrast"
+    ]
+  },
+  "threshold_rule": "maximize source-calibration TAR subject to empirical source-calibration FMR <= alpha; conservative highest-threshold tie rule",
+  "evaluation_rule": "accept iff processed score >= frozen threshold; failed genuine trials count as non-accepts for TAR; failed impostor trials are excluded from FMR denominator and counted separately",
+  "uncertainty": {
+    "method": "paired identity-cluster bootstrap conditioning on fitted models and source-calibration thresholds",
+    "replicates": 5000,
+    "seed": 20261030,
+    "intervals": "two-sided percentile 95% for TAR/FMR and paired TAR deltas; one-sided percentile 95% upper bound for FMR",
+    "multiplicity_adjustment": "none; contrasts are exploratory"
+  },
+  "retrospective_limit": "The internal validation cohort and the 0.5% global/full-adapter results were previously evaluated. This sweep is not an untouched confirmatory test, does not select a final variant, and does not establish external generalization.",
+  "full_12_saved_model_max_probability_difference": 0.0,
+  "validation_processing_failures": {
+    "genuine": 0,
+    "impostor": 0
+  },
+  "input_sha256": {
+    "research\\outputs\\survface_calib\\dev_pairs.csv": "d1325b2e4fac407d174310b3d13461f919042af4a8c7080e791439f2304e0b63",
+    "research\\outputs\\survface_calib\\dev_scores.csv": "a282211cec34c736f7359e35c1904658a298926d0950cb4c5a2b14a18b3930c3",
+    "research\\outputs\\survface_calib\\dev_image_features.csv": "f8051121195139f2fb2c9eb49c041eb720b968128c6159e5023e913db4805675",
+    "research\\outputs\\survface_calib\\dev_embeddings.npy": "76e04e2987def941857c0b5c9c3b264b96cb8eadad6b2b86cfcad79d803c50df",
+    "research\\outputs\\survface_calib\\dev_identities.csv": "5a2a3dfaf7c187bcb0af9c250759da10e7a6065de823a794ca00ceb5bcd45c68",
+    "research\\outputs\\survface_calib\\test_pairs.csv": "283757601cd8d33455a9e798aa367e96d6610f3a3a218b0ba810e9f20e62a747",
+    "research\\outputs\\survface_calib\\test_scores.csv": "880f97a9c4e6e0d712d5d0570eda5fc20b3559aa5c2b3c8e2fe02c8d25b9d112",
+    "research\\outputs\\survface_calib\\test_image_features.csv": "998ff49dc985b2fd2995833fa72c5d4f8a5fca9d1aedb0f1560831bd667383c5",
+    "research\\outputs\\survface_calib\\test_embeddings.npy": "5fb7af653c9d1954a04ea7b7eeb23855be577419c59cb3006ba880d10bf1a6ba",
+    "research\\outputs\\survface_calib\\test_identities.csv": "48a7f54b484f0fecaa31d8e28476734d3912ae839755f763a9f63aaf81df82a9",
+    "research\\outputs\\survface_identity_validation_v1\\test_pairs.csv": "c61d56fe000de341e4e10afc188721497e7137a9b673fc1bba6d65de46388b55",
+    "research\\outputs\\survface_identity_validation_v1\\test_scores.csv": "56f05828abc6982ca94c4829baa56bcab7fa69aed51cd047f59829c7bd7c09ab",
+    "research\\outputs\\survface_identity_validation_v1\\test_image_features.csv": "c9328bb1dccbd076e8d22d269d48f6c07001c7f4f40f725c6cafb917b0aa8a3b",
+    "research\\outputs\\survface_identity_validation_v1\\test_embeddings.npy": "f62f4235b7d49ca38d071612b2bb164742a3d95f4c1e3c0a129c1fd334624ec6",
+    "research\\outputs\\survface_identity_validation_v1\\test_identities.csv": "f7c7f5655d8c2023af71d446ea39b27b395dc48679af55a5e57f6acd598422b0",
+    "research\\outputs\\survface_identity_validation_v1\\protocol_lock.json": "2e81bcb5e7195318bf1a1c5a6c725d9e2d1d163604ebef90aa7bb684f7cbefd2",
+    "research\\outputs\\survface_experiment\\test_pairs.csv": "1775e440107c3c1c0fb58683db26180b10c593f174adb0dd0b439f6f3ddd01e9",
+    "research\\outputs\\adapter_feature_ablation_exploratory_v1\\ablation_metrics.csv": "89e6bbd88117af94439bdd89d779d154e39026fbd8904b920914a869bb6a8bc5",
+    "research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_model.json": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4",
+    "research\\metric_adapter.py": "d626d965c97e0375235530e81927475504a5edce850189370401788676f9f0d9",
+    "research\\calibration.py": "357de1f04e982a841dd7cf474236a8f574c6a2f322f94c1f6df1bba886a76be7",
+    "research\\adapter_feature_ablation_exploratory.py": "06650672b388092d6ee95e185583eda3d3e192a6c1dd41fa94b5427850fce744",
+    "research\\adapter_operating_point_sensitivity_exploratory.py": "991574aae7da04ce8f9f8d2c2f0ca9eac4beb280fbb3d9484b1a3eb9511ac537"
+  }
+}

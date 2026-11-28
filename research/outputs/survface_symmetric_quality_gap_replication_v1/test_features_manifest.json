@@ -1,0 +1,18 @@
+{
+  "split": "test",
+  "units_total": 1970,
+  "units_processed_this_run": 1970,
+  "success": 1970,
+  "hard_failures": 0,
+  "warnings": 0,
+  "conditions": [
+    "clean"
+  ],
+  "no_detect": true,
+  "cache_key_includes_role": false,
+  "model_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "detector_sha256": "NO_DETECT",
+  "elapsed_s": 482.7,
+  "code_version": "features.py/1.0.0",
+  "generated_utc": "2026-10-28T02:43:51.720644+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "code_version": "method_strengthening_report.py/2.2.0",
+  "generated_utc": "2026-08-29T15:30:08.343433+00:00",
+  "status": "additive paper-strengthening report; no experiment artefacts modified",
+  "summary": {
+    "coverage_rows": 5,
+    "ci_rows": 2,
+    "ablation_rows": 12,
+    "fair_rows": 12,
+    "paired_delta_rows": 6,
+    "recommended_conservative_operating_point": "alpha=0.005, target_coverage=0.2"
+  },
+  "outputs": [
+    "METHOD_STRENGTHENING_REPORT.md",
+    "METHOD_STRENGTHENING_REPORT.html",
+    "method_strengthening_manifest.json"
+  ]
+}

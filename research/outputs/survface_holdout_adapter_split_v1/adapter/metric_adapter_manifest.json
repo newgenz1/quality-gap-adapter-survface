@@ -1,0 +1,49 @@
+{
+  "code_version": "metric_adapter.py/1.3.0",
+  "generated_utc": "2026-10-25T05:15:35.456575+00:00",
+  "status": "adapter fit on dev identities; probability threshold selected on a disjoint SurvFace-training identity holdout",
+  "train_dir": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib",
+  "fit_split": "dev",
+  "fit_pair_rows": 6500,
+  "fit_identity_count": 600,
+  "fit_identity_sha256": "6eecd7559c2695c21cea7536195582b026459c852e8856ffa4bf4c7ad07b7fae",
+  "calibration_dir": "research\\outputs\\survface_calib",
+  "calibration_split": "test",
+  "calibration_role": "development threshold calibration only",
+  "calibration_pair_rows": 6500,
+  "calibration_identity_count": 600,
+  "calibration_identity_sha256": "7542a2c565091d457622af0e5ed7c080f4fc2131ee23b4666c4749e201aadbaf",
+  "fit_calibration_identity_overlap": 0,
+  "feature_profile": "survface_supported_12",
+  "feature_names": [
+    "similarity_score",
+    "embedding_l2_distance",
+    "embedding_abs_diff_mean",
+    "embedding_abs_diff_std",
+    "embedding_abs_diff_max",
+    "embedding_product_mean",
+    "embedding_product_std",
+    "similarity_x_log_blur",
+    "l2_x_log_blur",
+    "probe_blur_score",
+    "probe_brightness",
+    "probe_contrast"
+  ],
+  "excluded_features": [
+    "l2_x_det_score",
+    "l2_x_log_face_area",
+    "probe_det_score",
+    "probe_face_area",
+    "similarity_x_det_score",
+    "similarity_x_log_face_area"
+  ],
+  "test_data_prior_exposure": "The benchmark results were examined in earlier preliminary runs; this snapshot does not restore blind-test status and the new results are retrospective.",
+  "outputs": [
+    "metric_adapter_model.json",
+    "metric_adapter_thresholds.json",
+    "metric_adapter_metrics.csv",
+    "metric_adapter_decisions.csv",
+    "coverage_sweep_metrics.csv",
+    "metric_adapter_manifest.json"
+  ]
+}

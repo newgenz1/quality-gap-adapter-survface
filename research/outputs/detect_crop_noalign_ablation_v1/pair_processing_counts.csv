@@ -1,0 +1,3 @@
+dataset,pair_ids_in_protocol,triple_common_successful_pairs,identities_in_common_pairs,detect_align_successful_pairs,detect_align_failed_pairs,detect_crop_no_align_successful_pairs,detect_crop_no_align_failed_pairs,no_detect_successful_pairs,no_detect_failed_pairs
+LFW,6500,6456,840,6456,44,6456,44,6500,0
+XQLFW,6000,5897,3714,5897,103,5897,103,6000,0

@@ -1,0 +1,20 @@
+{
+  "split": "test",
+  "units_total": 1318,
+  "units_processed_this_run": 1318,
+  "success": 1318,
+  "hard_failures": 0,
+  "warnings": 0,
+  "conditions": [
+    "clean"
+  ],
+  "no_detect": true,
+  "crop_no_align": false,
+  "preprocessing_mode": "no_detect_whole_image_resize",
+  "cache_key_includes_role": false,
+  "model_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "detector_sha256": "NO_DETECT",
+  "elapsed_s": 409.6,
+  "code_version": "features.py/1.1.0",
+  "generated_utc": "2026-11-25T14:41:06.682490+00:00"
+}

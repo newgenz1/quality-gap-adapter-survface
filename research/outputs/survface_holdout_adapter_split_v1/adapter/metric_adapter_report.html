@@ -1,0 +1,32 @@
+<!doctype html><meta charset='utf-8'><title>Metric Adapter Report</title>
+<style>body{font-family:Arial,sans-serif;margin:28px;line-height:1.45;color:#13202e}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #ccd3dc;padding:8px;text-align:left}th{background:#eaf1f8}.pass{color:#0a7a2f;font-weight:700}.fail{color:#b42318;font-weight:700}.note{color:#52606d}</style>
+<h1>Method 4: Quality-Aware Metric Adapter</h1>
+<p>ผลนี้เป็น add-on experiment จาก embedding คู่ภาพ + คุณภาพภาพ probe อ่าน artefacts เดิมแบบ read-only และเขียนผลแยกจาก baseline</p>
+<table><thead><tr><th>Dataset</th><th>Method</th><th>FMR</th><th>FNMR</th><th>Coverage</th><th>Inconclusive</th><th>คุม FMR≤1%</th><th>หมายเหตุ</th></tr></thead><tbody>
+<tr><td>main_experiment</td><td>metric_adapter</td><td>0.00%</td><td>55.77%</td><td>100.00%</td><td>0.00%</td><td class=pass>ผ่าน</td><td class=note>forced decision from adapted embedding-quality probability</td></tr>
+<tr><td>main_experiment</td><td>metric_selective</td><td>0.00%</td><td>1.33%</td><td>31.54%</td><td>68.46%</td><td class=pass>ผ่าน</td><td class=note>selective method; inconclusive is a non-decision and must be read with coverage</td></tr>
+<tr><td>xqlfw_experiment</td><td>metric_adapter</td><td>0.00%</td><td>81.10%</td><td>100.00%</td><td>0.00%</td><td class=pass>ผ่าน</td><td class=note>forced decision from adapted embedding-quality probability</td></tr>
+<tr><td>xqlfw_experiment</td><td>metric_selective</td><td>0.00%</td><td>1.63%</td><td>22.48%</td><td>77.52%</td><td class=pass>ผ่าน</td><td class=note>selective method; inconclusive is a non-decision and must be read with coverage</td></tr>
+<tr><td>survface_experiment</td><td>metric_adapter</td><td>1.07%</td><td>87.22%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>forced decision from adapted embedding-quality probability</td></tr>
+<tr><td>survface_experiment</td><td>metric_selective</td><td>1.07%</td><td>5.45%</td><td>20.19%</td><td>79.81%</td><td class=fail>ไม่ผ่าน</td><td class=note>selective method; inconclusive is a non-decision and must be read with coverage</td></tr>
+</tbody></table>
+<p class=note>metric_selective ต้องอ่านคู่กับ coverage เพราะบางคู่ถูกส่งเป็น inconclusive</p>
+<h2>Coverage-Controlled Sweep</h2>
+<p>ตารางนี้ใช้ threshold เดียวกัน แต่เปลี่ยนระดับ coverage เพื่อวัด trade-off ระหว่าง error กับจำนวนคู่ที่ระบบยอมตัดสินใจ</p>
+<table><thead><tr><th>Dataset</th><th>Target coverage</th><th>Actual coverage</th><th>FMR</th><th>FNMR</th><th>Inconclusive</th><th>คุม FMR≤1%</th></tr></thead><tbody>
+<tr><td>main_experiment</td><td>20.00%</td><td>27.50%</td><td>0.00%</td><td>1.57%</td><td>72.50%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>main_experiment</td><td>40.00%</td><td>63.16%</td><td>0.00%</td><td>3.27%</td><td>36.84%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>main_experiment</td><td>60.00%</td><td>77.22%</td><td>0.00%</td><td>5.67%</td><td>22.78%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>main_experiment</td><td>80.00%</td><td>81.34%</td><td>0.00%</td><td>19.60%</td><td>18.66%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>main_experiment</td><td>100.00%</td><td>100.00%</td><td>0.00%</td><td>55.77%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>20.00%</td><td>17.21%</td><td>0.00%</td><td>2.10%</td><td>82.79%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>40.00%</td><td>41.46%</td><td>0.00%</td><td>7.00%</td><td>58.54%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>60.00%</td><td>56.94%</td><td>0.00%</td><td>16.53%</td><td>43.06%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>80.00%</td><td>68.00%</td><td>0.00%</td><td>36.53%</td><td>32.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>100.00%</td><td>100.00%</td><td>0.00%</td><td>81.10%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>20.00%</td><td>15.90%</td><td>0.00%</td><td>7.22%</td><td>84.10%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>40.00%</td><td>33.51%</td><td>0.00%</td><td>18.23%</td><td>66.49%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>60.00%</td><td>51.76%</td><td>0.00%</td><td>33.50%</td><td>48.24%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>80.00%</td><td>72.43%</td><td>0.00%</td><td>56.43%</td><td>27.57%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>100.00%</td><td>100.00%</td><td>1.07%</td><td>87.22%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td></tr>
+</tbody></table>

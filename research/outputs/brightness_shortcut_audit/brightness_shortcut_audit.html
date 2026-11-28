@@ -1,0 +1,15 @@
+<!doctype html><html lang='th'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Brightness Shortcut Audit</title>
+<style>body{font-family:Arial,'Leelawadee UI',sans-serif;margin:28px;line-height:1.55;color:#13202e;background:#f3f6f8}table{border-collapse:collapse;width:100%;font-size:14px;background:#fff;margin:12px 0}th,td{border:1px solid #ccd3dc;padding:8px;text-align:left}th{background:#eaf1f8;font-size:12px;text-transform:uppercase;color:#53616a}.n{text-align:right;font-variant-numeric:tabular-nums}.warn{border-left:4px solid #a13b2b;background:#f8e2de;padding:10px 12px;border-radius:0 6px 6px 0}.note{color:#6b7780;font-size:13px}</style></head><body>
+<h1>probe_brightness เป็น quality signal หรือ acquisition shortcut</h1>
+<table><thead><tr><th>Check</th><th class='n'>ค่า</th><th class='n'>กลุ่ม</th><th>อ่านยังไง</th></tr></thead><tbody>
+<tr><td><code>identity_eta_squared</code></td><td class='n'>0.8042</td><td class='n'>4782</td><td>1.0 = brightness is constant within an identity; 0.0 = unrelated</td></tr>
+<tr><td><code>camera_eta_squared</code></td><td class='n'>0.0306</td><td class='n'>12</td><td>share of brightness variance explained by camera id</td></tr>
+<tr><td><code>delta_brightness_auc</code></td><td class='n'>0.6627</td><td class='n'></td><td>0.5 = no information; higher means pairs can be partially matched on brightness alone</td></tr>
+<tr><td><code>same_camera_rate_genuine</code></td><td class='n'>0.2355</td><td class='n'></td><td>share of genuine pairs shot on the same camera</td></tr>
+<tr><td><code>same_camera_rate_impostor</code></td><td class='n'>0.3544</td><td class='n'></td><td>share of impostor pairs shot on the same camera</td></tr>
+</tbody></table>
+<div class='warn'><b>ข้อสรุปที่เขียนได้:</b> brightness ในชุดนี้ผูกกับ identity/session อย่างมาก จึงไม่สามารถเคลมได้ว่าเป็นตัวชี้วัดคุณภาพภาพที่ดีที่สุด ผลของ ablation ที่ใช้ brightness ตัวเดียวควรถือเป็น exploratory/supplementary finding เท่านั้น</div>
+<p class=note>โมดูลนี้อ่านไฟล์อย่างเดียว ไม่ refit อะไรและไม่เลือก threshold ใหม่</p>
+</body></html>

@@ -1,0 +1,16 @@
+{
+  "split": "test",
+  "score_rows": 6000,
+  "processed": 5897,
+  "failed": 103,
+  "rows_by_condition": {
+    "clean": 6000
+  },
+  "genuine_rows": 3000,
+  "impostor_rows": 3000,
+  "genuine_processed": 2940,
+  "impostor_processed": 2957,
+  "output": "research\\outputs\\xqlfw_experiment\\test_scores.csv",
+  "code_version": "features.py/1.0.0",
+  "generated_utc": "2026-07-30T10:22:10.568885+00:00"
+}

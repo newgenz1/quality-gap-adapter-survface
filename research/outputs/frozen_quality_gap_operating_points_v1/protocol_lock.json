@@ -1,0 +1,66 @@
+{
+  "analysis_id": "frozen_quality_gap_operating_points_v1",
+  "created_utc": "2026-10-28T02:31:19.122982+00:00",
+  "status": "retrospective multi-operating-point benchmark reanalysis",
+  "threshold_targets": [
+    0.001,
+    0.005,
+    0.01,
+    0.02
+  ],
+  "primary_target": 0.01,
+  "threshold_source": "existing identity-disjoint SurvFace development calibration identities; thresholds selected before applying to benchmark test scores",
+  "threshold_rule": "maximize calibration TAR subject to empirical calibration FMR <= target; conservative highest-threshold tie rule inherited from the shared threshold selector",
+  "frozen_models": {
+    "original_adapter": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_model.json",
+    "symmetric_pair_mean": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json",
+    "symmetric_mean_plus_gap": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json"
+  },
+  "test_datasets": [
+    "LFW",
+    "XQLFW",
+    "QMUL-SurvFace official test"
+  ],
+  "processing_failure_policy": "failed genuine attempts count as non-accepts; failed impostor attempts are excluded from FMR denominator and reported",
+  "uncertainty": {
+    "method": "paired identity-cluster bootstrap; impostor pair weight is product of endpoint identity weights",
+    "replicates": 5000,
+    "seed": 20261028
+  },
+  "caveats": [
+    "Benchmark results were previously inspected; this is not a confirmatory test.",
+    "The quality-gap variant was selected after earlier exploratory comparisons.",
+    "Cross-dataset fixed-threshold FMR/TAR quantify transfer from SurvFace development, not per-dataset calibration.",
+    "Zero observed false accepts do not imply population FMR is zero; the nonparametric identity bootstrap is degenerate when no errors are observed."
+  ],
+  "input_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\sweep_frozen_quality_gap_operating_points.py": "a35e94b5a7540eac4c48a6d9813e485cc2c5b0d174eb3701d350c6e1a6eb9a47",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\reanalyze_frozen_quality_gap_benchmarks.py": "afb1dd14caa915751c5ec0ff7a67058dcf8ec93a1d88a4bca2df4c1e14691f6c",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\symmetric_quality_adapter_exploratory.py": "fa163250a5bb60fc4aff4896f53ef471014f0fa3a6e876ed315d903d0022c4db",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\symmetric_quality_gap_exploratory.py": "3aae55378700a31752bec216bdac557c66b4c172b8a2f17486e511ff1755c722",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\metric_adapter.py": "d626d965c97e0375235530e81927475504a5edce850189370401788676f9f0d9",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\evaluate_survface_identity_validation.py": "0c351b8c254555a6afce532fbf1dd0c3653b4d32e1e2975f122eefb34590a412",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_ablation_validation_v1\\protocol_lock.json": "f7d86e2be48e76d814f18d88d83bf3eaec7361aec704c3f97fb066c651fd30cb",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_model.json": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\test_scores.csv": "880f97a9c4e6e0d712d5d0570eda5fc20b3559aa5c2b3c8e2fe02c8d25b9d112",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\test_image_features.csv": "998ff49dc985b2fd2995833fa72c5d4f8a5fca9d1aedb0f1560831bd667383c5",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\test_embeddings.npy": "5fb7af653c9d1954a04ea7b7eeb23855be577419c59cb3006ba880d10bf1a6ba",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\dev_scores.csv": "a282211cec34c736f7359e35c1904658a298926d0950cb4c5a2b14a18b3930c3",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\dev_image_features.csv": "f8051121195139f2fb2c9eb49c041eb720b968128c6159e5023e913db4805675",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\dev_embeddings.npy": "76e04e2987def941857c0b5c9c3b264b96cb8eadad6b2b86cfcad79d803c50df",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\main_experiment\\test_scores.csv": "da925e2c772a27700429c73d12ceafd0d34617abd6f699ded1c709cc326af25a",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\main_experiment\\test_image_features.csv": "eeec2d1f993452f3b92dac201bec721236db2e15f6c799f29127c78dd9eb994b",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\main_experiment\\test_embeddings.npy": "fc4fde84e1374458855c85e7e3bb9f5178b457ea5704274ecf30bc067981d97d",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\main_experiment\\test_pairs.csv": "e7f9c5f07644986f794e2f0fa6f80d39e1c32cfa8ac8151bd9280695f80d6a7c",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\xqlfw_experiment\\test_scores.csv": "6e9b35666885179c17944292f02d621175e48f2bb8a59a110669452d8ef0199f",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\xqlfw_experiment\\test_image_features.csv": "7161a8c3361cc592c95688ecbd90fd67a9d5b291acd6c6b59bc563060250da8c",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\xqlfw_experiment\\test_embeddings.npy": "c4a1af1da11bb81874930fa18e3d3cbd776650de3c3774648540737216d0fbaa",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\xqlfw_experiment\\test_pairs.csv": "f7b30d871029adb1ff0abe6b5cf5027f10baa4604af206e0298f41046a6afa34",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_scores.csv": "9dc366ca62cd894d4a02f439a3df65020f425ace9791d871ed860d57f50d42f4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_image_features.csv": "4abf8d7d92a6efb15306a13dd42b46ef1b4598cd727dff1c83c56d5f0d49e7f4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_embeddings.npy": "22ad5e5f72933e95be2093ee3a3b18772884c33ad4ab40721fbd1f9a2bb2f5b7",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_pairs.csv": "1775e440107c3c1c0fb58683db26180b10c593f174adb0dd0b439f6f3ddd01e9"
+  }
+}

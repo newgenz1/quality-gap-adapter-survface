@@ -1,0 +1,60 @@
+{
+  "weights": [
+    0.9363593080599417,
+    -0.034810391199646046,
+    0.17770650553520914,
+    -0.08186636680921196,
+    0.00422404065576188,
+    0.006891393626805007
+  ],
+  "intercept": -0.2001195616718331,
+  "preprocessor": {
+    "feature_names": [
+      "similarity_score",
+      "probe_blur_score",
+      "probe_brightness",
+      "probe_contrast",
+      "probe_face_area",
+      "probe_det_score"
+    ],
+    "transforms": {
+      "similarity_score": "raw",
+      "probe_blur_score": "log1p",
+      "probe_brightness": "raw",
+      "probe_contrast": "raw",
+      "probe_face_area": "log1p",
+      "probe_det_score": "raw"
+    },
+    "medians": {
+      "similarity_score": 0.16315504163503647,
+      "probe_blur_score": 747.8454525,
+      "probe_brightness": 85.989198,
+      "probe_contrast": 33.2186035,
+      "probe_face_area": 0.0,
+      "probe_det_score": 0.0
+    },
+    "means": [
+      0.19201059660036116,
+      6.548561492647788,
+      90.6841815326154,
+      34.80267040138462,
+      0.0,
+      0.0
+    ],
+    "scales": [
+      0.16039462899395754,
+      1.1050345251452813,
+      31.855860739915126,
+      12.302039017798606,
+      1.0,
+      1.0
+    ]
+  },
+  "train_loss": 0.5924160599011581,
+  "iterations": 1200,
+  "class_weight_positive": 2.1666666666666665,
+  "class_weight_negative": 0.65,
+  "model_type": "logistic_regression",
+  "output": "probability_same_person",
+  "uses_condition_label": false
+}

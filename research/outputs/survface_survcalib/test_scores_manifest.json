@@ -1,0 +1,16 @@
+{
+  "split": "test",
+  "score_rows": 10639,
+  "processed": 10639,
+  "failed": 0,
+  "rows_by_condition": {
+    "clean": 10639
+  },
+  "genuine_rows": 5320,
+  "impostor_rows": 5319,
+  "genuine_processed": 5320,
+  "impostor_processed": 5319,
+  "output": "research\\outputs\\survface_experiment\\test_scores.csv",
+  "code_version": "features.py/1.0.0",
+  "generated_utc": "2026-07-28T12:34:36.054234+00:00"
+}

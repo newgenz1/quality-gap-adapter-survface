@@ -1,0 +1,80 @@
+{
+  "strategy": "quality_conditioned",
+  "quality_feature": "probe_blur_score",
+  "quality_feature_label": "observable operational image-quality indicator (NOT a FIQA score)",
+  "uses_condition_label": false,
+  "bins": {
+    "feature": "probe_blur_score",
+    "edges": [
+      473.563597,
+      1177.313279
+    ],
+    "labels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "initial_bin_count": 3,
+    "final_bin_count": 3,
+    "quantile_method": "numpy.quantile(method='linear')",
+    "initial_edges": [
+      473.563597,
+      1177.313279
+    ],
+    "merge_history": [],
+    "fitting_source": "unique development probe observations"
+  },
+  "calibration_data_sha256": "aaa812e1cbdcf04e4410c8b86545009334b4c1bc71d511169f3c31c4cecc8f1b",
+  "per_alpha": {
+    "0.01": {
+      "low": {
+        "alpha": 0.01,
+        "selected_threshold": 0.559477627277,
+        "development_FMR": 0.009691096305269533,
+        "development_FNMR": 0.896484375,
+        "development_TAR": 0.103515625,
+        "genuine_trials": 512,
+        "impostor_trials": 1651,
+        "false_matches": 16,
+        "false_non_matches": 459,
+        "candidate_count": 2164,
+        "tie_rule": "among thresholds achieving the minimum feasible FNMR, choose the HIGHEST threshold (conservative: fewer accepts, never more)",
+        "failure_policy": "end_to_end: unprocessed genuine counts as false non-match; impostor failures excluded from the impostor denominator and reported separately",
+        "reject_all_threshold": 1.0000000000000002,
+        "is_reject_all": false
+      },
+      "medium": {
+        "alpha": 0.01,
+        "selected_threshold": 0.562401652336,
+        "development_FMR": 0.009714632665452338,
+        "development_FNMR": 0.9076923076923077,
+        "development_TAR": 0.09230769230769231,
+        "genuine_trials": 520,
+        "impostor_trials": 1647,
+        "false_matches": 16,
+        "false_non_matches": 472,
+        "candidate_count": 2168,
+        "tie_rule": "among thresholds achieving the minimum feasible FNMR, choose the HIGHEST threshold (conservative: fewer accepts, never more)",
+        "failure_policy": "end_to_end: unprocessed genuine counts as false non-match; impostor failures excluded from the impostor denominator and reported separately",
+        "reject_all_threshold": 1.0000000000000002,
+        "is_reject_all": false
+      },
+      "high": {
+        "alpha": 0.01,
+        "selected_threshold": 0.537446737289,
+        "development_FMR": 0.009400705052878966,
+        "development_FNMR": 0.8867521367521367,
+        "development_TAR": 0.11324786324786329,
+        "genuine_trials": 468,
+        "impostor_trials": 1702,
+        "false_matches": 16,
+        "false_non_matches": 415,
+        "candidate_count": 2170,
+        "tie_rule": "among thresholds achieving the minimum feasible FNMR, choose the HIGHEST threshold (conservative: fewer accepts, never more)",
+        "failure_policy": "end_to_end: unprocessed genuine counts as false non-match; impostor failures excluded from the impostor denominator and reported separately",
+        "reject_all_threshold": 1.0000000000000002,
+        "is_reject_all": false
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "code_version": "cross_calibration.py/1.0.0",
+  "generated_utc": "2026-08-22T07:11:43.792643+00:00",
+  "alpha": 0.01,
+  "cells": [
+    {
+      "calibration_source": "LFW dev",
+      "benchmark": "LFW",
+      "directory": "main_experiment",
+      "leakage_free": true
+    },
+    {
+      "calibration_source": "LFW dev",
+      "benchmark": "XQLFW",
+      "directory": "xqlfw_experiment",
+      "leakage_free": false
+    },
+    {
+      "calibration_source": "LFW dev",
+      "benchmark": "QMUL-SurvFace",
+      "directory": "survface_experiment",
+      "leakage_free": true
+    },
+    {
+      "calibration_source": "SurvFace-train dev",
+      "benchmark": "LFW",
+      "directory": "lfw_survcalib",
+      "leakage_free": true
+    },
+    {
+      "calibration_source": "SurvFace-train dev",
+      "benchmark": "XQLFW",
+      "directory": "xqlfw_survcalib",
+      "leakage_free": true
+    },
+    {
+      "calibration_source": "SurvFace-train dev",
+      "benchmark": "QMUL-SurvFace",
+      "directory": "survface_survcalib",
+      "leakage_free": true
+    }
+  ],
+  "rows": 18,
+  "note": "Thresholds are never re-fitted inside a cell: each benchmark directory imports a frozen calibration byte-identically and is covered by its own experiment lock."
+}

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 1: Experimental workflow for 1:1 face verification</title>
+  <desc id="desc">A flow diagram showing dataset preparation, identity-disjoint split, pair generation, probe degradation, embedding extraction, development calibration, experiment lock, test evaluation, bootstrap, and reporting.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f8fa; }
+      .title { font-family: "Noto Sans Thai", Arial, sans-serif; font-size: 34px; font-weight: 700; fill: #1d2733; }
+      .subtitle { font-family: "Noto Sans Thai", Arial, sans-serif; font-size: 20px; fill: #667386; }
+      .box { fill: #ffffff; stroke: #cfd8e5; stroke-width: 2; rx: 18; }
+      .box-dev { fill: #eef4ff; stroke: #7ea0e6; }
+      .box-test { fill: #eefaf2; stroke: #7ac79b; }
+      .box-lock { fill: #fff4d6; stroke: #d0a22e; }
+      .step { font-family: "Noto Sans Thai", Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #2457c5; }
+      .label { font-family: "Noto Sans Thai", Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #1d2733; }
+      .note { font-family: "Noto Sans Thai", Arial, sans-serif; font-size: 17px; fill: #4e5c6f; }
+      .cmd { font-family: Consolas, "Courier New", monospace; font-size: 14px; fill: #33415c; }
+      .arrow { stroke: #6b7789; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+      .lane { fill: none; stroke: #d8dee8; stroke-width: 2; stroke-dasharray: 8 8; rx: 22; }
+      .lane-title { font-family: "Noto Sans Thai", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #667386; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#6b7789"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="900"/>
+  <text class="title" x="70" y="70">รูปที่ 1 กระบวนการทดลองสำหรับการยืนยันใบหน้าแบบ 1:1</text>
+  <text class="subtitle" x="70" y="105">LFW → dev/test แบบไม่ซ้ำ identity → calibrate บน dev → lock → evaluate บน test</text>
+
+  <rect class="lane" x="50" y="135" width="1500" height="300"/>
+  <text class="lane-title" x="75" y="168">เตรียมข้อมูลและสร้างคะแนน</text>
+
+  <rect class="box" x="90" y="205" width="210" height="140"/>
+  <text class="step" x="115" y="235">STEP 1</text>
+  <text class="label" x="115" y="268">LFW Dataset</text>
+  <text class="note" x="115" y="300">ตรวจจำนวนภาพและ identity</text>
+  <text class="cmd" x="115" y="325">capacity</text>
+
+  <rect class="box" x="360" y="205" width="210" height="140"/>
+  <text class="step" x="385" y="235">STEP 2</text>
+  <text class="label" x="385" y="268">Split</text>
+  <text class="note" x="385" y="300">แบ่ง dev/test แบบ</text>
+  <text class="note" x="385" y="323">identity-disjoint</text>
+
+  <rect class="box" x="630" y="205" width="210" height="140"/>
+  <text class="step" x="655" y="235">STEP 3</text>
+  <text class="label" x="655" y="268">Pairs</text>
+  <text class="note" x="655" y="300">สร้าง genuine และ impostor</text>
+  <text class="cmd" x="655" y="325">pairs</text>
+
+  <rect class="box" x="900" y="205" width="230" height="140"/>
+  <text class="step" x="925" y="235">STEP 4</text>
+  <text class="label" x="925" y="268">Probe Degrade</text>
+  <text class="note" x="925" y="300">clean / low-resolution</text>
+  <text class="note" x="925" y="323">ก่อน detection</text>
+
+  <rect class="box" x="1190" y="205" width="250" height="140"/>
+  <text class="step" x="1215" y="235">STEP 5</text>
+  <text class="label" x="1215" y="268">Embedding + Scores</text>
+  <text class="note" x="1215" y="300">detect → align → embed</text>
+  <text class="cmd" x="1215" y="325">features, scores</text>
+
+  <path class="arrow" d="M300 275 H350"/>
+  <path class="arrow" d="M570 275 H620"/>
+  <path class="arrow" d="M840 275 H890"/>
+  <path class="arrow" d="M1130 275 H1180"/>
+
+  <rect class="lane" x="50" y="485" width="1500" height="300"/>
+  <text class="lane-title" x="75" y="518">ปรับ threshold และวัดผล</text>
+
+  <rect class="box box-dev" x="90" y="555" width="250" height="145"/>
+  <text class="step" x="115" y="585">STEP 6</text>
+  <text class="label" x="115" y="618">Calibrate on Dev</text>
+  <text class="note" x="115" y="650">global / quality / oracle</text>
+  <text class="cmd" x="115" y="675">calibrate-*</text>
+
+  <rect class="box box-lock" x="410" y="555" width="220" height="145"/>
+  <text class="step" x="435" y="585">STEP 7</text>
+  <text class="label" x="435" y="618">Experiment Lock</text>
+  <text class="note" x="435" y="650">freeze artefacts ก่อน</text>
+  <text class="note" x="435" y="673">เปิดผล test</text>
+
+  <rect class="box box-test" x="700" y="555" width="220" height="145"/>
+  <text class="step" x="725" y="585">STEP 8</text>
+  <text class="label" x="725" y="618">Evaluate Test</text>
+  <text class="note" x="725" y="650">FMR, FNMR, TAR</text>
+  <text class="cmd" x="725" y="675">evaluate-test</text>
+
+  <rect class="box" x="990" y="555" width="220" height="145"/>
+  <text class="step" x="1015" y="585">STEP 9</text>
+  <text class="label" x="1015" y="618">Bootstrap</text>
+  <text class="note" x="1015" y="650">identity-aware CI</text>
+  <text class="cmd" x="1015" y="675">1000 replicates</text>
+
+  <rect class="box" x="1280" y="555" width="220" height="145"/>
+  <text class="step" x="1305" y="585">STEP 10</text>
+  <text class="label" x="1305" y="618">Report</text>
+  <text class="note" x="1305" y="650">ผลหลัก + CI +</text>
+  <text class="note" x="1305" y="673">traceable artefacts</text>
+
+  <path class="arrow" d="M340 627 H400"/>
+  <path class="arrow" d="M630 627 H690"/>
+  <path class="arrow" d="M920 627 H980"/>
+  <path class="arrow" d="M1210 627 H1270"/>
+
+  <path class="arrow" d="M1315 345 C1315 430 215 455 215 545"/>
+
+  <text class="subtitle" x="70" y="835">หลักการสำคัญ: เลือก threshold จาก development set เท่านั้น และรายงานผล test หลัง verify experiment lock แล้ว</text>
+</svg>

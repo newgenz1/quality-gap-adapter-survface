@@ -1,0 +1,31 @@
+{
+  "code_version": "discriminability.py/1.0.0",
+  "generated_utc": "2026-08-22T07:11:42.371016+00:00",
+  "auc_method": "Mann-Whitney U from mid-ranks; ties contribute one half",
+  "eer_method": "exact sweep over observed scores; reported as the mean of FMR and FNMR at the closest crossing, with the residual gap",
+  "d_prime_status": "DESCRIPTIVE ONLY - cosine scores are not Gaussian; d' is never used to derive an operating point",
+  "failure_policy": "threshold-independent statistics use processed comparisons only (recognition_only); the excluded counts are reported in every row",
+  "in_domain_operating_point_status": "tar_at_fmr_target is fitted and measured on the same scores. It is an in-domain UPPER REFERENCE, not a result, and must never be reported as achieved performance of a calibrated system.",
+  "matched_fmr_status": "Operating point placed using TEST impostor scores so that every strategy is read at the same FMR. Diagnostic comparison only - not a deployable calibration procedure and not a substitute for the frozen-threshold results in test_metrics.csv.",
+  "source_scores": "test_scores.csv",
+  "split": "test",
+  "fmr_target": 0.01,
+  "quality_feature": "probe_blur_score",
+  "lock_verification": {
+    "experiment_id": "survface_survcalib_v1",
+    "verified": true,
+    "files_verified": 14,
+    "locked_utc": "2026-08-15T04:12:55.712967+00:00",
+    "configuration_sha256": "6a24b4bb2bfbc7df5b81f5ac76f966695dda0963b40286cfbbeaaa8764b43fe2",
+    "artefacts": {
+      "model": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+      "detector": "NO_DETECT",
+      "dataset_archive": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13"
+    }
+  },
+  "outputs": [
+    "score_discriminability.csv",
+    "matched_fmr_comparison.csv",
+    "discriminability_manifest.json"
+  ]
+}

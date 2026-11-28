@@ -1,0 +1,4 @@
+condition,genuine_trials,impostor_trials,genuine_unprocessed,impostor_unprocessed,auc,eer,eer_threshold,eer_gap,d_prime,genuine_mean,genuine_sd,impostor_mean,impostor_sd,tar_at_fmr_target,threshold_at_fmr_target,achieved_fmr_at_target,fmr_target,evaluation_mode
+clean,1491,4965,9,35,0.980503,0.036236,0.113722,3.6e-05,5.093971,0.622191,0.160424,0.007216,0.058427,0.963112,0.14813329,0.00986908,0.01,recognition_only
+low_resolution_32px_area-linear,1489,4960,11,40,0.978826,0.046255,0.10121,0.00017,3.373298,0.312175,0.115991,0.005754,0.055217,0.932841,0.13669173,0.00987903,0.01,recognition_only
+POOLED,2980,9925,20,75,0.979574,0.042619,0.107208,2e-06,3.010439,0.467287,0.208873,0.006485,0.056847,0.945302,0.14346087,0.00997481,0.01,recognition_only

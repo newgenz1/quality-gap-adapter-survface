@@ -1,0 +1,9 @@
+{
+  "variant": "cosine_plus_embedding_statistics",
+  "development_fmr_target": 0.005,
+  "selected_threshold": 0.901150753576,
+  "calibration_fmr": 0.005,
+  "calibration_tar": 0.06999999999999995,
+  "threshold_rule": "maximize calibration TAR subject to empirical calibration FMR <= 0.50%",
+  "threshold_source": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\test"
+}

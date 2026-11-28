@@ -1,0 +1,5 @@
+method,operating_point_rule,test_distance_threshold,TAR,FMR,false_accepts,impostor_trials_including_duplicate,note
+global,released_matlab_nearest_FAR,0.46200000000000024,0.1137218045112782,0.009962406015037594,53,5320,"Test-set ROC diagnostic; not the frozen development-calibrated operating point. Adapter output is mapped to distance 2*(1-p) for the released [0,2] grid."
+global,strict_FAR_at_most_1pct_grid,0.46300000000000024,0.11466165413533834,0.009962406015037594,53,5320,"Test-set ROC diagnostic; not the frozen development-calibrated operating point. Adapter output is mapped to distance 2*(1-p) for the released [0,2] grid."
+adapter,released_matlab_nearest_FAR,0.2740000000000001,0.12424812030075189,0.009962406015037594,53,5320,"Test-set ROC diagnostic; not the frozen development-calibrated operating point. Adapter output is mapped to distance 2*(1-p) for the released [0,2] grid."
+adapter,strict_FAR_at_most_1pct_grid,0.2740000000000001,0.12424812030075189,0.009962406015037594,53,5320,"Test-set ROC diagnostic; not the frozen development-calibrated operating point. Adapter output is mapped to distance 2*(1-p) for the released [0,2] grid."

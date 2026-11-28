@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cross-calibration matrix</title>
+<style>
+ :root { --ok:#0f7b46; --warn:#a86a00; --bad:#b3261e; --line:#e3e3e0; --ink:#1b1b19; }
+ body { margin:0; padding:32px 20px 64px; background:#faf9f7; color:var(--ink);
+        font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif; }
+ main { max-width:980px; margin:0 auto; }
+ h1 { font-size:26px; margin:0 0 4px; }
+ .lede { color:#5c5b57; margin:0 0 28px; }
+ table { border-collapse:separate; border-spacing:8px; width:100%; }
+ th { font-size:14px; text-align:left; color:#5c5b57; font-weight:600; }
+ .rowhead { width:190px; vertical-align:middle; color:var(--ink); font-size:15px; }
+ .cell { border:1px solid var(--line); border-radius:12px; padding:12px 14px;
+         background:#fff; vertical-align:top; }
+ .cell.ok { border-left:5px solid var(--ok); }
+ .cell.warn { border-left:5px solid var(--warn); }
+ .cell.bad { border-left:5px solid var(--bad); }
+ .big { font-size:19px; font-weight:650; }
+ .sub { font-size:15px; color:#3d3c39; }
+ .note { font-size:13px; color:#5c5b57; margin-top:6px; }
+ .leak { font-size:12px; color:var(--bad); margin-top:6px; font-weight:600; }
+ .box { border:1px solid var(--line); border-left:5px solid var(--ink);
+        border-radius:12px; background:#fff; padding:16px 18px; margin:28px 0; }
+ ul { margin:8px 0 0; padding-left:20px; } li { margin:6px 0; }
+ code { background:#f0efec; padding:1px 5px; border-radius:5px; font-size:14px; }
+ .foot { color:#77756f; font-size:13px; margin-top:32px; }
+</style></head><body><main>
+<h1>threshold ที่ปรับจากชุดหนึ่ง ใช้กับอีกชุดได้ไหม</h1>
+<p class="lede">แถว = ชุดที่ใช้ปรับ threshold · คอลัมน์ = ชุดที่ใช้วัดผล ·
+ เป้าหมาย α = 1.00% · แสดงวิธี <code>global</code></p>
+
+<table><thead><tr><th></th><th>LFW</th><th>XQLFW</th><th>QMUL-SurvFace</th></tr></thead><tbody><tr><th class="rowhead">LFW dev</th><td class="cell ok">
+          <div class="big">FMR 0.83%</div>
+          <div class="sub">FNMR 6.43%</div>
+          <div class="note">คุม FMR ได้ และ FNMR ยังใช้งานได้</div>
+        </td><td class="cell bad">
+          <div class="big">FMR 1.49%</div>
+          <div class="sub">FNMR 17.43%</div>
+          <div class="note">FMR เกินเป้า 1 เท่า</div><div class="leak">identity leakage — diagnostic เท่านั้น</div>
+        </td><td class="cell bad">
+          <div class="big">FMR 44.76%</div>
+          <div class="sub">FNMR 22.05%</div>
+          <div class="note">FMR เกินเป้า 45 เท่า</div>
+        </td></tr><tr><th class="rowhead">SurvFace-train dev</th><td class="cell warn">
+          <div class="big">FMR 0.00%</div>
+          <div class="sub">FNMR 59.90%</div>
+          <div class="note">คุม FMR ได้แต่ปฏิเสธคนจริงเกินครึ่ง</div>
+        </td><td class="cell warn">
+          <div class="big">FMR 0.00%</div>
+          <div class="sub">FNMR 88.13%</div>
+          <div class="note">คุม FMR ได้แต่ปฏิเสธคนจริงเกินครึ่ง</div>
+        </td><td class="cell warn">
+          <div class="big">FMR 0.77%</div>
+          <div class="sub">FNMR 90.08%</div>
+          <div class="note">คุม FMR ได้แต่ปฏิเสธคนจริงเกินครึ่ง</div>
+        </td></tr></tbody></table>
+
+<div class="box">
+<strong>อ่านอย่างไร</strong>
+<ul>
+ <li><strong>แนวทแยง = in-domain</strong> ปรับและวัดบนโดเมนเดียวกัน คุม FMR ได้ทั้งคู่
+     (LFW FMR 0.83% / FNMR 6.43% · QMUL-SurvFace FMR 0.77% / FNMR 90.08%)</li>
+ <li><strong>นอกแนวทแยง = cross-domain</strong> พังทั้งสองทิศ — ปรับบน LFW แล้วไปวัดบน
+     SurvFace ทำให้ FMR ทะลุเป้า ส่วนปรับบน SurvFace แล้วไปวัดบน LFW/XQLFW ทำให้ FMR
+     ต่ำเกินจนปฏิเสธคนจริงเกือบหมด</li>
+ <li><strong>แถว SurvFace-train ไม่มี identity leakage เลย</strong> เพราะเป็นคนละชุดข้อมูล
+     กับ LFW ทำให้ XQLFW ใช้เป็นผลหลักได้จริง ไม่ใช่แค่ diagnostic</li>
+ <li>threshold คือค่า cosine similarity ที่ขึ้นกับการ align ใบหน้า SurvFace เป็นภาพ
+     ขนาดเล็กที่ตัดมาแล้ว (ไม่ผ่าน detector) จึงต้องรายงานว่าการเทียบข้ามโดเมนมี
+     ความต่างของขั้นตอนก่อนประมวลผลร่วมอยู่ด้วย</li>
+</ul>
+</div>
+
+<p class="foot">สร้างเมื่อ 2026-08-22T07:11:43+00:00 · ทุกค่าอ่านจาก
+ <code>test_metrics.csv</code> และ <code>statistical_summary.csv</code>
+ ของแต่ละไดเรกทอรี สร้างใหม่ด้วย <code>python -m research.cross_calibration</code></p>
+</main></body></html>

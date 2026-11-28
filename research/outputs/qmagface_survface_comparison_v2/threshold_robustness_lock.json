@@ -1,0 +1,64 @@
+{
+  "created_utc": "2026-10-28T09:22:45.095127+00:00",
+  "status": "system-specific thresholds frozen on the existing calibration identities before any v2 holdout score generation",
+  "calibration": {
+    "pairs": 6500,
+    "genuine_pairs": 1500,
+    "impostor_pairs": 5000,
+    "identity_count": 600,
+    "inputs_sha256": {
+      "research\\outputs\\survface_calib\\test_pairs.csv": "283757601cd8d33455a9e798aa367e96d6610f3a3a218b0ba810e9f20e62a747",
+      "research\\outputs\\survface_calib\\test_scores.csv": "880f97a9c4e6e0d712d5d0570eda5fc20b3559aa5c2b3c8e2fe02c8d25b9d112",
+      "research\\outputs\\survface_calib\\test_image_features.csv": "998ff49dc985b2fd2995833fa72c5d4f8a5fca9d1aedb0f1560831bd667383c5",
+      "research\\outputs\\survface_calib\\test_embeddings.npy": "5fb7af653c9d1954a04ea7b7eeb23855be577419c59cb3006ba880d10bf1a6ba",
+      "research\\outputs\\qmagface_survface_comparison_v1\\calibration\\magface_image_features.csv": "94ac9b81048c0695b430dc1017e5975d0328f456973db68fe2429d4d555079a0",
+      "research\\outputs\\qmagface_survface_comparison_v1\\calibration\\magface_embeddings.npy": "643d153c3a8592bc058e753fdfe83f89d984908433dbcc5ad31495afd974001a",
+      "research\\outputs\\qmagface_survface_comparison_v1\\calibration\\extract_manifest.json": "c1f1c2cb3ba1bbc01e15a99af8a2e5d61fa14b276114b740af6e333db6af90df",
+      "research\\outputs\\survface_calib\\test_images.csv": "182f3aa39444249a8a175013e4468aa7b9a36f7138be44ded6cffc69e78ef6b8",
+      "research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+      "research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98",
+      "research\\metric_adapter.py": "d626d965c97e0375235530e81927475504a5edce850189370401788676f9f0d9",
+      "research\\symmetric_quality_adapter_exploratory.py": "fa163250a5bb60fc4aff4896f53ef471014f0fa3a6e876ed315d903d0022c4db",
+      "research\\symmetric_quality_gap_exploratory.py": "3aae55378700a31752bec216bdac557c66b4c172b8a2f17486e511ff1755c722",
+      "research\\qmagface_extract_embeddings.py": "9f999ae8cb1b33968b05846b074dc55266da40bd3005eb96a264d739b847ce34",
+      "research\\analyze_qmagface_survface_comparison.py": "515e073ddeb180d0d9aae639ca283f0b3650b706923d29bdac16d96ee51f346b"
+    },
+    "qmagface_extract_manifest_sha256": "c1f1c2cb3ba1bbc01e15a99af8a2e5d61fa14b276114b740af6e333db6af90df"
+  },
+  "bootstrap": {
+    "replicates": 5000,
+    "seed": 20261107,
+    "identity_order_sha256": "5e23445b028588f911d2661d1068583f2c5da0ff27457ec227039be3abb6d0f7",
+    "multiplicity_matrix_sha256": "2cfe216926830f6f184c0cffbc1e41561d2be202456e559dc2ea9225e1edc47f",
+    "resampling": "draw 600 calibration identities with replacement; genuine pair weight is endpoint multiplicity; impostor pair weight is the endpoint multiplicity product"
+  },
+  "targets": [
+    0.01,
+    0.005
+  ],
+  "selected_thresholds": {
+    "buffalo_l_global_cosine": {
+      "0.01": 0.5680550932884216,
+      "0.005": 0.6329047679901123
+    },
+    "buffalo_l_pair_mean_adapter": {
+      "0.01": 0.8862561075024837,
+      "0.005": 0.9199975588219211
+    },
+    "buffalo_l_quality_gap_adapter": {
+      "0.01": 0.8973842831598995,
+      "0.005": 0.9189367287439354
+    },
+    "magface50_cosine": {
+      "0.01": 0.7194475578471073,
+      "0.005": 0.7453748727205228
+    },
+    "qmagface50": {
+      "0.01": 0.7194475578471073,
+      "0.005": 0.7453748727205228
+    }
+  },
+  "selection_rule": "maximize calibration TAR subject to both empirical FMR <= target and one-sided 95% identity-cluster bootstrap upper FMR <= target; highest-threshold tie rule",
+  "threshold_csv_sha256": "c47767068784ee17f53c00c1fe7b09db38dcfe8d4218bd7b4235a013c5238768",
+  "new_cohort_scores_used_for_selection": false
+}

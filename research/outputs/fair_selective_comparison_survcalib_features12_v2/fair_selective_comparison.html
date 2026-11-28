@@ -1,0 +1,134 @@
+<!doctype html><meta charset='utf-8'><title>Fair Selective Comparison</title>
+<style>body{font-family:Arial,sans-serif;margin:28px;line-height:1.45;color:#13202e}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}th,td{border:1px solid #ccd3dc;padding:8px;text-align:left}th{background:#eaf1f8}.pass{color:#0a7a2f;font-weight:700}.fail{color:#b42318;font-weight:700}.note{color:#52606d}</style>
+<h1>Fair Coverage-Controlled Selective Comparison</h1>
+<p>ทุก method ถูกให้สิทธิ์งดตัดสินใจที่ coverage เดียวกัน โดยเลือกคู่ที่ margin ห่างจาก threshold มากที่สุดของ method นั้นเอง และไม่ใช้ label ตอนเลือกคู่</p>
+<h2>main_experiment</h2>
+<table><thead><tr><th>Method</th><th>Calibration source</th><th>Target coverage</th><th>Scope</th><th>Actual coverage</th><th>FMR</th><th>FNMR</th><th>TAR (รับ genuine จริง)</th><th>Inconclusive</th><th>คุม FMR≤1%</th></tr></thead><tbody>
+<tr><td>global</td><td>lfw_survcalib</td><td>20.00%</td><td>operational_all</td><td>30.68%</td><td>0.00%</td><td>1.83%</td><td>0.10%</td><td>69.32%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>lfw_survcalib</td><td>20.00%</td><td>decided_conditional</td><td>30.68%</td><td>0.00%</td><td>94.83%</td><td>5.17%</td><td>69.32%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>lfw_survcalib</td><td>40.00%</td><td>operational_all</td><td>53.15%</td><td>0.00%</td><td>2.97%</td><td>0.17%</td><td>46.85%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>lfw_survcalib</td><td>40.00%</td><td>decided_conditional</td><td>53.15%</td><td>0.00%</td><td>94.68%</td><td>5.32%</td><td>46.85%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>lfw_survcalib</td><td>60.00%</td><td>operational_all</td><td>69.96%</td><td>0.00%</td><td>4.17%</td><td>0.30%</td><td>30.04%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>lfw_survcalib</td><td>60.00%</td><td>decided_conditional</td><td>69.96%</td><td>0.00%</td><td>93.28%</td><td>6.72%</td><td>30.04%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>lfw_survcalib</td><td>80.00%</td><td>operational_all</td><td>82.45%</td><td>0.00%</td><td>18.97%</td><td>5.43%</td><td>17.55%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>lfw_survcalib</td><td>80.00%</td><td>decided_conditional</td><td>82.45%</td><td>0.00%</td><td>77.73%</td><td>22.27%</td><td>17.55%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>lfw_survcalib</td><td>100.00%</td><td>operational_all</td><td>100.00%</td><td>0.00%</td><td>59.90%</td><td>40.10%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>lfw_survcalib</td><td>100.00%</td><td>decided_conditional</td><td>100.00%</td><td>0.00%</td><td>59.90%</td><td>40.10%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>lfw_survcalib</td><td>20.00%</td><td>operational_all</td><td>30.67%</td><td>0.00%</td><td>1.83%</td><td>0.10%</td><td>69.33%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>lfw_survcalib</td><td>20.00%</td><td>decided_conditional</td><td>30.67%</td><td>0.00%</td><td>94.83%</td><td>5.17%</td><td>69.33%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>lfw_survcalib</td><td>40.00%</td><td>operational_all</td><td>53.17%</td><td>0.00%</td><td>2.97%</td><td>0.17%</td><td>46.83%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>lfw_survcalib</td><td>40.00%</td><td>decided_conditional</td><td>53.17%</td><td>0.00%</td><td>94.68%</td><td>5.32%</td><td>46.83%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>lfw_survcalib</td><td>60.00%</td><td>operational_all</td><td>69.97%</td><td>0.00%</td><td>4.17%</td><td>0.30%</td><td>30.03%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>lfw_survcalib</td><td>60.00%</td><td>decided_conditional</td><td>69.97%</td><td>0.00%</td><td>93.28%</td><td>6.72%</td><td>30.03%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>lfw_survcalib</td><td>80.00%</td><td>operational_all</td><td>82.45%</td><td>0.00%</td><td>19.20%</td><td>5.20%</td><td>17.55%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>lfw_survcalib</td><td>80.00%</td><td>decided_conditional</td><td>82.45%</td><td>0.00%</td><td>78.69%</td><td>21.31%</td><td>17.55%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>lfw_survcalib</td><td>100.00%</td><td>operational_all</td><td>100.00%</td><td>0.00%</td><td>60.53%</td><td>39.47%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>lfw_survcalib</td><td>100.00%</td><td>decided_conditional</td><td>100.00%</td><td>0.00%</td><td>60.53%</td><td>39.47%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>lfw_survcalib</td><td>20.00%</td><td>operational_all</td><td>30.68%</td><td>0.00%</td><td>1.83%</td><td>0.10%</td><td>69.32%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>lfw_survcalib</td><td>20.00%</td><td>decided_conditional</td><td>30.68%</td><td>0.00%</td><td>94.83%</td><td>5.17%</td><td>69.32%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>lfw_survcalib</td><td>40.00%</td><td>operational_all</td><td>53.15%</td><td>0.00%</td><td>2.97%</td><td>0.17%</td><td>46.85%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>lfw_survcalib</td><td>40.00%</td><td>decided_conditional</td><td>53.15%</td><td>0.00%</td><td>94.68%</td><td>5.32%</td><td>46.85%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>lfw_survcalib</td><td>60.00%</td><td>operational_all</td><td>69.96%</td><td>0.00%</td><td>4.17%</td><td>0.30%</td><td>30.04%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>lfw_survcalib</td><td>60.00%</td><td>decided_conditional</td><td>69.96%</td><td>0.00%</td><td>93.28%</td><td>6.72%</td><td>30.04%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>lfw_survcalib</td><td>80.00%</td><td>operational_all</td><td>82.45%</td><td>0.00%</td><td>18.97%</td><td>5.43%</td><td>17.55%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>lfw_survcalib</td><td>80.00%</td><td>decided_conditional</td><td>82.45%</td><td>0.00%</td><td>77.73%</td><td>22.27%</td><td>17.55%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>lfw_survcalib</td><td>100.00%</td><td>operational_all</td><td>100.00%</td><td>0.00%</td><td>59.90%</td><td>40.10%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>lfw_survcalib</td><td>100.00%</td><td>decided_conditional</td><td>100.00%</td><td>0.00%</td><td>59.90%</td><td>40.10%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>20.00%</td><td>operational_all</td><td>32.64%</td><td>0.00%</td><td>2.13%</td><td>0.07%</td><td>67.36%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>20.00%</td><td>decided_conditional</td><td>32.64%</td><td>0.00%</td><td>96.97%</td><td>3.03%</td><td>67.36%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>40.00%</td><td>operational_all</td><td>54.88%</td><td>0.00%</td><td>3.10%</td><td>0.17%</td><td>45.12%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>40.00%</td><td>decided_conditional</td><td>54.88%</td><td>0.00%</td><td>94.90%</td><td>5.10%</td><td>45.12%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>60.00%</td><td>operational_all</td><td>70.51%</td><td>0.00%</td><td>4.30%</td><td>0.23%</td><td>29.49%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>60.00%</td><td>decided_conditional</td><td>70.51%</td><td>0.00%</td><td>94.85%</td><td>5.15%</td><td>29.49%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>80.00%</td><td>operational_all</td><td>82.44%</td><td>0.00%</td><td>18.30%</td><td>6.03%</td><td>17.56%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>80.00%</td><td>decided_conditional</td><td>82.44%</td><td>0.00%</td><td>75.21%</td><td>24.79%</td><td>17.56%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>100.00%</td><td>operational_all</td><td>100.00%</td><td>0.00%</td><td>57.60%</td><td>42.40%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>100.00%</td><td>decided_conditional</td><td>100.00%</td><td>0.00%</td><td>57.60%</td><td>42.40%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+</tbody></table>
+<h2>survface_experiment</h2>
+<table><thead><tr><th>Method</th><th>Calibration source</th><th>Target coverage</th><th>Scope</th><th>Actual coverage</th><th>FMR</th><th>FNMR</th><th>TAR (รับ genuine จริง)</th><th>Inconclusive</th><th>คุม FMR≤1%</th></tr></thead><tbody>
+<tr><td>global</td><td>survface_survcalib</td><td>20.00%</td><td>operational_all</td><td>20.00%</td><td>0.00%</td><td>9.17%</td><td>0.00%</td><td>80.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>survface_survcalib</td><td>20.00%</td><td>decided_conditional</td><td>20.00%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>80.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>survface_survcalib</td><td>40.00%</td><td>operational_all</td><td>40.00%</td><td>0.00%</td><td>23.18%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>survface_survcalib</td><td>40.00%</td><td>decided_conditional</td><td>40.00%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>survface_survcalib</td><td>60.00%</td><td>operational_all</td><td>60.01%</td><td>0.00%</td><td>41.73%</td><td>0.08%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>survface_survcalib</td><td>60.00%</td><td>decided_conditional</td><td>60.01%</td><td>0.00%</td><td>99.82%</td><td>0.18%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>survface_survcalib</td><td>80.00%</td><td>operational_all</td><td>80.01%</td><td>0.00%</td><td>66.18%</td><td>1.26%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>survface_survcalib</td><td>80.00%</td><td>decided_conditional</td><td>80.01%</td><td>0.00%</td><td>98.13%</td><td>1.87%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>survface_survcalib</td><td>100.00%</td><td>operational_all</td><td>100.00%</td><td>0.77%</td><td>90.08%</td><td>9.92%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>survface_survcalib</td><td>100.00%</td><td>decided_conditional</td><td>100.00%</td><td>0.77%</td><td>90.08%</td><td>9.92%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>survface_survcalib</td><td>20.00%</td><td>operational_all</td><td>20.00%</td><td>0.00%</td><td>9.44%</td><td>0.00%</td><td>80.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>survface_survcalib</td><td>20.00%</td><td>decided_conditional</td><td>20.00%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>80.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>survface_survcalib</td><td>40.00%</td><td>operational_all</td><td>40.00%</td><td>0.00%</td><td>23.20%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>survface_survcalib</td><td>40.00%</td><td>decided_conditional</td><td>40.00%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>survface_survcalib</td><td>60.00%</td><td>operational_all</td><td>60.01%</td><td>0.00%</td><td>41.80%</td><td>0.08%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>survface_survcalib</td><td>60.00%</td><td>decided_conditional</td><td>60.01%</td><td>0.00%</td><td>99.82%</td><td>0.18%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>survface_survcalib</td><td>80.00%</td><td>operational_all</td><td>80.01%</td><td>0.00%</td><td>66.20%</td><td>1.20%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>survface_survcalib</td><td>80.00%</td><td>decided_conditional</td><td>80.01%</td><td>0.00%</td><td>98.22%</td><td>1.78%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>survface_survcalib</td><td>100.00%</td><td>operational_all</td><td>100.00%</td><td>0.71%</td><td>89.94%</td><td>10.06%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>survface_survcalib</td><td>100.00%</td><td>decided_conditional</td><td>100.00%</td><td>0.71%</td><td>89.94%</td><td>10.06%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>survface_survcalib</td><td>20.00%</td><td>operational_all</td><td>20.00%</td><td>0.00%</td><td>9.17%</td><td>0.00%</td><td>80.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>survface_survcalib</td><td>20.00%</td><td>decided_conditional</td><td>20.00%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>80.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>survface_survcalib</td><td>40.00%</td><td>operational_all</td><td>40.00%</td><td>0.00%</td><td>23.18%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>survface_survcalib</td><td>40.00%</td><td>decided_conditional</td><td>40.00%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>survface_survcalib</td><td>60.00%</td><td>operational_all</td><td>60.01%</td><td>0.00%</td><td>41.73%</td><td>0.08%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>survface_survcalib</td><td>60.00%</td><td>decided_conditional</td><td>60.01%</td><td>0.00%</td><td>99.82%</td><td>0.18%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>survface_survcalib</td><td>80.00%</td><td>operational_all</td><td>80.01%</td><td>0.00%</td><td>66.18%</td><td>1.26%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>survface_survcalib</td><td>80.00%</td><td>decided_conditional</td><td>80.01%</td><td>0.00%</td><td>98.13%</td><td>1.87%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>survface_survcalib</td><td>100.00%</td><td>operational_all</td><td>100.00%</td><td>0.77%</td><td>90.08%</td><td>9.92%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>survface_survcalib</td><td>100.00%</td><td>decided_conditional</td><td>100.00%</td><td>0.77%</td><td>90.08%</td><td>9.92%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>20.00%</td><td>operational_all</td><td>20.00%</td><td>0.00%</td><td>9.79%</td><td>0.00%</td><td>80.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>20.00%</td><td>decided_conditional</td><td>20.00%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>80.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>40.00%</td><td>operational_all</td><td>40.00%</td><td>0.00%</td><td>23.23%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>40.00%</td><td>decided_conditional</td><td>40.00%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>60.00%</td><td>operational_all</td><td>60.01%</td><td>0.00%</td><td>41.73%</td><td>0.00%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>60.00%</td><td>decided_conditional</td><td>60.01%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>80.00%</td><td>operational_all</td><td>80.01%</td><td>0.00%</td><td>66.80%</td><td>0.00%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>80.00%</td><td>decided_conditional</td><td>80.01%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>100.00%</td><td>operational_all</td><td>100.00%</td><td>0.81%</td><td>89.06%</td><td>10.94%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>100.00%</td><td>decided_conditional</td><td>100.00%</td><td>0.81%</td><td>89.06%</td><td>10.94%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+</tbody></table>
+<h2>xqlfw_experiment</h2>
+<table><thead><tr><th>Method</th><th>Calibration source</th><th>Target coverage</th><th>Scope</th><th>Actual coverage</th><th>FMR</th><th>FNMR</th><th>TAR (รับ genuine จริง)</th><th>Inconclusive</th><th>คุม FMR≤1%</th></tr></thead><tbody>
+<tr><td>global</td><td>xqlfw_survcalib</td><td>20.00%</td><td>operational_all</td><td>20.01%</td><td>0.00%</td><td>1.63%</td><td>0.00%</td><td>79.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>xqlfw_survcalib</td><td>20.00%</td><td>decided_conditional</td><td>20.01%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>79.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>xqlfw_survcalib</td><td>40.00%</td><td>operational_all</td><td>40.00%</td><td>0.00%</td><td>5.13%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>xqlfw_survcalib</td><td>40.00%</td><td>decided_conditional</td><td>40.00%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>xqlfw_survcalib</td><td>60.00%</td><td>operational_all</td><td>60.01%</td><td>0.00%</td><td>21.13%</td><td>0.00%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>xqlfw_survcalib</td><td>60.00%</td><td>decided_conditional</td><td>60.01%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>xqlfw_survcalib</td><td>80.00%</td><td>operational_all</td><td>80.01%</td><td>0.00%</td><td>59.40%</td><td>0.90%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>xqlfw_survcalib</td><td>80.00%</td><td>decided_conditional</td><td>80.01%</td><td>0.00%</td><td>98.51%</td><td>1.49%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>xqlfw_survcalib</td><td>100.00%</td><td>operational_all</td><td>100.00%</td><td>0.00%</td><td>88.13%</td><td>11.87%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>global</td><td>xqlfw_survcalib</td><td>100.00%</td><td>decided_conditional</td><td>100.00%</td><td>0.00%</td><td>88.13%</td><td>11.87%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>xqlfw_survcalib</td><td>20.00%</td><td>operational_all</td><td>20.01%</td><td>0.00%</td><td>1.63%</td><td>0.00%</td><td>79.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>xqlfw_survcalib</td><td>20.00%</td><td>decided_conditional</td><td>20.01%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>79.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>xqlfw_survcalib</td><td>40.00%</td><td>operational_all</td><td>40.00%</td><td>0.00%</td><td>5.17%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>xqlfw_survcalib</td><td>40.00%</td><td>decided_conditional</td><td>40.00%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>xqlfw_survcalib</td><td>60.00%</td><td>operational_all</td><td>60.01%</td><td>0.00%</td><td>21.13%</td><td>0.00%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>xqlfw_survcalib</td><td>60.00%</td><td>decided_conditional</td><td>60.01%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>xqlfw_survcalib</td><td>80.00%</td><td>operational_all</td><td>80.01%</td><td>0.00%</td><td>59.60%</td><td>0.70%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>xqlfw_survcalib</td><td>80.00%</td><td>decided_conditional</td><td>80.01%</td><td>0.00%</td><td>98.84%</td><td>1.16%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>xqlfw_survcalib</td><td>100.00%</td><td>operational_all</td><td>100.00%</td><td>0.00%</td><td>88.73%</td><td>11.27%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>quality_conditioned</td><td>xqlfw_survcalib</td><td>100.00%</td><td>decided_conditional</td><td>100.00%</td><td>0.00%</td><td>88.73%</td><td>11.27%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>xqlfw_survcalib</td><td>20.00%</td><td>operational_all</td><td>20.01%</td><td>0.00%</td><td>1.63%</td><td>0.00%</td><td>79.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>xqlfw_survcalib</td><td>20.00%</td><td>decided_conditional</td><td>20.01%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>79.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>xqlfw_survcalib</td><td>40.00%</td><td>operational_all</td><td>40.00%</td><td>0.00%</td><td>5.13%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>xqlfw_survcalib</td><td>40.00%</td><td>decided_conditional</td><td>40.00%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>xqlfw_survcalib</td><td>60.00%</td><td>operational_all</td><td>60.01%</td><td>0.00%</td><td>21.13%</td><td>0.00%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>xqlfw_survcalib</td><td>60.00%</td><td>decided_conditional</td><td>60.01%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>xqlfw_survcalib</td><td>80.00%</td><td>operational_all</td><td>80.01%</td><td>0.00%</td><td>59.40%</td><td>0.90%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>xqlfw_survcalib</td><td>80.00%</td><td>decided_conditional</td><td>80.01%</td><td>0.00%</td><td>98.51%</td><td>1.49%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>xqlfw_survcalib</td><td>100.00%</td><td>operational_all</td><td>100.00%</td><td>0.00%</td><td>88.13%</td><td>11.87%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>oracle</td><td>xqlfw_survcalib</td><td>100.00%</td><td>decided_conditional</td><td>100.00%</td><td>0.00%</td><td>88.13%</td><td>11.87%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>20.00%</td><td>operational_all</td><td>20.01%</td><td>0.00%</td><td>2.57%</td><td>0.00%</td><td>79.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>20.00%</td><td>decided_conditional</td><td>20.01%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>79.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>40.00%</td><td>operational_all</td><td>40.00%</td><td>0.00%</td><td>6.63%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>40.00%</td><td>decided_conditional</td><td>40.00%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>60.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>60.00%</td><td>operational_all</td><td>60.01%</td><td>0.00%</td><td>21.27%</td><td>0.00%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>60.00%</td><td>decided_conditional</td><td>60.01%</td><td>0.00%</td><td>100.00%</td><td>0.00%</td><td>39.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>80.00%</td><td>operational_all</td><td>80.01%</td><td>0.00%</td><td>60.13%</td><td>0.17%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>80.00%</td><td>decided_conditional</td><td>80.01%</td><td>0.00%</td><td>99.72%</td><td>0.28%</td><td>19.99%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>100.00%</td><td>operational_all</td><td>100.00%</td><td>0.00%</td><td>84.17%</td><td>15.83%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>proposed_metric_adapter</td><td>metric_adapter_survcalib_features12_v2</td><td>100.00%</td><td>decided_conditional</td><td>100.00%</td><td>0.00%</td><td>84.17%</td><td>15.83%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+</tbody></table>
+<p class=note><b>Primary scope ของงานนี้คือ operational_all</b> ส่วน decided_conditional เก็บไว้เป็น appendix เพราะเทียบข้าม method ที่ coverage ต่างกันไม่ได้ · TAR = คู่ genuine ที่ถูก accept จริง หารด้วย denominator เดียวกับ FNMR (ไม่ใช่ 1-FNMR) · ดูคอลัมน์ Calibration source ก่อนเทียบ ถ้าคนละ source แปลว่ายังมี confound</p>

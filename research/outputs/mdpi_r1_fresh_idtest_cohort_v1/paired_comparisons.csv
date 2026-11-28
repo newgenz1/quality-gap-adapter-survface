@@ -1,0 +1,11 @@
+development_FMR_target,contrast,primary,delta_TAR,delta_TAR_ci_low_95,delta_TAR_ci_high_95,bootstrap_replicates
+0.01,buffalo_l_quality_gap_adapter minus buffalo_l_pair_mean_adapter,True,0.03636363636363636,0.021126463170917396,0.05202959656084654,5000
+0.01,buffalo_l_quality_gap_adapter minus buffalo_l_13d_no_blur_interactions,False,-0.0034632034632034736,-0.00877270200148258,0.0017529253254273056,5000
+0.01,buffalo_l_quality_gap_adapter minus buffalo_l_global_cosine,False,0.04069264069264068,0.023062403496375384,0.05916666666666667,5000
+0.01,buffalo_l_quality_gap_adapter minus qmagface50,False,0.06060606060606061,0.038110192808496215,0.08442123585726719,5000
+0.01,qmagface50 minus magface50_cosine,False,0.0,0.0,0.0,5000
+0.005,buffalo_l_quality_gap_adapter minus buffalo_l_pair_mean_adapter,False,0.04242424242424243,0.028193832599118937,0.0566876763489266,5000
+0.005,buffalo_l_quality_gap_adapter minus buffalo_l_13d_no_blur_interactions,False,0.01558441558441559,0.0069686411149825905,0.024978466838931956,5000
+0.005,buffalo_l_quality_gap_adapter minus buffalo_l_global_cosine,False,0.05367965367965368,0.03694078801822929,0.07137461033573188,5000
+0.005,buffalo_l_quality_gap_adapter minus qmagface50,False,0.06406926406926408,0.04517271922054916,0.08395887403731754,5000
+0.005,qmagface50 minus magface50_cosine,False,0.0,0.0,0.0,5000

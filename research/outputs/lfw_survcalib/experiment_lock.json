@@ -1,0 +1,45 @@
+{
+  "code_version": "lock.py/1.0.0",
+  "experiment_id": "lfw_survcalib_v1",
+  "locked_utc": "2026-08-15T04:12:41.677158+00:00",
+  "locked_files": {
+    "dev_identities.csv": "5a2a3dfaf7c187bcb0af9c250759da10e7a6065de823a794ca00ceb5bcd45c68",
+    "test_identities.csv": "b420f94a1ec6006970892a153d05dd137ee4f3c8c14e5c6780d31ec402595bce",
+    "dev_pairs.csv": "d1325b2e4fac407d174310b3d13461f919042af4a8c7080e791439f2304e0b63",
+    "test_pairs.csv": "e7f9c5f07644986f794e2f0fa6f80d39e1c32cfa8ac8151bd9280695f80d6a7c",
+    "dev_scores.csv": "a282211cec34c736f7359e35c1904658a298926d0950cb4c5a2b14a18b3930c3",
+    "test_scores.csv": "da925e2c772a27700429c73d12ceafd0d34617abd6f699ded1c709cc326af25a",
+    "global_thresholds.json": "31a890422d29d9d0bc461ff473dd91d2a8b643489ac81c3abdc1179d39349f5c",
+    "quality_bin_definition.json": "977c6fee6a1d89f36b0a90483176ece17697a53b45adb47a70ab443db9e5b32c",
+    "quality_conditioned_thresholds.json": "84bf0013bf9cdffa0e6098990fbc48067953a856398d555a03e4cb40102649c0",
+    "oracle_thresholds.json": "0e26a9465ec9ba603e0e893348138d2d892cc8067037afd9b9b67f57f23e513a",
+    "imported_calibration_manifest.json": "dc7e6bf06639601e34ea2f5d5543a56d04267801dc2425c58d7298fef532daf0",
+    "test_features_manifest.json": "940f2fab5f9e6aa9e4fa6979aebd3c09eabb02b3cf05c582d824c43ceb28102e",
+    "test_scores_manifest.json": "43857e978725063b2cefc66926b46dbc79adbb377cc502ed8c6c18e09f72481b"
+  },
+  "artefacts": {
+    "model": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+    "detector": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+    "dataset_archive": "fff0f15b1f848f0d834f8df58ca2e3273bda21e37bd9a895acf66de60521ba10"
+  },
+  "configuration": {
+    "alphas": [
+      0.01
+    ],
+    "quality_feature": "probe_blur_score",
+    "bins": 3,
+    "recognition_only": false,
+    "feature_extraction": {
+      "no_detect": false,
+      "conditions": [
+        "clean",
+        "low_resolution_32px_area-linear"
+      ],
+      "detector_sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+    }
+  },
+  "configuration_sha256": "4f11e1272cf97552bdf612b496088e32767560c9724d7534c0dd60f5b8c7afb6",
+  "git_commit": "db84247beba1a88824c4392c1ad13694d81e975b",
+  "git_branch": "main",
+  "note": "Created after all calibration artefacts existed and before the test score file was opened for evaluation. Test evaluation verifies this lock and refuses to run if anything changed."
+}

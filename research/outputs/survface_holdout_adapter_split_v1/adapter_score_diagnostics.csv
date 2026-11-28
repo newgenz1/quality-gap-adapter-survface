@@ -1,0 +1,4 @@
+target_dataset,cosine_AUC,adapter_AUC,delta_AUC,fmr_target,cosine_matched_FMR,cosine_TAR_at_matched_FMR,adapter_matched_FMR,adapter_TAR_at_matched_FMR,diagnostic_only,note
+main_experiment,0.9795739861038324,0.9778422396159113,-0.0017317464879210709,0.01,0.00997481,0.939,0.00997481,0.93433333,True,Uses held-out test impostor scores to place the operating point; not deployable.
+xqlfw_experiment,0.9624854202756516,0.9513322474745732,-0.011153172801078415,0.01,0.00980724,0.802,0.00980724,0.77866667,True,Uses held-out test impostor scores to place the operating point; not deployable.
+survface_experiment,0.7457389242989029,0.7459867943971604,0.00024787009825755213,0.01,0.00996428,0.11522556,0.00996428,0.12443609,True,Uses held-out test impostor scores to place the operating point; not deployable.

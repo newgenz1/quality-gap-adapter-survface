@@ -1,0 +1,26 @@
+{
+  "analysis_id": "survface_official_quality_gap_camera_audit_v1",
+  "created_utc": "2026-10-28T02:33:56.218636+00:00",
+  "status": "post-hoc descriptive audit; no model or threshold selection",
+  "operating_target": 0.01,
+  "camera_extraction": "parse cam<number> token from each source filename; pairs without both tags go to unknown_camera",
+  "processing_failure_policy": "failed genuine attempts count as non-accepts; failed impostor attempts are excluded from FMR denominator and reported",
+  "bootstrap": {
+    "method": "identity-cluster bootstrap; impostor pair weight is product of endpoint identity weights",
+    "replicates": 5000,
+    "seed": 20261028
+  },
+  "caveat": "Camera-stratified estimates are secondary post-hoc analyses and do not establish causal quality effects or generalization to another site.",
+  "input_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\audit_official_survface_quality_gap_camera_strata.py": "d3c1cda9fecf54d0f85ef1afe139953da7ce0040b5bf79c8be906c403e151aff",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\frozen_quality_gap_operating_points_v1\\pair_predictions.csv": "400464cac548bca372b5c8fdb6b2fb5c4617f41f21b07713df6ff2c1d0a7ffd8",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\frozen_quality_gap_operating_points_v1\\frozen_thresholds.csv": "31a30af52e80b2bb7dacaa0bc91da26acb9e8c8c9b51ce4f18d771e84b992d90",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_pairs.csv": "1775e440107c3c1c0fb58683db26180b10c593f174adb0dd0b439f6f3ddd01e9",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_scores.csv": "9dc366ca62cd894d4a02f439a3df65020f425ace9791d871ed860d57f50d42f4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_image_features.csv": "4abf8d7d92a6efb15306a13dd42b46ef1b4598cd727dff1c83c56d5f0d49e7f4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_embeddings.npy": "22ad5e5f72933e95be2093ee3a3b18772884c33ad4ab40721fbd1f9a2bb2f5b7",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_model.json": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98"
+  }
+}

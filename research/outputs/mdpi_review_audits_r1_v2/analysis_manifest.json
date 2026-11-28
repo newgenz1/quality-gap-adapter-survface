@@ -1,0 +1,66 @@
+{
+  "analysis_id": "mdpi_review_audits_r1",
+  "purpose": "post-hoc reviewer-response audits using cached pair/score/feature data",
+  "not_confirmatory": true,
+  "source_scope": "all SurvFace camera analyses use one dataset source; camera identifiers are filename tokens",
+  "camera_matched_fmr": "reweights impostor same/cross-camera strata to the observed genuine stratum mix; descriptive and has no bootstrap interval",
+  "inputs": {
+    "paper_predictions": {
+      "path": "research\\outputs\\frozen_quality_gap_benchmark_reanalysis_v1\\pair_predictions.csv",
+      "sha256": "787155bd69604bb9762082cfd3638cfbca36987ae1ba11deb8fa798ec2754623"
+    },
+    "lfw_scores": {
+      "path": "research\\outputs\\lfw_survcalib\\test_scores.csv",
+      "sha256": "da925e2c772a27700429c73d12ceafd0d34617abd6f699ded1c709cc326af25a"
+    },
+    "lfw_features": {
+      "path": "research\\outputs\\lfw_survcalib\\test_image_features.csv",
+      "sha256": "eeec2d1f993452f3b92dac201bec721236db2e15f6c799f29127c78dd9eb994b"
+    },
+    "lfw_pairs": {
+      "path": "research\\outputs\\lfw_survcalib\\test_pairs.csv",
+      "sha256": "e7f9c5f07644986f794e2f0fa6f80d39e1c32cfa8ac8151bd9280695f80d6a7c"
+    },
+    "xqlfw_scores": {
+      "path": "research\\outputs\\xqlfw_survcalib\\test_scores.csv",
+      "sha256": "6e9b35666885179c17944292f02d621175e48f2bb8a59a110669452d8ef0199f"
+    },
+    "xqlfw_features": {
+      "path": "research\\outputs\\xqlfw_survcalib\\test_image_features.csv",
+      "sha256": "7161a8c3361cc592c95688ecbd90fd67a9d5b291acd6c6b59bc563060250da8c"
+    },
+    "xqlfw_pairs": {
+      "path": "research\\outputs\\xqlfw_survcalib\\test_pairs.csv",
+      "sha256": "f7b30d871029adb1ff0abe6b5cf5027f10baa4604af206e0298f41046a6afa34"
+    },
+    "official_scores": {
+      "path": "research\\outputs\\survface_experiment\\test_scores.csv",
+      "sha256": "9dc366ca62cd894d4a02f439a3df65020f425ace9791d871ed860d57f50d42f4"
+    },
+    "official_features": {
+      "path": "research\\outputs\\survface_experiment\\test_image_features.csv",
+      "sha256": "4abf8d7d92a6efb15306a13dd42b46ef1b4598cd727dff1c83c56d5f0d49e7f4"
+    },
+    "official_pairs": {
+      "path": "research\\outputs\\survface_experiment\\test_pairs.csv",
+      "sha256": "1775e440107c3c1c0fb58683db26180b10c593f174adb0dd0b439f6f3ddd01e9"
+    },
+    "strict_predictions": {
+      "path": "research\\outputs\\mdpi_r1_13d_interaction_control_v1\\pair_predictions.csv",
+      "sha256": "27f56aae80e34914696e96ef8a84e2151cd0c4ab02361da172cff4f5c3031ce0"
+    },
+    "holdout_pairs": {
+      "path": "research\\outputs\\qmagface_survface_comparison_v2\\test_pairs.csv",
+      "sha256": "1dbab104d2878e8537cf06fe371951f08bf5809f2dbc10a9509155ecd867eddc"
+    },
+    "internal1_pairs": {
+      "path": "research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_pairs.csv",
+      "sha256": "ff2ed3a26b8f3ccc471f398bb99eae7a5f48fe4a028ab447bcedc6656c628386"
+    },
+    "internal2_pairs": {
+      "path": "research\\outputs\\survface_symmetric_quality_gap_replication_v1\\test_pairs.csv",
+      "sha256": "aa4861e5c1e16fb823d0e2815f2589951e701492876553c4e814c0e6ad43326a"
+    }
+  },
+  "script_sha256": "95590e53a1fe1ea4671cefb0d51755b5e7dfc486f65447c3152c5e549a5672a5"
+}

@@ -1,0 +1,61 @@
+dataset,condition,level,class,feature,n,median,q25,q75
+LFW,clean,image,all,blur_score,3253,131.435845,91.540946,195.514913
+LFW,clean,image,all,brightness,3253,125.499551,111.57653,140.543182
+LFW,clean,image,all,contrast,3253,42.986178,37.375632,49.450568
+LFW,low_resolution_32px_area-linear,image,all,blur_score,2672,9.0898565,7.2655065,11.262590249999999
+LFW,low_resolution_32px_area-linear,image,all,brightness,2672,125.811579,112.2843035,140.7773495
+LFW,low_resolution_32px_area-linear,image,all,contrast,2672,35.1717525,29.57935825,41.27825875
+XQLFW,clean,image,all,blur_score,7201,15.490228,8.165523,189.489867
+XQLFW,clean,image,all,brightness,7201,125.771429,111.352626,139.931658
+XQLFW,clean,image,all,contrast,7201,38.717182,32.218646,45.693022
+QMUL-SurvFace official,clean,image,all,blur_score,9913,771.824181,358.208506,1475.109402
+QMUL-SurvFace official,clean,image,all,brightness,9913,85.918495,68.553125,106.420168
+QMUL-SurvFace official,clean,image,all,contrast,9913,33.079524,26.028701,41.728483
+LFW,clean,pair,impostor,pair_blur_abs_gap,4965,71.340586,31.470567000000003,136.984688
+LFW,clean,pair,impostor,pair_brightness_abs_gap,4965,20.65014699999999,9.77873199999999,35.436622
+LFW,clean,pair,impostor,pair_contrast_abs_gap,4965,8.419070999999995,3.9232220000000027,14.700762999999995
+LFW,clean,pair,impostor,pair_blur_mean,4965,140.71184599999998,106.747053,191.0703295
+LFW,clean,pair,impostor,pair_brightness_mean,4965,124.87756949999999,114.935711,134.8235815
+LFW,clean,pair,impostor,pair_contrast_mean,4965,43.211962,39.099368999999996,47.6319895
+LFW,clean,pair,genuine,pair_blur_abs_gap,1491,61.48767699999999,26.557389500000006,119.26531550000003
+LFW,clean,pair,genuine,pair_brightness_abs_gap,1491,15.968898999999993,7.182698500000015,28.535988500000002
+LFW,clean,pair,genuine,pair_contrast_abs_gap,1491,7.013427,3.2442604999999993,11.809114999999998
+LFW,clean,pair,genuine,pair_blur_mean,1491,140.7863195,104.723084,192.0283915
+LFW,clean,pair,genuine,pair_brightness_mean,1491,125.65393,113.6511145,136.7529525
+LFW,clean,pair,genuine,pair_contrast_mean,1491,43.3006595,38.48829825,48.7235905
+LFW,low_resolution_32px_area-linear,pair,impostor,pair_blur_abs_gap,4960,120.5439485,80.07589225,183.1894385
+LFW,low_resolution_32px_area-linear,pair,impostor,pair_brightness_abs_gap,4960,20.419073500000003,9.390854749999995,35.049170000000004
+LFW,low_resolution_32px_area-linear,pair,impostor,pair_contrast_abs_gap,4960,9.902550500000002,4.759044750000003,17.034811249999997
+LFW,low_resolution_32px_area-linear,pair,impostor,pair_blur_mean,4960,69.64203875,49.739164875,100.75373225000001
+LFW,low_resolution_32px_area-linear,pair,impostor,pair_brightness_mean,4960,125.36978925,115.296489,135.30664725
+LFW,low_resolution_32px_area-linear,pair,impostor,pair_contrast_mean,4960,39.22145225,35.189610375,43.530407875
+LFW,low_resolution_32px_area-linear,pair,genuine,pair_blur_abs_gap,1489,122.58890200000002,81.66639599999999,180.93247
+LFW,low_resolution_32px_area-linear,pair,genuine,pair_brightness_abs_gap,1489,16.33462399999999,7.577634000000003,28.646512
+LFW,low_resolution_32px_area-linear,pair,genuine,pair_contrast_abs_gap,1489,9.470635000000001,4.642968,15.528832999999999
+LFW,low_resolution_32px_area-linear,pair,genuine,pair_blur_mean,1489,70.692668,50.059481,99.838556
+LFW,low_resolution_32px_area-linear,pair,genuine,pair_brightness_mean,1489,125.930914,114.37027950000001,137.0817045
+LFW,low_resolution_32px_area-linear,pair,genuine,pair_contrast_mean,1489,39.321597,34.8163045,44.848828
+XQLFW,clean,pair,impostor,pair_blur_abs_gap,2957,187.128153,11.190357999999998,354.27694499999996
+XQLFW,clean,pair,impostor,pair_brightness_abs_gap,2957,19.058960999999996,9.03694299999998,32.87364200000002
+XQLFW,clean,pair,impostor,pair_contrast_abs_gap,2957,9.716068,4.7331860000000034,16.324058
+XQLFW,clean,pair,impostor,pair_blur_mean,2957,104.259629,14.805869,189.9057555
+XQLFW,clean,pair,impostor,pair_brightness_mean,2957,127.40655749999999,117.10102900000001,136.962211
+XQLFW,clean,pair,impostor,pair_contrast_mean,2957,38.5852315,34.285615,42.9350515
+XQLFW,clean,pair,genuine,pair_blur_abs_gap,2940,212.16647799999998,132.450711,352.74554475
+XQLFW,clean,pair,genuine,pair_brightness_abs_gap,2940,16.47934250000001,7.425546249999993,28.545591750000007
+XQLFW,clean,pair,genuine,pair_contrast_abs_gap,2940,9.3515205,4.557474000000001,15.8842575
+XQLFW,clean,pair,genuine,pair_blur_mean,2940,117.71143175,77.23314437500001,188.624257125
+XQLFW,clean,pair,genuine,pair_brightness_mean,2940,126.20892174999999,114.320390375,137.12189925
+XQLFW,clean,pair,genuine,pair_contrast_mean,2940,39.74998325,34.97261775,44.4457945
+QMUL-SurvFace official,clean,pair,impostor,pair_blur_abs_gap,5319,733.8094069999997,312.86325999999997,1548.5855250000002
+QMUL-SurvFace official,clean,pair,impostor,pair_brightness_abs_gap,5319,26.385981,12.564484999999998,47.321706999999996
+QMUL-SurvFace official,clean,pair,impostor,pair_contrast_abs_gap,5319,11.051260999999997,5.288635499999998,19.178874
+QMUL-SurvFace official,clean,pair,impostor,pair_blur_mean,5319,909.502596,546.06752525,1506.951207
+QMUL-SurvFace official,clean,pair,impostor,pair_brightness_mean,5319,87.559402,74.778756,102.79749525
+QMUL-SurvFace official,clean,pair,impostor,pair_contrast_mean,5319,33.994146,28.7335165,39.72806175
+QMUL-SurvFace official,clean,pair,genuine,pair_blur_abs_gap,5320,436.93562,170.31408400000004,1027.6152630000001
+QMUL-SurvFace official,clean,pair,genuine,pair_brightness_abs_gap,5320,14.294013500000005,6.356125499999999,27.7754785
+QMUL-SurvFace official,clean,pair,genuine,pair_contrast_abs_gap,5320,6.985414999999998,3.032562499999999,13.676789250000002
+QMUL-SurvFace official,clean,pair,genuine,pair_blur_mean,5320,869.0225215,451.090057875,1510.259635
+QMUL-SurvFace official,clean,pair,genuine,pair_brightness_mean,5320,87.01357675,71.382908875,105.00011825000001
+QMUL-SurvFace official,clean,pair,genuine,pair_contrast_mean,5320,33.248169499999996,27.485590125,41.009244499999994

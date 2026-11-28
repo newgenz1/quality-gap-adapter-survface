@@ -1,0 +1,73 @@
+{
+  "code_version": "split.py/1.0.0",
+  "created_utc": "2026-07-27T07:00:42.177323+00:00",
+  "split_seed": 20260727,
+  "dev_fraction": 0.5,
+  "min_images_per_identity": 2,
+  "dataset_archive_sha256": "fff0f15b1f848f0d834f8df58ca2e3273bda21e37bd9a895acf66de60521ba10",
+  "selected_image_root": "research/raw/lfw/lfw-dataset.zip::lfw-deepfunneled/lfw-deepfunneled",
+  "identity_counts": {
+    "dev": 840,
+    "test": 840,
+    "excluded_below_min_images": 0
+  },
+  "image_counts": {
+    "dev": 4487,
+    "test": 4677
+  },
+  "image_count_distribution": {
+    "dev": {
+      "b3_4": 239,
+      "b2": 390,
+      "b10plus": 79,
+      "b5_9": 132
+    },
+    "test": {
+      "b2": 389,
+      "b3_4": 239,
+      "b5_9": 133,
+      "b10plus": 79
+    }
+  },
+  "identity_list_hashes": {
+    "dev": "f0957cfd4fa27f23fb9d85dfe3722c7ab4898d58a9735e27fba5e89d768a10a0",
+    "test": "806fdf989f56c00b56024ec546694e6b8b991723c29dd8dc7b1fc743506d6d9e"
+  },
+  "image_digest_hashes": {
+    "dev": "1bdc9843a8b4369d5b23f20cbe32050a2a611d1cea1019c9d095cc1b146d6798",
+    "test": "19f65ed8fce04ae90ed4b11456e5a72f387daab296f2e47e8a0109dcd0d60576"
+  },
+  "leakage_assertion": "intersection(dev, test) == empty set : PASS",
+  "capacity_report": {
+    "dev": {
+      "identities": 840,
+      "images": 4487,
+      "genuine_capacity": 2047,
+      "impostor_capacity": 352380,
+      "genuine_required": 1500,
+      "impostor_required": 5000,
+      "genuine_ok": true,
+      "impostor_ok": true
+    },
+    "test": {
+      "identities": 840,
+      "images": 4677,
+      "genuine_capacity": 2045,
+      "impostor_capacity": 352380,
+      "genuine_required": 1500,
+      "impostor_required": 5000,
+      "genuine_ok": true,
+      "impostor_ok": true
+    }
+  },
+  "git_commit": "819e52dbd6ab26ad7ca7803da9978577094e929a",
+  "git_branch": "main",
+  "outputs": [
+    "dev_identities.csv",
+    "test_identities.csv",
+    "dev_images.csv",
+    "test_images.csv",
+    "split_manifest.json"
+  ],
+  "note": "Created before any pair generation and before any image was processed. No score distribution was consulted."
+}

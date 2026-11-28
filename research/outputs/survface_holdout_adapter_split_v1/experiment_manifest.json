@@ -1,0 +1,131 @@
+{
+  "code_version": "holdout_adapter_experiment.py/1.0.0",
+  "generated_utc": "2026-10-25T05:16:20.982034+00:00",
+  "status": "completed retrospective evaluation; external test data were inspected in earlier preliminary runs",
+  "fit_split": {
+    "directory": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib",
+    "split": "dev",
+    "identities": 600,
+    "identity_sha256": "6eecd7559c2695c21cea7536195582b026459c852e8856ffa4bf4c7ad07b7fae",
+    "pair_rows": 6500
+  },
+  "threshold_calibration_split": {
+    "directory": "research\\outputs\\survface_calib",
+    "source_split": "test",
+    "role": "development threshold calibration only; not reported as a test result",
+    "identities": 600,
+    "identity_sha256": "7542a2c565091d457622af0e5ed7c080f4fc2131ee23b4666c4749e201aadbaf",
+    "pair_rows": 6500,
+    "identity_overlap_with_fit": 0
+  },
+  "feature_profile": "survface_supported_12",
+  "thresholds_frozen_before_test_evaluation": true,
+  "input_hashes_verified_unchanged": true,
+  "test_data_prior_exposure": "The benchmark results were examined in earlier preliminary runs; this snapshot does not restore blind-test status and the new results are retrospective.",
+  "fair_comparison": {
+    "code_version": "fair_selective_comparison.py/1.1.0",
+    "generated_utc": "2026-10-25T05:15:38.482507+00:00",
+    "metric_decisions": "research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_decisions.csv",
+    "target_dirs": [
+      "main_experiment",
+      "xqlfw_experiment",
+      "survface_experiment"
+    ],
+    "baseline_dirs": {
+      "main_experiment": "survface_holdout_adapter_split_v1/baselines/main_experiment",
+      "xqlfw_experiment": "survface_holdout_adapter_split_v1/baselines/xqlfw_experiment",
+      "survface_experiment": "survface_holdout_adapter_split_v1/baselines/survface_experiment"
+    },
+    "coverage_levels": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "alpha": 0.01,
+    "primary_metric_scope": "operational_all",
+    "appendix_metric_scope": "decided_conditional",
+    "selection_rule": "top absolute margin from each method's frozen threshold; labels not used for selection",
+    "outputs": [
+      "fair_selective_comparison.csv",
+      "fair_selective_comparison.html",
+      "fair_selective_comparison_manifest.json"
+    ]
+  },
+  "paired_bootstrap": {
+    "code_version": "paired_delta.py/1.0.0",
+    "generated_utc": "2026-10-25T05:16:20.114763+00:00",
+    "status": "additive paired significance test; no thresholds refit",
+    "adapter_decisions": "research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_decisions.csv",
+    "pairings": {
+      "main_experiment": "survface_holdout_adapter_split_v1/baselines/main_experiment",
+      "xqlfw_experiment": "survface_holdout_adapter_split_v1/baselines/xqlfw_experiment",
+      "survface_experiment": "survface_holdout_adapter_split_v1/baselines/survface_experiment"
+    },
+    "strategies": [
+      "global",
+      "quality_conditioned",
+      "oracle"
+    ],
+    "n_replicates": 2000,
+    "seed": 20260829,
+    "ci_level": 0.95,
+    "outputs": [
+      "paired_delta.csv",
+      "paired_delta.html",
+      "paired_delta_manifest.json"
+    ]
+  },
+  "adapter_score_diagnostics": [
+    {
+      "target_dataset": "main_experiment",
+      "cosine_AUC": 0.9795739861038324,
+      "adapter_AUC": 0.9778422396159113,
+      "delta_AUC": -0.0017317464879210709,
+      "fmr_target": 0.01,
+      "cosine_matched_FMR": 0.00997481,
+      "cosine_TAR_at_matched_FMR": 0.939,
+      "adapter_matched_FMR": 0.00997481,
+      "adapter_TAR_at_matched_FMR": 0.93433333,
+      "diagnostic_only": true,
+      "note": "Uses held-out test impostor scores to place the operating point; not deployable."
+    },
+    {
+      "target_dataset": "xqlfw_experiment",
+      "cosine_AUC": 0.9624854202756516,
+      "adapter_AUC": 0.9513322474745732,
+      "delta_AUC": -0.011153172801078415,
+      "fmr_target": 0.01,
+      "cosine_matched_FMR": 0.00980724,
+      "cosine_TAR_at_matched_FMR": 0.802,
+      "adapter_matched_FMR": 0.00980724,
+      "adapter_TAR_at_matched_FMR": 0.77866667,
+      "diagnostic_only": true,
+      "note": "Uses held-out test impostor scores to place the operating point; not deployable."
+    },
+    {
+      "target_dataset": "survface_experiment",
+      "cosine_AUC": 0.7457389242989029,
+      "adapter_AUC": 0.7459867943971604,
+      "delta_AUC": 0.00024787009825755213,
+      "fmr_target": 0.01,
+      "cosine_matched_FMR": 0.00996428,
+      "cosine_TAR_at_matched_FMR": 0.11522556,
+      "adapter_matched_FMR": 0.00996428,
+      "adapter_TAR_at_matched_FMR": 0.12443609,
+      "diagnostic_only": true,
+      "note": "Uses held-out test impostor scores to place the operating point; not deployable."
+    }
+  ],
+  "outputs": [
+    "pretest_input_lock.json",
+    "adapter/metric_adapter_model.json",
+    "adapter/metric_adapter_thresholds.json",
+    "adapter/metric_adapter_metrics.csv",
+    "baselines/",
+    "fair_comparison/fair_selective_comparison.csv",
+    "paired_delta/paired_delta.csv",
+    "adapter_score_diagnostics.csv"
+  ]
+}

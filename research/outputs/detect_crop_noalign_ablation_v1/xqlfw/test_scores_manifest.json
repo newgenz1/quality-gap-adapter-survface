@@ -1,0 +1,16 @@
+{
+  "split": "test",
+  "score_rows": 6000,
+  "processed": 5897,
+  "failed": 103,
+  "rows_by_condition": {
+    "clean": 6000
+  },
+  "genuine_rows": 3000,
+  "impostor_rows": 3000,
+  "genuine_processed": 2940,
+  "impostor_processed": 2957,
+  "output": "research\\outputs\\detect_crop_noalign_ablation_v1\\xqlfw\\test_scores.csv",
+  "code_version": "features.py/1.1.0",
+  "generated_utc": "2026-10-28T04:44:14.365609+00:00"
+}

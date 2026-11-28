@@ -1,0 +1,3 @@
+method,threshold_source,threshold,genuine_accepts,genuine_attempts_archive_rows,TAR_archive_rows,false_accepts,impostor_attempts_archive_rows_including_duplicate,FMR_archive_rows_including_duplicate,impostor_attempts_unique,FMR_unique_pairs,processing_failures,note
+global,frozen QMUL-SurvFace development holdout,0.525594055653,665,5320,0.125,59,5320,0.011090225563909775,5319,0.011092310584696372,0,Frozen operating point; test labels did not select this threshold.
+adapter,frozen QMUL-SurvFace development holdout,0.859351550486,680,5320,0.12781954887218044,57,5320,0.010714285714285714,5319,0.01071630005640158,0,Frozen operating point; test labels did not select this threshold.

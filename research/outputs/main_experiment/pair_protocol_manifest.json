@@ -1,0 +1,74 @@
+{
+  "code_version": "protocol.py/1.0.0",
+  "created_utc": "2026-07-27T07:01:07.163063+00:00",
+  "pair_generation_seed": 20260727,
+  "orientation_rule": "sha256(seed | sorted(paths)) parity; deterministic and independent of iteration order",
+  "caps": {
+    "max_genuine_per_identity": 4,
+    "max_impostor_per_identity_pair": 1
+  },
+  "requested": {
+    "genuine": 1500,
+    "impostor": 5000
+  },
+  "dev": {
+    "split": "dev",
+    "pairs": 6500,
+    "genuine": 1500,
+    "impostor": 5000,
+    "unique_keys": 6500,
+    "validated": true
+  },
+  "test": {
+    "split": "test",
+    "pairs": 6500,
+    "genuine": 1500,
+    "impostor": 5000,
+    "unique_keys": 6500,
+    "validated": true
+  },
+  "alpha_feasibility": {
+    "dev": {
+      "impostor_trials": 5000,
+      "smallest_non_zero_observable_FMR": 0.0002,
+      "targets": {
+        "0.01": {
+          "recommended_min_impostor_trials": 1000,
+          "available": true,
+          "reason": ""
+        },
+        "0.001": {
+          "recommended_min_impostor_trials": 10000,
+          "available": false,
+          "reason": "only 5000 impostor trials; 10000 recommended so that alpha=0.001 is estimable rather than resolved by a handful of trials"
+        }
+      }
+    },
+    "test": {
+      "impostor_trials": 5000,
+      "smallest_non_zero_observable_FMR": 0.0002,
+      "targets": {
+        "0.01": {
+          "recommended_min_impostor_trials": 1000,
+          "available": true,
+          "reason": ""
+        },
+        "0.001": {
+          "recommended_min_impostor_trials": 10000,
+          "available": false,
+          "reason": "only 5000 impostor trials; 10000 recommended so that alpha=0.001 is estimable rather than resolved by a handful of trials"
+        }
+      }
+    }
+  },
+  "cross_split_check": {
+    "shared_image_paths": 0,
+    "status": "PASS"
+  },
+  "note": "Generated after the identity split and before any image was processed. dev and test drawn from disjoint identity sets.",
+  "outputs": [
+    "dev_pairs.csv",
+    "test_pairs.csv",
+    "pair_protocol_manifest.json"
+  ]
+}

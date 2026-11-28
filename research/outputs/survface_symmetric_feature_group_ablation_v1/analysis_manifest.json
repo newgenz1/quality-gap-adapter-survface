@@ -1,0 +1,14 @@
+{
+  "experiment_id": "survface_symmetric_feature_group_ablation_v1",
+  "completed_utc": "2026-10-28T08:04:58.064620+00:00",
+  "status": "completed retrospective exploratory feature-group ablation",
+  "protocol_lock": "research\\outputs\\survface_symmetric_feature_group_ablation_v1\\protocol_lock.json",
+  "outputs": [
+    "frozen_thresholds.csv",
+    "group_ablation_metrics.csv",
+    "paired_group_contrasts.csv",
+    "identity_cluster_intervals.csv",
+    "pair_predictions.csv",
+    "REPORT.md"
+  ]
+}

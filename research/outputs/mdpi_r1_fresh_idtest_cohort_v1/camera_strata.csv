@@ -1,0 +1,13 @@
+development_FMR_target,system,stratum,genuine_pairs,genuine_accepts,TAR,impostor_pairs,false_matches,FMR
+0.01,buffalo_l_pair_mean_adapter,same_camera_token,394,62,0.15736040609137056,1860,25,0.013440860215053764
+0.01,buffalo_l_pair_mean_adapter,cross_camera_token,761,41,0.05387647831800263,3140,32,0.01019108280254777
+0.01,buffalo_l_13d_no_blur_interactions,same_camera_token,394,98,0.24873096446700507,1860,16,0.008602150537634409
+0.01,buffalo_l_13d_no_blur_interactions,cross_camera_token,761,51,0.06701708278580815,3140,22,0.0070063694267515925
+0.01,buffalo_l_quality_gap_adapter,same_camera_token,394,95,0.24111675126903553,1860,15,0.008064516129032258
+0.01,buffalo_l_quality_gap_adapter,cross_camera_token,761,50,0.0657030223390276,3140,20,0.006369426751592357
+0.005,buffalo_l_pair_mean_adapter,same_camera_token,394,38,0.09644670050761421,1860,10,0.005376344086021506
+0.005,buffalo_l_pair_mean_adapter,cross_camera_token,761,24,0.03153745072273324,3140,12,0.003821656050955414
+0.005,buffalo_l_13d_no_blur_interactions,same_camera_token,394,64,0.16243654822335024,1860,9,0.004838709677419355
+0.005,buffalo_l_13d_no_blur_interactions,cross_camera_token,761,29,0.03810775295663601,3140,11,0.0035031847133757963
+0.005,buffalo_l_quality_gap_adapter,same_camera_token,394,76,0.19289340101522842,1860,9,0.004838709677419355
+0.005,buffalo_l_quality_gap_adapter,cross_camera_token,761,35,0.045992115637319315,3140,13,0.004140127388535032

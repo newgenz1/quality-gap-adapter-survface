@@ -1,0 +1,3 @@
+camera_stratum,contrast,delta_TAR,delta_TAR_ci_low_95,delta_TAR_ci_high_95,genuine_pairs,impostor_pairs
+same_camera,quality_gap_minus_pair_mean_TAR,0.11937377690802348,0.09181636726546905,0.1484565537555228,511,1788
+cross_camera,quality_gap_minus_pair_mean_TAR,0.01522842639593909,0.0029880478087649445,0.02836896781446475,985,3199

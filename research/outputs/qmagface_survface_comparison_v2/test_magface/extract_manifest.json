@@ -1,0 +1,26 @@
+{
+  "created_utc": "2026-10-28T09:30:13.827304+00:00",
+  "extractor_script": "research\\qmagface_extract_embeddings.py",
+  "extractor_script_sha256": "9f999ae8cb1b33968b05846b074dc55266da40bd3005eb96a264d739b847ce34",
+  "source_image_manifest": "research\\outputs\\qmagface_survface_comparison_v2\\test_images.csv",
+  "source_image_manifest_sha256": "8027e6467d7880f616d5127f6233a98838cc3a0897910ce2bae5da8674ea1f21",
+  "image_count": 1725,
+  "image_hashes_verified": true,
+  "preprocessing": "BGR; resize whole provided crop to 112x112 with OpenCV INTER_LINEAR; float32 ToTensor scaling to [0,1]; NCHW",
+  "architecture": "MagFace iResNet-50, 512-d embedding, official QMagFace inference implementation",
+  "checkpoint": "models\\qmagface\\magface_iresnet50_MS1MV2_ddp_fp32.pth",
+  "checkpoint_sha256": "4e0611e0267a157bd9f6c4d034b424271515a8cac49e5f3cb98d3daf558403e7",
+  "qmagface_repository_commit": "395797145da1b1b263cbe7fb1564c6ea91f55b23",
+  "torch_version": "2.10.0+cu128",
+  "cuda_version": "12.8",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "batch_size": 16,
+  "embedding_array_sha256": "5b44cddda94e60d29d625a20acc802cbf4eb1a2128fc23f2b4807a62f805c63c",
+  "image_feature_manifest_sha256": "a7375451cd83988f41ed09921598cd92e1dc019c9de20edbdc7c703e5e453c5d",
+  "embedding_shape": [
+    1725,
+    512
+  ],
+  "embedding_dtype": "float32"
+}

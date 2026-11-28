@@ -1,0 +1,15 @@
+{
+  "code_version": "experiment.py/1.1.0",
+  "imported_utc": "2026-07-30T10:18:23.221847+00:00",
+  "calibration_source": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\main_experiment",
+  "files": {
+    "dev_identities.csv": "ed62430f110b14084f930a5db09ba940f2e01ceb63e10d5cc31452e4bd243741",
+    "dev_pairs.csv": "7589bb677b8cb7203fbdf15ec2058f1b75ab3c09054428325a333298f475a38a",
+    "dev_scores.csv": "3c4917056c83e5f96c61493042e5033d9b1fa90a11816bef96960d84bf7ae0b6",
+    "global_thresholds.json": "89051fe0e3f6878d7ceee7ce5adf9811be104e484971162a3b219b773bc6b989",
+    "quality_bin_definition.json": "c83649111fd0e16151eb6bae096f3d0e845956d44454ce4a9917b575a0dcdaa6",
+    "quality_conditioned_thresholds.json": "5d964adbb223c63e466bca35e8a21ee150adc32b86d57eb06008e5668d1840e8",
+    "oracle_thresholds.json": "dbd0ecdf7e0a611d83ee7dea9f9cc9ccafae5d5569f153c0a9ef6a75acfd16b6"
+  },
+  "note": "Thresholds were fitted on the LFW development split and are reused unchanged. No re-fitting occurred. The benchmark test set is therefore evaluated at operating points chosen without any sight of it."
+}

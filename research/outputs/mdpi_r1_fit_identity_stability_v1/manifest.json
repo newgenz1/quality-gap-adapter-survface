@@ -1,0 +1,36 @@
+{
+  "analysis_id": "mdpi_r1_fit_identity_stability_v1",
+  "created_utc": "2026-11-23T15:07:25.436383+00:00",
+  "status": "post-hoc identity-bootstrap sensitivity analysis; holdout outcomes were previously inspected",
+  "model": "15-D adapter; same optimizer and feature transformations as the manuscript model",
+  "resampling": "identity-cluster bootstrap with endpoint multiplicity product applied to pair rows; 20 draws at each size",
+  "draw_sizes": [
+    300,
+    450,
+    600
+  ],
+  "replicates_per_size": 20,
+  "sampling_seed": 20261124,
+  "optimizer_seed": 20260727,
+  "evaluation": "threshold-free AUC on the 519-identity, 6,500-pair holdout; descriptive only",
+  "input_sha256": {
+    "research\\run_mdpi_fit_identity_stability_r1.py": "5fadea1fdb8f112dc55018e274728a9aba233ce86ef53a64e40021a54e1820d1",
+    "research\\metric_adapter.py": "d626d965c97e0375235530e81927475504a5edce850189370401788676f9f0d9",
+    "research\\symmetric_quality_gap_exploratory.py": "3aae55378700a31752bec216bdac557c66b4c172b8a2f17486e511ff1755c722",
+    "research\\reanalyze_frozen_quality_gap_benchmarks.py": "afb1dd14caa915751c5ec0ff7a67058dcf8ec93a1d88a4bca2df4c1e14691f6c",
+    "research\\outputs\\survface_calib\\dev_pairs.csv": "d1325b2e4fac407d174310b3d13461f919042af4a8c7080e791439f2304e0b63",
+    "research\\outputs\\survface_calib\\dev_scores.csv": "a282211cec34c736f7359e35c1904658a298926d0950cb4c5a2b14a18b3930c3",
+    "research\\outputs\\survface_calib\\dev_image_features.csv": "f8051121195139f2fb2c9eb49c041eb720b968128c6159e5023e913db4805675",
+    "research\\outputs\\survface_calib\\dev_embeddings.npy": "76e04e2987def941857c0b5c9c3b264b96cb8eadad6b2b86cfcad79d803c50df",
+    "research\\outputs\\survface_calib\\dev_identities.csv": "5a2a3dfaf7c187bcb0af9c250759da10e7a6065de823a794ca00ceb5bcd45c68",
+    "research\\outputs\\qmagface_survface_comparison_v2\\test_pairs.csv": "1dbab104d2878e8537cf06fe371951f08bf5809f2dbc10a9509155ecd867eddc",
+    "research\\outputs\\qmagface_survface_comparison_v2\\test_scores.csv": "6ec70fa64728f1769b453165cfa0a5b91b3bc50a379b1f9970d5a43804624b79",
+    "research\\outputs\\qmagface_survface_comparison_v2\\test_image_features.csv": "6951f09c626b1ec0c1393c3d7f6a61f6202d88cb7166a5ab957ba6f8a3a848ed",
+    "research\\outputs\\qmagface_survface_comparison_v2\\test_embeddings.npy": "5a41d214d23d803c8451edac5374205ee65b68969b8fb27412e40881d28dcc0f",
+    "research\\outputs\\qmagface_survface_comparison_v2\\test_identities.csv": "6554956fc5ee64b8b7113b7be67583f2577d3780a31401e3090dc72e2d8536ad"
+  },
+  "outputs": [
+    "resample_metrics.csv",
+    "coefficient_stability.csv"
+  ]
+}

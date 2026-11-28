@@ -1,0 +1,3 @@
+cohort,pairs,decision_flips_after_reversal,median_absolute_probability_change,p95_absolute_probability_change,max_absolute_probability_change,symmetric_variant_max_probability_change_after_reversal
+survface_identity_validation_v1,6500,22,0.024778642959391833,0.08750935080805201,0.20956023935106383,0.0
+survface_ablation_validation_v1,6500,19,0.02457876167559525,0.08759386579631218,0.20174927028815143,0.0

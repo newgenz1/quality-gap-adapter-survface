@@ -1,0 +1,22 @@
+<!doctype html><meta charset='utf-8'><title>Constrained Selective Method</title>
+<style>body{font-family:Arial,sans-serif;margin:28px;line-height:1.45;color:#13202e}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #ccd3dc;padding:8px;text-align:left}th{background:#eaf1f8}.pass{color:#0a7a2f;font-weight:700}.fail{color:#b42318;font-weight:700}.note{color:#52606d}</style>
+<h1>Proposed v2: Constrained Quality-Aware Selective Thresholding</h1>
+<p>เลือก accept/reject thresholds บน dev เพื่อ maximise TAR ภายใต้ FMR<=alpha และ coverage>=gamma แล้วนำ thresholds ที่ freeze แล้วไปวัดบน test</p>
+<table><thead><tr><th>Dataset</th><th>Target coverage</th><th>Actual coverage</th><th>FMR</th><th>FNMR</th><th>TAR (รับ genuine จริง)</th><th>Inconclusive</th><th>คุม FMR≤1%</th></tr></thead><tbody>
+<tr><td>main_experiment</td><td>20.00%</td><td>37.35%</td><td>0.00%</td><td>1.57%</td><td>41.60%</td><td>62.65%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>main_experiment</td><td>40.00%</td><td>72.46%</td><td>0.00%</td><td>3.27%</td><td>41.60%</td><td>27.54%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>main_experiment</td><td>60.00%</td><td>86.65%</td><td>0.00%</td><td>5.47%</td><td>41.60%</td><td>13.35%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>main_experiment</td><td>80.00%</td><td>90.21%</td><td>0.00%</td><td>16.27%</td><td>41.60%</td><td>9.79%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>main_experiment</td><td>100.00%</td><td>99.85%</td><td>0.00%</td><td>57.73%</td><td>41.60%</td><td>0.15%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>20.00%</td><td>24.68%</td><td>0.00%</td><td>2.10%</td><td>14.63%</td><td>75.32%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>40.00%</td><td>48.51%</td><td>0.00%</td><td>6.93%</td><td>14.63%</td><td>51.49%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>60.00%</td><td>63.76%</td><td>0.00%</td><td>16.13%</td><td>14.63%</td><td>36.24%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>80.00%</td><td>73.51%</td><td>0.00%</td><td>32.90%</td><td>14.63%</td><td>26.49%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>xqlfw_experiment</td><td>100.00%</td><td>98.99%</td><td>0.00%</td><td>83.37%</td><td>14.63%</td><td>1.01%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>20.00%</td><td>19.45%</td><td>0.79%</td><td>5.58%</td><td>10.90%</td><td>80.55%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>40.00%</td><td>36.38%</td><td>0.79%</td><td>16.32%</td><td>10.90%</td><td>63.62%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>60.00%</td><td>54.29%</td><td>0.79%</td><td>30.47%</td><td>10.90%</td><td>45.71%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>80.00%</td><td>73.56%</td><td>0.79%</td><td>50.64%</td><td>10.90%</td><td>26.44%</td><td class=pass>ผ่าน</td></tr>
+<tr><td>survface_experiment</td><td>100.00%</td><td>100.00%</td><td>0.79%</td><td>89.10%</td><td>10.90%</td><td>0.00%</td><td class=pass>ผ่าน</td></tr>
+</tbody></table>
+<p class=note>metric_scope = operational_all: FMR/FNMR/TAR คิดบน eligible trials ทั้งหมด และรายงาน inconclusive แยก · TAR = คู่ genuine ที่ถูก accept จริง หารด้วย genuine ทั้งหมด (ไม่ใช่ 1-FNMR เพราะ genuine บางคู่จบที่ inconclusive)</p>

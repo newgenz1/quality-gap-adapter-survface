@@ -1,0 +1,13 @@
+system,target_development_FMR,score_threshold,calibration_FMR,calibration_FMR_upper_95_one_sided,calibration_TAR,source_file
+buffalo_l_global_cosine,0.01,0.5680550932884216,0.006,0.0097846370190382,0.07533333333333334,research/outputs/qmagface_survface_comparison_v2/frozen_thresholds.csv
+buffalo_l_global_cosine,0.005,0.6329047679901123,0.0026,0.004968956112861633,0.042666666666666665,research/outputs/qmagface_survface_comparison_v2/frozen_thresholds.csv
+buffalo_l_pair_mean_adapter,0.01,0.8862561075024837,0.0062,0.009907403029501438,0.09266666666666666,research/outputs/qmagface_survface_comparison_v2/frozen_thresholds.csv
+buffalo_l_pair_mean_adapter,0.005,0.9199975588219211,0.0026,0.0049019609577953815,0.05466666666666667,research/outputs/qmagface_survface_comparison_v2/frozen_thresholds.csv
+buffalo_l_quality_gap_adapter,0.01,0.8973842831598995,0.0062,0.009851275943219662,0.14733333333333334,research/outputs/qmagface_survface_comparison_v2/frozen_thresholds.csv
+buffalo_l_quality_gap_adapter,0.005,0.9189367287439354,0.0026,0.004984449129551649,0.098,research/outputs/qmagface_survface_comparison_v2/frozen_thresholds.csv
+magface50_cosine,0.01,0.7194475578471073,0.006,0.009735658764839172,0.04066666666666666,research/outputs/qmagface_survface_comparison_v2/frozen_thresholds.csv
+magface50_cosine,0.005,0.7453748727205228,0.0026,0.004945843480527401,0.02266666666666667,research/outputs/qmagface_survface_comparison_v2/frozen_thresholds.csv
+qmagface50,0.01,0.7194475578471073,0.006,0.009735658764839172,0.04066666666666666,research/outputs/qmagface_survface_comparison_v2/frozen_thresholds.csv
+qmagface50,0.005,0.7453748727205228,0.0026,0.004945843480527401,0.02266666666666667,research/outputs/qmagface_survface_comparison_v2/frozen_thresholds.csv
+buffalo_l_13d_no_blur_interactions,0.01,0.8976920394551332,0.006,0.0096233319491148,0.15,research/outputs/mdpi_r1_13d_interaction_control_v1/frozen_thresholds.csv
+buffalo_l_13d_no_blur_interactions,0.005,0.9298404912001035,0.0024,0.004775757901370525,0.08533333333333333,research/outputs/mdpi_r1_13d_interaction_control_v1/frozen_thresholds.csv

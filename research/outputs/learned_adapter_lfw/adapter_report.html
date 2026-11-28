@@ -1,0 +1,22 @@
+<!doctype html><meta charset='utf-8'><title>Learned Adapter Report</title>
+<style>body{font-family:Arial,sans-serif;margin:28px;line-height:1.45}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #ccd3dc;padding:8px;text-align:left}th{background:#eaf1f8}.pass{color:#0a7a2f;font-weight:700}.fail{color:#b42318;font-weight:700}.note{color:#52606d}</style>
+<h1>Method 4: Learned Quality-Aware Calibration</h1>
+<p>ผลนี้เป็น add-on experiment อ่าน score artefacts เดิมแบบ read-only และเขียนผลแยก ไม่แก้ไฟล์ผลหลักเดิม</p>
+<table><thead><tr><th>Dataset</th><th>Method</th><th>FMR</th><th>FNMR</th><th>Coverage</th><th>Inconclusive</th><th>คุม FMR≤1%</th><th>หมายเหตุ</th></tr></thead><tbody>
+<tr><td>main_experiment</td><td>global</td><td>0.83%</td><td>6.43%</td><td>100.00%</td><td>0.00%</td><td class=pass>ผ่าน</td><td class=note>existing locked baseline</td></tr>
+<tr><td>main_experiment</td><td>quality_conditioned</td><td>0.57%</td><td>6.23%</td><td>100.00%</td><td>0.00%</td><td class=pass>ผ่าน</td><td class=note>existing locked baseline</td></tr>
+<tr><td>main_experiment</td><td>oracle</td><td>0.60%</td><td>6.10%</td><td>100.00%</td><td>0.00%</td><td class=pass>ผ่าน</td><td class=note>existing locked baseline</td></tr>
+<tr><td>xqlfw_experiment</td><td>global</td><td>1.49%</td><td>17.43%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>existing locked baseline</td></tr>
+<tr><td>xqlfw_experiment</td><td>quality_conditioned</td><td>1.45%</td><td>19.20%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>existing locked baseline</td></tr>
+<tr><td>xqlfw_experiment</td><td>oracle</td><td>1.05%</td><td>19.60%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>existing locked baseline</td></tr>
+<tr><td>survface_experiment</td><td>global</td><td>44.76%</td><td>22.05%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>existing locked baseline</td></tr>
+<tr><td>survface_experiment</td><td>quality_conditioned</td><td>34.12%</td><td>30.08%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>existing locked baseline</td></tr>
+<tr><td>survface_experiment</td><td>oracle</td><td>40.14%</td><td>25.13%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>existing locked baseline</td></tr>
+<tr><td>main_experiment</td><td>learned_calibration</td><td>0.90%</td><td>5.60%</td><td>100.00%</td><td>0.00%</td><td class=pass>ผ่าน</td><td class=note>forced decision on every processed pair</td></tr>
+<tr><td>main_experiment</td><td>learned_selective</td><td>0.90%</td><td>4.93%</td><td>99.85%</td><td>0.15%</td><td class=pass>ผ่าน</td><td class=note>selective diagnostic; inconclusive is a non-decision and must be read with coverage</td></tr>
+<tr><td>xqlfw_experiment</td><td>learned_calibration</td><td>2.77%</td><td>20.57%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>forced decision on every processed pair</td></tr>
+<tr><td>xqlfw_experiment</td><td>learned_selective</td><td>2.77%</td><td>18.57%</td><td>98.99%</td><td>1.01%</td><td class=fail>ไม่ผ่าน</td><td class=note>selective diagnostic; inconclusive is a non-decision and must be read with coverage</td></tr>
+<tr><td>survface_experiment</td><td>learned_calibration</td><td>22.15%</td><td>42.14%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>forced decision on every processed pair</td></tr>
+<tr><td>survface_experiment</td><td>learned_selective</td><td>22.15%</td><td>42.14%</td><td>100.00%</td><td>0.00%</td><td class=fail>ไม่ผ่าน</td><td class=note>selective diagnostic; inconclusive is a non-decision and must be read with coverage</td></tr>
+</tbody></table>
+<p class=note>หมายเหตุ: learned_selective เป็น diagnostic แบบมี inconclusive จึงต้องอ่านพร้อม coverage เสมอ</p>

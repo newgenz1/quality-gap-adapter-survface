@@ -1,0 +1,25 @@
+cohort,dataset_source,path_partition_pair,pair_class,camera_relation,pairs
+internal_validation_1,QMUL-SurvFace,training_set × training_set,impostor,camera_unavailable,13
+internal_validation_1,QMUL-SurvFace,training_set × training_set,impostor,cross_camera,3199
+internal_validation_1,QMUL-SurvFace,training_set × training_set,impostor,same_camera,1788
+internal_validation_1,QMUL-SurvFace,training_set × training_set,genuine,camera_unavailable,4
+internal_validation_1,QMUL-SurvFace,training_set × training_set,genuine,cross_camera,985
+internal_validation_1,QMUL-SurvFace,training_set × training_set,genuine,same_camera,511
+internal_replication_2,QMUL-SurvFace,training_set × training_set,impostor,camera_unavailable,30
+internal_replication_2,QMUL-SurvFace,training_set × training_set,impostor,cross_camera,3177
+internal_replication_2,QMUL-SurvFace,training_set × training_set,impostor,same_camera,1793
+internal_replication_2,QMUL-SurvFace,training_set × training_set,genuine,camera_unavailable,4
+internal_replication_2,QMUL-SurvFace,training_set × training_set,genuine,cross_camera,982
+internal_replication_2,QMUL-SurvFace,training_set × training_set,genuine,same_camera,514
+519_identity_holdout,QMUL-SurvFace,training_set × training_set,impostor,camera_unavailable,123
+519_identity_holdout,QMUL-SurvFace,training_set × training_set,impostor,cross_camera,3106
+519_identity_holdout,QMUL-SurvFace,training_set × training_set,impostor,same_camera,1771
+519_identity_holdout,QMUL-SurvFace,training_set × training_set,genuine,camera_unavailable,25
+519_identity_holdout,QMUL-SurvFace,training_set × training_set,genuine,cross_camera,955
+519_identity_holdout,QMUL-SurvFace,training_set × training_set,genuine,same_camera,520
+official_survface_test_retrospective,QMUL-SurvFace,official_verification_set × official_verification_set,impostor,camera_unavailable,109
+official_survface_test_retrospective,QMUL-SurvFace,official_verification_set × official_verification_set,impostor,cross_camera,3325
+official_survface_test_retrospective,QMUL-SurvFace,official_verification_set × official_verification_set,impostor,same_camera,1885
+official_survface_test_retrospective,QMUL-SurvFace,official_verification_set × official_verification_set,genuine,camera_unavailable,62
+official_survface_test_retrospective,QMUL-SurvFace,official_verification_set × official_verification_set,genuine,cross_camera,4067
+official_survface_test_retrospective,QMUL-SurvFace,official_verification_set × official_verification_set,genuine,same_camera,1191

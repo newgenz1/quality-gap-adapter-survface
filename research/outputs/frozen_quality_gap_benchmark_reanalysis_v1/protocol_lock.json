@@ -1,0 +1,55 @@
+{
+  "analysis_id": "frozen_quality_gap_benchmark_reanalysis_v1",
+  "created_utc": "2026-10-28T02:25:28.738474+00:00",
+  "status": "retrospective descriptive reanalysis; benchmark outcomes were previously inspected",
+  "research_scope": "1:1 face verification; frozen backbone, four frozen scoring methods, and SurvFace-development thresholds",
+  "threshold_policy": "use the previously frozen global cosine, original adapter, symmetric pair-mean, and symmetric mean-plus-gap thresholds; no threshold refitting on benchmark datasets",
+  "thresholds": {
+    "global_cosine": 0.592734336853,
+    "original_adapter": 0.902681002966,
+    "symmetric_pair_mean": 0.901533016235,
+    "symmetric_mean_plus_gap": 0.903962563763
+  },
+  "primary_question": "Does the new frozen quality-gap adapter retain ranking and operating-point behavior on existing LFW, XQLFW, and official SurvFace test artifacts?",
+  "processing_failure_policy": "failed genuine attempts count as non-accepts; failed impostor attempts are excluded from FMR denominator; all failures are reported",
+  "uncertainty": {
+    "method": "identity-cluster bootstrap; impostor pair weight is product of endpoint identity weights",
+    "replicates": 5000,
+    "seed": 20261028
+  },
+  "caveats": [
+    "This is not a confirmatory external validation: the benchmark results and earlier methods were already inspected.",
+    "All adapter operating thresholds were selected on SurvFace development data; cross-dataset FMR/TAR therefore measure threshold transfer, not per-dataset calibrated performance.",
+    "AUC is reported as a threshold-independent ranking diagnostic and does not replace the frozen-threshold operating-point metrics."
+  ],
+  "input_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\reanalyze_frozen_quality_gap_benchmarks.py": "afb1dd14caa915751c5ec0ff7a67058dcf8ec93a1d88a4bca2df4c1e14691f6c",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\symmetric_quality_adapter_exploratory.py": "fa163250a5bb60fc4aff4896f53ef471014f0fa3a6e876ed315d903d0022c4db",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\symmetric_quality_gap_exploratory.py": "3aae55378700a31752bec216bdac557c66b4c172b8a2f17486e511ff1755c722",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\metric_adapter.py": "d626d965c97e0375235530e81927475504a5edce850189370401788676f9f0d9",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\evaluate_survface_identity_validation.py": "0c351b8c254555a6afce532fbf1dd0c3653b4d32e1e2975f122eefb34590a412",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_model.json": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\protocol_lock.json": "6e550d54c959b7bad0c4c23e21e22fd65569888799c77d57a377dc60bfea040e",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_threshold.json": "2f6744a6cc07fb0aeabc4d85c4cd9e8997feb56e4bbec5ffa33e53b3302fac9e",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_threshold.json": "6aaf14ff40db753c9e033420ba72f6c5920d6c33d95fa935d1a8a61ac11f6b9e",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\main_experiment\\test_scores.csv": "da925e2c772a27700429c73d12ceafd0d34617abd6f699ded1c709cc326af25a",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\main_experiment\\test_image_features.csv": "eeec2d1f993452f3b92dac201bec721236db2e15f6c799f29127c78dd9eb994b",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\main_experiment\\test_embeddings.npy": "fc4fde84e1374458855c85e7e3bb9f5178b457ea5704274ecf30bc067981d97d",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\main_experiment\\test_pairs.csv": "e7f9c5f07644986f794e2f0fa6f80d39e1c32cfa8ac8151bd9280695f80d6a7c",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\xqlfw_experiment\\test_scores.csv": "6e9b35666885179c17944292f02d621175e48f2bb8a59a110669452d8ef0199f",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\xqlfw_experiment\\test_image_features.csv": "7161a8c3361cc592c95688ecbd90fd67a9d5b291acd6c6b59bc563060250da8c",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\xqlfw_experiment\\test_embeddings.npy": "c4a1af1da11bb81874930fa18e3d3cbd776650de3c3774648540737216d0fbaa",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\xqlfw_experiment\\test_pairs.csv": "f7b30d871029adb1ff0abe6b5cf5027f10baa4604af206e0298f41046a6afa34",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_scores.csv": "9dc366ca62cd894d4a02f439a3df65020f425ace9791d871ed860d57f50d42f4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_image_features.csv": "4abf8d7d92a6efb15306a13dd42b46ef1b4598cd727dff1c83c56d5f0d49e7f4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_embeddings.npy": "22ad5e5f72933e95be2093ee3a3b18772884c33ad4ab40721fbd1f9a2bb2f5b7",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_experiment\\test_pairs.csv": "1775e440107c3c1c0fb58683db26180b10c593f174adb0dd0b439f6f3ddd01e9"
+  },
+  "frozen_model_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_model.json": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "code_version": "xqlfw_protocol_audit.py/1.0.0",
+  "generated_utc": "2026-08-29T03:39:24.859116+00:00",
+  "xqlfw_dir": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\xqlfw_experiment",
+  "summary": [
+    {
+      "calibration_source": "LFW dev / main_experiment",
+      "calibration_identities": 840,
+      "xqlfw_identities": 3743,
+      "overlap_count": 824,
+      "overlap_examples": [
+        "Aaron_Peirsol",
+        "Abdel_Nasser_Assidi",
+        "Abdoulaye_Wade",
+        "Abdullah_Gul",
+        "Abdullah_al-Attiyah",
+        "Abel_Pacheco",
+        "Adel_Al-Jubeir",
+        "Adrien_Brody",
+        "Ahmed_Chalabi",
+        "Ahmet_Necdet_Sezer",
+        "Ai_Sugiyama",
+        "Aicha_El_Ouafi",
+        "Aitor_Gonzalez",
+        "Alan_Ball",
+        "Albrecht_Mentz",
+        "Alejandro_Atchugarry",
+        "Alejandro_Avila",
+        "Alejandro_Toledo",
+        "Aleksander_Kwasniewski",
+        "Alex_Penelas",
+        "Alex_Sink",
+        "Alexandra_Stevenson",
+        "Ali_Abbas",
+        "Alison_Lohman",
+        "Allen_Iverson",
+        "Allyson_Felix",
+        "Alvaro_Noboa",
+        "Amanda_Bynes",
+        "Amelia_Vega",
+        "Amelie_Mauresmo"
+      ],
+      "status": "FAIL_DIAGNOSTIC_ONLY",
+      "role_in_report": "diagnostic only; do not report as independent XQLFW benchmark",
+      "recommended_action": "Rebuild the LFW calibration split excluding every XQLFW identity, or calibrate on a non-LFW dataset such as SurvFace."
+    },
+    {
+      "calibration_source": "SurvFace dev / survface_calib",
+      "calibration_identities": 600,
+      "xqlfw_identities": 3743,
+      "overlap_count": 0,
+      "overlap_examples": [],
+      "status": "PASS_DISJOINT",
+      "role_in_report": "publish-valid calibration source for XQLFW",
+      "recommended_action": "May evaluate XQLFW without identity-overlap leakage from this calibration source."
+    }
+  ],
+  "outputs": [
+    "xqlfw_protocol_summary.csv",
+    "xqlfw_overlap_examples.csv",
+    "xqlfw_protocol_audit.html",
+    "xqlfw_protocol_audit.json"
+  ]
+}

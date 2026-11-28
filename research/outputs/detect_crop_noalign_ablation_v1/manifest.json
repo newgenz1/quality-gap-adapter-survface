@@ -1,0 +1,21 @@
+{
+  "analysis_id": "detect_crop_noalign_ablation_v1",
+  "created_utc": "2026-10-28T04:44:38.357272+00:00",
+  "status": "completed retrospective exploratory analysis",
+  "protocol": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\detect_crop_noalign_ablation_v1\\protocol_lock.json",
+  "metrics": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\detect_crop_noalign_ablation_v1\\preprocessing_metrics.csv",
+  "contrasts": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\detect_crop_noalign_ablation_v1\\paired_preprocessing_contrasts.csv",
+  "processing_counts": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\detect_crop_noalign_ablation_v1\\pair_processing_counts.csv",
+  "report": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\detect_crop_noalign_ablation_v1\\REPORT.md",
+  "scored_artifact_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\preprocessing_mode_ablation_v1.py": "10bef21c1df4e163f2be808781d8262713dfc959a7c62db10a5ce1785c5d04bb",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\features.py": "1ac81e748a7e7daad60b5cad2b470165313f82184ca90f1889f84de6bbfb984a",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\detect_crop_noalign_ablation_v1\\protocol_lock.json": "36718848ec517759866298ba53d6c4956927baa7936350985ee4dc1089d154dd",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\main_experiment\\test_scores.csv": "da925e2c772a27700429c73d12ceafd0d34617abd6f699ded1c709cc326af25a",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\detect_crop_noalign_ablation_v1\\lfw\\test_scores.csv": "d1a21dbd6cb2d93dd8e56600db6bed458d09d62792c963a11c47216aa2d165f2",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\lfw_nodetect_ablation\\test_scores.csv": "41d54082301a3f25af17910e697ca901d3c59d0ee3aed34dd5936d1bcbf665f9",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\xqlfw_experiment\\test_scores.csv": "6e9b35666885179c17944292f02d621175e48f2bb8a59a110669452d8ef0199f",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\detect_crop_noalign_ablation_v1\\xqlfw\\test_scores.csv": "6f31b1f53edf0e10abba549670a4c814a661aacb6fd6d065a056475c5f3b03a9",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\xqlfw_nodetect_ablation\\test_scores.csv": "c5a84b56ee4444d5772bb5d47dfb04cc48db9f50119a829f51cb31590c012386"
+  }
+}

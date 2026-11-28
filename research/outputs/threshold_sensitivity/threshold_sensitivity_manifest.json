@@ -1,0 +1,27 @@
+{
+  "code_version": "threshold_sensitivity.py/1.0.0",
+  "generated_utc": "2026-08-29T12:22:07.360861+00:00",
+  "status": "additive sensitivity analysis; no main artefact overwritten",
+  "train_dir": "/sessions/rcw-012ey87rzuzze1v1jnpftpiv/mnt/Face_recog/research/outputs/survface_calib",
+  "target_dirs": [
+    "main_experiment",
+    "xqlfw_experiment",
+    "survface_experiment"
+  ],
+  "alphas": [
+    0.005,
+    0.01,
+    0.02
+  ],
+  "coverage_levels": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "outputs": [
+    "threshold_sensitivity.csv",
+    "threshold_sensitivity.html",
+    "threshold_sensitivity_manifest.json"
+  ]
+}

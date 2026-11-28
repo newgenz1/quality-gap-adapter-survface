@@ -1,0 +1,104 @@
+{
+  "code_version": "quality_transfer.py/1.0.0",
+  "generated_utc": "2026-08-22T07:11:43.182555+00:00",
+  "min_share": 0.01,
+  "collapse_below": 1.5,
+  "pairings": [
+    {
+      "bins_fitted_on": "LFW dev",
+      "bins_source_dir": "main_experiment",
+      "applied_to": "LFW",
+      "target_dir": "main_experiment",
+      "split": "test"
+    },
+    {
+      "bins_fitted_on": "LFW dev",
+      "bins_source_dir": "main_experiment",
+      "applied_to": "XQLFW",
+      "target_dir": "xqlfw_experiment",
+      "split": "test"
+    },
+    {
+      "bins_fitted_on": "LFW dev",
+      "bins_source_dir": "main_experiment",
+      "applied_to": "QMUL-SurvFace",
+      "target_dir": "survface_experiment",
+      "split": "test"
+    },
+    {
+      "bins_fitted_on": "SurvFace-train dev",
+      "bins_source_dir": "survface_calib",
+      "applied_to": "LFW",
+      "target_dir": "main_experiment",
+      "split": "test"
+    },
+    {
+      "bins_fitted_on": "SurvFace-train dev",
+      "bins_source_dir": "survface_calib",
+      "applied_to": "XQLFW",
+      "target_dir": "xqlfw_experiment",
+      "split": "test"
+    },
+    {
+      "bins_fitted_on": "SurvFace-train dev",
+      "bins_source_dir": "survface_calib",
+      "applied_to": "QMUL-SurvFace",
+      "target_dir": "survface_experiment",
+      "split": "test"
+    }
+  ],
+  "effective_bins_definition": "exp(Shannon entropy of the bin shares): the number of equally used bins the observed distribution is equivalent to. Balanced k bins give exactly k; everything in one bin gives 1.",
+  "collapsed_rule": "effective_bins < 1.5",
+  "interpretation": "A collapsed pairing means the frozen quality bins place almost every observation of the target dataset into one bin, so the quality-conditioned strategy applies a single threshold there and is behaviourally identical to the global strategy. This is a property of the indicator's scale, not a defect of the calibrator.",
+  "rows": 18,
+  "summary": [
+    {
+      "bins_fitted_on": "LFW dev",
+      "applied_to": "LFW",
+      "max_share": 0.33897,
+      "effective_bins": 2.9998,
+      "bins_at_min_share": 3,
+      "collapsed": false
+    },
+    {
+      "bins_fitted_on": "LFW dev",
+      "applied_to": "XQLFW",
+      "max_share": 0.385392,
+      "effective_bins": 2.9734,
+      "bins_at_min_share": 3,
+      "collapsed": false
+    },
+    {
+      "bins_fitted_on": "LFW dev",
+      "applied_to": "QMUL-SurvFace",
+      "max_share": 0.951593,
+      "effective_bins": 1.2139,
+      "bins_at_min_share": 2,
+      "collapsed": true
+    },
+    {
+      "bins_fitted_on": "SurvFace-train dev",
+      "applied_to": "LFW",
+      "max_share": 0.988032,
+      "effective_bins": 1.0688,
+      "bins_at_min_share": 2,
+      "collapsed": true
+    },
+    {
+      "bins_fitted_on": "SurvFace-train dev",
+      "applied_to": "XQLFW",
+      "max_share": 0.924268,
+      "effective_bins": 1.3377,
+      "bins_at_min_share": 2,
+      "collapsed": true
+    },
+    {
+      "bins_fitted_on": "SurvFace-train dev",
+      "applied_to": "QMUL-SurvFace",
+      "max_share": 0.336216,
+      "effective_bins": 2.9999,
+      "bins_at_min_share": 3,
+      "collapsed": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "split": "test",
+  "dataset": "XQLFW",
+  "units_total": 7263,
+  "units_processed": 7263,
+  "embedding_batch_size": 64,
+  "success": 7201,
+  "failures_no_cached_bbox": 62,
+  "failures_crop_or_decode": 0,
+  "preprocessing_mode": "reuse largest-face bbox from matching detect+align feature table; crop and resize to 112x112; no landmark alignment",
+  "cached_detector_features": "research\\outputs\\xqlfw_experiment\\test_image_features.csv",
+  "cached_detector_feature_sha256": "7161a8c3361cc592c95688ecbd90fd67a9d5b291acd6c6b59bc563060250da8c",
+  "model_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "detector_sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+  "crop_rounding": "floor x1/y1; ceil x2/y2; clip to image bounds",
+  "resize_interpolation": "cv2.INTER_LINEAR",
+  "outputs": [
+    "test_image_features.csv",
+    "test_embeddings.npy"
+  ],
+  "generated_utc": "2026-10-28T04:43:47.311845+00:00"
+}

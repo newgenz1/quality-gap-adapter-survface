@@ -1,0 +1,20 @@
+{
+  "experiment_id": "adapter_operating_point_sensitivity_exploratory_v1",
+  "status": "completed; exploratory retrospective sensitivity analysis",
+  "scope": "1:1 face verification; existing frozen-backbone adapter and fixed feature variants",
+  "operating_points": 4,
+  "variants_including_global": 6,
+  "metric_rows": 24,
+  "paired_contrast_rows": 12,
+  "validation_identities": 600,
+  "validation_pairs": 6500,
+  "bootstrap_replicates": 5000,
+  "external_dataset_added": false,
+  "outputs": [
+    "operating_point_metrics.csv",
+    "paired_TAR_contrasts.csv",
+    "protocol_lock.json",
+    "README.md",
+    "summary.json"
+  ]
+}

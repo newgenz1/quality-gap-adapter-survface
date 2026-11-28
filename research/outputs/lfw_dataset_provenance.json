@@ -1,0 +1,14 @@
+{
+  "kaggle_dataset_id": "jessicali9530/lfw-dataset",
+  "kaggle_licence_string": "other",
+  "licence_status": "UNVERIFIED FOR THESIS USE - Kaggle reports 'other'. Authoritative terms must be obtained from the official LFW source before publication.",
+  "dataset_archive_path": "research/raw/lfw/lfw-dataset.zip",
+  "dataset_archive_sha256": "fff0f15b1f848f0d834f8df58ca2e3273bda21e37bd9a895acf66de60521ba10",
+  "selected_image_root": "research/raw/lfw/lfw-dataset.zip::lfw-deepfunneled/lfw-deepfunneled",
+  "detected_image_version": "deep-funneled",
+  "image_version_verification": "INDICATED BY PATH NAME ONLY - not verified against the official LFW release by checksum or pixel comparison",
+  "subset_selection_seed": 20260727,
+  "subset_identities": 15,
+  "subset_images_per_identity": 2,
+  "subset_dir": "research/data/lfw_pilot"
+}

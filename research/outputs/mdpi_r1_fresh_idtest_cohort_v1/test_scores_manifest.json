@@ -1,0 +1,16 @@
+{
+  "split": "test",
+  "score_rows": 6155,
+  "processed": 6155,
+  "failed": 0,
+  "rows_by_condition": {
+    "clean": 6155
+  },
+  "genuine_rows": 1155,
+  "impostor_rows": 5000,
+  "genuine_processed": 1155,
+  "impostor_processed": 5000,
+  "output": "research\\outputs\\mdpi_r1_fresh_idtest_cohort_v1\\test_scores.csv",
+  "code_version": "features.py/1.1.0",
+  "generated_utc": "2026-11-25T14:41:08.404157+00:00"
+}

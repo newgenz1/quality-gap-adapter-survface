@@ -1,0 +1,9 @@
+{
+  "identity_count": 600,
+  "valid_replicates": 5000,
+  "paired_TAR_delta_adapter_minus_global": 0.009333333333333332,
+  "paired_TAR_delta_ci_low_95_two_sided": 0.0033376724521584317,
+  "paired_TAR_delta_ci_high_95_two_sided": 0.016129303425385596,
+  "adapter_minus_global_TAR_ci_excludes_zero": true,
+  "interpretation": "paired identity-cluster interval for TAR difference at the frozen 0.50% development operating point"
+}

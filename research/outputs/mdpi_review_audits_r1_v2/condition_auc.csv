@@ -1,0 +1,7 @@
+dataset,condition,method,n,auc
+LFW,clean,pair_mean,6456,0.9777253652833416
+LFW,clean,quality_gap,6456,0.9772058331864297
+LFW,low_resolution_32px_area-linear,pair_mean,6449,0.9703997324465435
+LFW,low_resolution_32px_area-linear,quality_gap,6449,0.9338597294135489
+XQLFW,clean,pair_mean,5897,0.9246088492887856
+XQLFW,clean,quality_gap,5897,0.8737795016552445

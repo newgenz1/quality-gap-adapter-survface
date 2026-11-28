@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 2: Research artefact map for traceability</title>
+  <desc id="desc">A diagram mapping the main experimental output files to their roles: protocol, scores, calibration, lock, evaluation, statistics, and validation.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f8fa; }
+      .title { font-family: "Noto Sans Thai", Arial, sans-serif; font-size: 34px; font-weight: 700; fill: #1d2733; }
+      .subtitle { font-family: "Noto Sans Thai", Arial, sans-serif; font-size: 20px; fill: #667386; }
+      .group { fill: #ffffff; stroke: #cfd8e5; stroke-width: 2; rx: 18; }
+      .group-main { fill: #eef4ff; stroke: #7ea0e6; }
+      .group-stat { fill: #eefaf2; stroke: #7ac79b; }
+      .group-lock { fill: #fff4d6; stroke: #d0a22e; }
+      .header { font-family: "Noto Sans Thai", Arial, sans-serif; font-size: 24px; font-weight: 700; fill: #1d2733; }
+      .file { font-family: Consolas, "Courier New", monospace; font-size: 17px; font-weight: 700; fill: #1f355d; }
+      .note { font-family: "Noto Sans Thai", Arial, sans-serif; font-size: 17px; fill: #4e5c6f; }
+      .badge { fill: #f1f3f6; stroke: #d8dee8; stroke-width: 1.5; rx: 12; }
+      .badge-text { font-family: "Noto Sans Thai", Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #526174; }
+      .arrow { stroke: #6b7789; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#6b7789"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1600" height="1000"/>
+  <text class="title" x="70" y="70">รูปที่ 2 รายงานผลการทดลองและไฟล์ artefacts ที่ใช้ตรวจสอบย้อนกลับ</text>
+  <text class="subtitle" x="70" y="105">เริ่มอ่านจากผลหลัก แล้วไล่ย้อนกลับไป protocol, score, threshold และ experiment lock</text>
+
+  <rect class="group group-main" x="90" y="165" width="410" height="215"/>
+  <text class="header" x="120" y="205">ผลลัพธ์หลัก</text>
+  <text class="file" x="120" y="245">test_metrics.csv</text>
+  <text class="note" x="120" y="275">ตาราง FMR / FNMR / TAR บน test set</text>
+  <text class="note" x="120" y="303">กรอง POOLED และ end_to_end เพื่อรายงานผลหลัก</text>
+  <rect class="badge" x="120" y="330" width="140" height="30"/>
+  <text class="badge-text" x="140" y="351">ใช้ใน Proposal</text>
+
+  <rect class="group group-stat" x="595" y="165" width="410" height="215"/>
+  <text class="header" x="625" y="205">สถิติและความเชื่อมั่น</text>
+  <text class="file" x="625" y="245">statistical_summary.csv</text>
+  <text class="note" x="625" y="275">Bootstrap 95% CI และ delta</text>
+  <text class="note" x="625" y="303">ใช้ดูว่า quality-conditioned ต่างจาก global หรือไม่</text>
+  <rect class="badge" x="625" y="330" width="180" height="30"/>
+  <text class="badge-text" x="645" y="351">identity-aware CI</text>
+
+  <rect class="group" x="1100" y="165" width="410" height="215"/>
+  <text class="header" x="1130" y="205">ตรวจรายคู่ภาพ</text>
+  <text class="file" x="1130" y="245">test_decisions.csv</text>
+  <text class="note" x="1130" y="275">ผล accept/reject ราย pair</text>
+  <text class="note" x="1130" y="303">มี score, threshold และ quality bin ที่ใช้จริง</text>
+  <rect class="badge" x="1130" y="330" width="150" height="30"/>
+  <text class="badge-text" x="1150" y="351">audit trail</text>
+
+  <rect class="group" x="90" y="455" width="410" height="215"/>
+  <text class="header" x="120" y="495">Protocol</text>
+  <text class="file" x="120" y="535">split_manifest.json</text>
+  <text class="file" x="120" y="565">pair_protocol_manifest.json</text>
+  <text class="note" x="120" y="595">ยืนยัน identity-disjoint split และ pair counts</text>
+  <text class="note" x="120" y="623">ใช้เขียนวิธีวิจัยเรื่องการกัน leakage</text>
+
+  <rect class="group" x="595" y="455" width="410" height="215"/>
+  <text class="header" x="625" y="495">Scores และ Features</text>
+  <text class="file" x="625" y="535">dev_scores.csv / test_scores.csv</text>
+  <text class="file" x="625" y="565">*_image_features.csv</text>
+  <text class="note" x="625" y="595">คะแนน similarity และผล detect/embed รายภาพ</text>
+  <text class="note" x="625" y="623">ห้ามใช้ test_scores เพื่อเลือก threshold</text>
+
+  <rect class="group" x="1100" y="455" width="410" height="215"/>
+  <text class="header" x="1130" y="495">Calibration</text>
+  <text class="file" x="1130" y="535">global_thresholds.json</text>
+  <text class="file" x="1130" y="565">quality_conditioned_thresholds.json</text>
+  <text class="file" x="1130" y="595">oracle_thresholds.json</text>
+  <text class="note" x="1130" y="625">threshold ที่เลือกจาก dev เท่านั้น</text>
+
+  <rect class="group group-lock" x="340" y="745" width="410" height="170"/>
+  <text class="header" x="370" y="785">Experiment Lock</text>
+  <text class="file" x="370" y="825">experiment_lock.json</text>
+  <text class="note" x="370" y="855">SHA-256 ของ artefacts สำคัญ 10 ไฟล์</text>
+  <text class="note" x="370" y="883">ต้อง verify ก่อน evaluate-test</text>
+
+  <rect class="group" x="850" y="745" width="410" height="170"/>
+  <text class="header" x="880" y="785">Validation</text>
+  <text class="file" x="880" y="825">python -m research.experiment validate</text>
+  <text class="note" x="880" y="855">artefacts_missing = []</text>
+  <text class="note" x="880" y="883">lock verified, tests passed 147</text>
+
+  <path class="arrow" d="M500 270 H585"/>
+  <path class="arrow" d="M1005 270 H1090"/>
+  <path class="arrow" d="M295 380 V445"/>
+  <path class="arrow" d="M800 380 V445"/>
+  <path class="arrow" d="M1305 380 V445"/>
+  <path class="arrow" d="M500 560 H585"/>
+  <path class="arrow" d="M1005 560 H1090"/>
+  <path class="arrow" d="M750 830 H840"/>
+
+  <text class="subtitle" x="70" y="960">หลักในการอ่าน: ผลหลักอยู่ที่ test_metrics.csv; ความน่าเชื่อถือดูที่ statistical_summary.csv; การทำซ้ำและกัน leakage ดูจาก manifest และ lock</text>
+</svg>

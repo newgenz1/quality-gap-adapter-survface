@@ -1,0 +1,9 @@
+{
+  "variant": "plus_pair_mean_interactions",
+  "development_fmr_target": 0.005,
+  "selected_threshold": 0.901533016235,
+  "calibration_fmr": 0.005,
+  "calibration_tar": 0.07733333333333337,
+  "threshold_rule": "maximize calibration TAR subject to empirical calibration FMR <= 0.50%",
+  "threshold_source": "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_calib\\test"
+}

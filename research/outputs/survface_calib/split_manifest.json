@@ -1,0 +1,69 @@
+{
+  "code_version": "split.py/1.0.0",
+  "created_utc": "2026-08-15T03:44:44.696098+00:00",
+  "split_seed": 20260727,
+  "dev_fraction": 0.5,
+  "min_images_per_identity": 2,
+  "dataset_archive_sha256": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+  "selected_image_root": "QMUL-SurvFace/training_set",
+  "identity_counts": {
+    "dev": 600,
+    "test": 600,
+    "excluded_below_min_images": 0
+  },
+  "image_counts": {
+    "dev": 1977,
+    "test": 1984
+  },
+  "image_count_distribution": {
+    "dev": {
+      "b3_4": 421,
+      "b2": 179
+    },
+    "test": {
+      "b3_4": 421,
+      "b2": 179
+    }
+  },
+  "identity_list_hashes": {
+    "dev": "9794e4fb39d69798ff41a20819c4c8716529d1e5ce6955b447e0c85c063357bf",
+    "test": "4819544d90dd76c7431e283701bec4c052177d3a5eaef29b85ef744987c0e2c6"
+  },
+  "image_digest_hashes": {
+    "dev": "534ccca838634b038ddbe9b24949502c180cd37c820bb94c987be8c5e9095559",
+    "test": "6a4ef0e4a45782bf89e864d20a6289d9446afada683899537ca5c006d1de3cc7"
+  },
+  "leakage_assertion": "intersection(dev, test) == empty set : PASS",
+  "capacity_report": {
+    "dev": {
+      "identities": 600,
+      "images": 1977,
+      "genuine_capacity": 1798,
+      "impostor_capacity": 179700,
+      "genuine_required": 1500,
+      "impostor_required": 5000,
+      "genuine_ok": true,
+      "impostor_ok": true
+    },
+    "test": {
+      "identities": 600,
+      "images": 1984,
+      "genuine_capacity": 1805,
+      "impostor_capacity": 179700,
+      "genuine_required": 1500,
+      "impostor_required": 5000,
+      "genuine_ok": true,
+      "impostor_ok": true
+    }
+  },
+  "git_commit": "db84247beba1a88824c4392c1ad13694d81e975b",
+  "git_branch": "main",
+  "outputs": [
+    "dev_identities.csv",
+    "test_identities.csv",
+    "dev_images.csv",
+    "test_images.csv",
+    "split_manifest.json"
+  ],
+  "note": "Created before any pair generation and before any image was processed. No score distribution was consulted."
+}

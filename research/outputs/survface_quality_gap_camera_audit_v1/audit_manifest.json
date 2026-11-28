@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-10-28T02:22:57.223219+00:00",
+  "status": "secondary descriptive audit; model and thresholds remain frozen",
+  "cohort_experiment_id": "survface_symmetric_quality_gap_validation_v1",
+  "camera_extraction": "parse cam<number> token from the source image filename; untagged filenames go to unknown_camera",
+  "primary_strata": [
+    "same_camera",
+    "cross_camera"
+  ],
+  "bootstrap": {
+    "method": "identity-cluster bootstrap; impostor pair weight is product of endpoint identity weights",
+    "replicates": 5000,
+    "seed": 20261104,
+    "tar_and_paired_delta_ci": "two-sided 95% percentile interval",
+    "fmr_upper_bound": "one-sided 95th percentile"
+  },
+  "input_sha256": {
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\protocol_lock.json": "6e550d54c959b7bad0c4c23e21e22fd65569888799c77d57a377dc60bfea040e",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_pairs.csv": "ff2ed3a26b8f3ccc471f398bb99eae7a5f48fe4a028ab447bcedc6656c628386",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_scores.csv": "f2dd117b4f92edb494d2cf8bf1aefbe3a1df423f8239565f1386693a3590bf8c",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_image_features.csv": "81df65b2529be1b00437310886d27c1cffee35e02f4a6ee8b7a9cffca6cf9152",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_embeddings.npy": "74b00fccbf02874df0dfc0c3491bfc5e180cdab89fb697232aa6dde1fd4139f2",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98",
+    "C:\\Users\\User\\Documents\\GitHub\\Face_recog\\research\\audit_quality_gap_camera_strata.py": "b4f4275c450c4418c93f2cd20ebaf9bde2f2be0c31e44bbbbc9c476ea336c3ba"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "experiment_id": "survface_original_adapter_confirmation_v1",
+  "status": "completed with frozen predeclared thresholds and criterion",
+  "evaluated_utc": "2026-10-28T05:56:00.129133+00:00",
+  "test_data_role": "new identity-disjoint validation cohort from unused SurvFace training identities",
+  "threshold_selection_on_validation": false,
+  "model_refit": false,
+  "threshold_refit": false,
+  "primary_criterion": "The frozen adapter operating point passes only if validation point FMR <= 1.00% and the one-sided 95% upper percentile bound from identity-cluster bootstrap is <= 1.00%; incremental TAR is supported only if the paired two-sided 95% identity-cluster-bootstrap CI for adapter-minus-global TAR has lower bound > 0.",
+  "fmr_limit": 0.01,
+  "development_fmr_target": 0.005,
+  "identity_overlap_counts": {
+    "adapter_fit": 0,
+    "threshold_calibration": 0,
+    "official_test": 0,
+    "first_internal_validation": 0,
+    "feature_ablation_validation": 0,
+    "quality_gap_validation": 0,
+    "quality_gap_replication": 0
+  },
+  "pair_counts": {
+    "split": "test",
+    "pairs": 6500,
+    "genuine": 1500,
+    "impostor": 5000,
+    "unique_keys": 6500,
+    "validated": true
+  },
+  "bootstrap": {
+    "identity_count": 600,
+    "valid_replicates": 5000,
+    "replicates": 5000,
+    "seed": 20261230,
+    "FMR_upper_bound": "one-sided 95th percentile of identity-cluster bootstrap"
+  },
+  "results": [
+    {
+      "method": "Global cosine",
+      "threshold_source": "frozen development FMR target 0.50%",
+      "threshold": 0.592734336853,
+      "true_accepts": 122,
+      "genuine_attempts": 1500,
+      "false_accepts": 14,
+      "impostor_attempts": 5000,
+      "genuine_processing_failures": 0,
+      "impostor_processing_failures": 0,
+      "TAR": 0.08133333333333333,
+      "FMR": 0.0028,
+      "TAR_ci_low_95_two_sided": 0.06621534423238593,
+      "TAR_ci_high_95_two_sided": 0.09776559857152005,
+      "FMR_ci_low_95_two_sided": 0.0007879988054069292,
+      "FMR_ci_high_95_two_sided": 0.005851911271445258,
+      "FMR_upper_95_one_sided": 0.005111347047658102,
+      "passes_predeclared_FMR_criterion": true
+    },
+    {
+      "method": "Quality-Aware Metric Adapter",
+      "threshold_source": "frozen development FMR target 0.50%",
+      "threshold": 0.902681002966,
+      "true_accepts": 145,
+      "genuine_attempts": 1500,
+      "false_accepts": 11,
+      "impostor_attempts": 5000,
+      "genuine_processing_failures": 0,
+      "impostor_processing_failures": 0,
+      "TAR": 0.09666666666666666,
+      "FMR": 0.0022,
+      "TAR_ci_low_95_two_sided": 0.07894736842105263,
+      "TAR_ci_high_95_two_sided": 0.11525775354079522,
+      "FMR_ci_low_95_two_sided": 0.00040419759561242615,
+      "FMR_ci_high_95_two_sided": 0.004803867117718198,
+      "FMR_upper_95_one_sided": 0.004240068854181612,
+      "passes_predeclared_FMR_criterion": true
+    }
+  ],
+  "paired_comparison": {
+    "identity_count": 600,
+    "valid_replicates": 5000,
+    "paired_TAR_delta_adapter_minus_global": 0.015333333333333338,
+    "paired_TAR_delta_ci_low_95_two_sided": 0.00749778610046446,
+    "paired_TAR_delta_ci_high_95_two_sided": 0.02440710661836444,
+    "adapter_minus_global_TAR_ci_excludes_zero": true,
+    "interpretation": "paired identity-cluster interval for TAR difference at the frozen 0.50% development operating point"
+  },
+  "input_sha256": {
+    "research\\outputs\\survface_original_adapter_confirmation_v1\\protocol_lock.json": "755eba2ef04a7b61a9b26d90790347826e5f7729697d1673accecff22d947853",
+    "research\\outputs\\survface_original_adapter_confirmation_v1\\test_identities.csv": "16fd3fa757b29f88b3a6defa445a3ac807ac365e99830a2bd3b65a8797c00d01",
+    "research\\outputs\\survface_original_adapter_confirmation_v1\\test_pairs.csv": "1e128653d28c9b08e848546d98cc534cfab64ae559ec374af63fde909eff2160",
+    "research\\outputs\\survface_original_adapter_confirmation_v1\\test_scores.csv": "1a2bafba296d1612f31447c304fbcb3b12bf1554a1565e73879d74ef7ad6130c",
+    "research\\outputs\\survface_original_adapter_confirmation_v1\\test_image_features.csv": "c89cced236d2a030e5034f29ca36deddb14313df8c3adfefdf65d18af8c5f129",
+    "research\\outputs\\survface_original_adapter_confirmation_v1\\test_features_manifest.json": "cf9b27e6d6538c2a98f9720e98dcf988257e2bf0dc84973eeb4ca59b9cf1c5bb",
+    "research\\outputs\\survface_original_adapter_confirmation_v1\\test_scores_manifest.json": "69422500596b908473a7ac8d06e1c330d6f2a86a013d7f7a62c49cd09882df38",
+    "research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_model.json": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4",
+    "models\\buffalo_l\\w600k_r50.onnx": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43"
+  },
+  "outputs": [
+    "validation_metrics.csv",
+    "validation_comparison.json",
+    "validation_evaluation_manifest.json"
+  ],
+  "limitation": "Identity-disjoint and score-blind validation within the SurvFace training source; not an external camera/site cohort. Treat as an internal validation result."
+}

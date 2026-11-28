@@ -1,0 +1,46 @@
+{
+  "strategy": "oracle",
+  "status": "DIAGNOSTIC UPPER-REFERENCE BASELINE - NOT DEPLOYABLE. Uses the ground-truth degradation condition, which is unavailable at inference time.",
+  "uses_condition_label": true,
+  "conditions": [
+    "clean",
+    "low_resolution_32px_area-linear"
+  ],
+  "calibration_data_sha256": "24979c6a5bf0298afcd954d8231e6e742a24ec062258382d8f8196376a85f9e5",
+  "per_alpha": {
+    "0.01": {
+      "clean": {
+        "alpha": 0.01,
+        "selected_threshold": 0.164224311709,
+        "development_FMR": 0.007236180904522613,
+        "development_FNMR": 0.03666666666666667,
+        "development_TAR": 0.9633333333333334,
+        "genuine_trials": 1500,
+        "impostor_trials": 4975,
+        "false_matches": 36,
+        "false_non_matches": 55,
+        "candidate_count": 6465,
+        "tie_rule": "among thresholds achieving the minimum feasible FNMR, choose the HIGHEST threshold (conservative: fewer accepts, never more)",
+        "failure_policy": "end_to_end: unprocessed genuine counts as false non-match; impostor failures excluded from the impostor denominator and reported separately",
+        "reject_all_threshold": 1.0000000000000002,
+        "is_reject_all": false
+      },
+      "low_resolution_32px_area-linear": {
+        "alpha": 0.01,
+        "selected_threshold": 0.142916858196,
+        "development_FMR": 0.009068923821039904,
+        "development_FNMR": 0.08133333333333333,
+        "development_TAR": 0.9186666666666666,
+        "genuine_trials": 1500,
+        "impostor_trials": 4962,
+        "false_matches": 45,
+        "false_non_matches": 122,
+        "candidate_count": 6451,
+        "tie_rule": "among thresholds achieving the minimum feasible FNMR, choose the HIGHEST threshold (conservative: fewer accepts, never more)",
+        "failure_policy": "end_to_end: unprocessed genuine counts as false non-match; impostor failures excluded from the impostor denominator and reported separately",
+        "reject_all_threshold": 1.0000000000000002,
+        "is_reject_all": false
+      }
+    }
+  }
+}

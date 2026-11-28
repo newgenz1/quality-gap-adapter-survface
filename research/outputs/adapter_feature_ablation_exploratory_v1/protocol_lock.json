@@ -1,0 +1,208 @@
+{
+  "experiment_id": "adapter_feature_ablation_exploratory_v1",
+  "created_utc": "2026-10-25T07:53:40.217220+00:00",
+  "status": "exploratory; validation outcomes for the full adapter and global baseline were previously inspected",
+  "purpose": "estimate the incremental contribution of pair-statistic, image-quality, and interaction feature groups in the current frozen-backbone 1:1 adapter",
+  "research_scope": "1:1 face verification; frozen buffalo_l backbone; no change to the thesis topic or primary experiment",
+  "validation_role": "previously evaluated internal identity-disjoint SurvFace cohort; ablation results are exploratory, not independent confirmation",
+  "data_partitions": {
+    "fit": "600 SurvFace training identities; existing fit split",
+    "threshold_calibration": "600 disjoint SurvFace training identities; existing calibration split",
+    "evaluation": "600 additional SurvFace training identities; existing internal validation cohort",
+    "evaluation_identities_used_for_fit_or_threshold_selection": false
+  },
+  "alpha": 0.005,
+  "threshold_policy": "select per-variant threshold on the same calibration identities to maximize TAR subject to calibration FMR <= alpha; report empirical validation FMR and TAR without recalibration",
+  "variants": {
+    "cosine_only": [
+      {
+        "name": "similarity_score",
+        "transform": "raw"
+      }
+    ],
+    "cosine_plus_pair_statistics": [
+      {
+        "name": "similarity_score",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_l2_distance",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_abs_diff_mean",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_abs_diff_std",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_abs_diff_max",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_product_mean",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_product_std",
+        "transform": "raw"
+      }
+    ],
+    "cosine_plus_quality": [
+      {
+        "name": "similarity_score",
+        "transform": "raw"
+      },
+      {
+        "name": "probe_blur_score",
+        "transform": "log1p"
+      },
+      {
+        "name": "probe_brightness",
+        "transform": "raw"
+      },
+      {
+        "name": "probe_contrast",
+        "transform": "raw"
+      }
+    ],
+    "cosine_pair_quality_no_interactions": [
+      {
+        "name": "similarity_score",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_l2_distance",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_abs_diff_mean",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_abs_diff_std",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_abs_diff_max",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_product_mean",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_product_std",
+        "transform": "raw"
+      },
+      {
+        "name": "probe_blur_score",
+        "transform": "log1p"
+      },
+      {
+        "name": "probe_brightness",
+        "transform": "raw"
+      },
+      {
+        "name": "probe_contrast",
+        "transform": "raw"
+      }
+    ],
+    "full_12": [
+      {
+        "name": "similarity_score",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_l2_distance",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_abs_diff_mean",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_abs_diff_std",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_abs_diff_max",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_product_mean",
+        "transform": "raw"
+      },
+      {
+        "name": "embedding_product_std",
+        "transform": "raw"
+      },
+      {
+        "name": "similarity_x_log_blur",
+        "transform": "raw"
+      },
+      {
+        "name": "l2_x_log_blur",
+        "transform": "raw"
+      },
+      {
+        "name": "probe_blur_score",
+        "transform": "log1p"
+      },
+      {
+        "name": "probe_brightness",
+        "transform": "raw"
+      },
+      {
+        "name": "probe_contrast",
+        "transform": "raw"
+      }
+    ]
+  },
+  "primary_contrast": "full_12_minus_cosine_plus_pair_statistics; this estimates the added value of image-quality measurements and their interactions over the original score and pair statistics",
+  "secondary_contrasts": [
+    "full_12_minus_cosine_only",
+    "full_12_minus_cosine_plus_pair_statistics",
+    "cosine_plus_quality_minus_cosine_only",
+    "no_interactions_minus_cosine_plus_pair_statistics",
+    "full_12_minus_no_interactions"
+  ],
+  "uncertainty": {
+    "method": "paired identity-cluster bootstrap; frozen models and thresholds",
+    "replicates": 5000,
+    "seed": 20261029,
+    "intervals": "two-sided percentile 95% for TAR/FMR and paired TAR differences; one-sided 95% percentile upper bound for FMR",
+    "multiplicity": "contrast intervals are exploratory and unadjusted for multiple comparisons"
+  },
+  "limits": [
+    "The full adapter and global validation outcomes were inspected before this feature ablation was planned.",
+    "The validation identities come from the same SurvFace training source; this is not external-domain confirmation.",
+    "Do not select a final feature set from these validation results and then report the same cohort as independent confirmation.",
+    "Bootstrap intervals condition on each fitted model and calibration threshold."
+  ],
+  "input_sha256": {
+    "research\\outputs\\survface_calib\\dev_pairs.csv": "d1325b2e4fac407d174310b3d13461f919042af4a8c7080e791439f2304e0b63",
+    "research\\outputs\\survface_calib\\dev_scores.csv": "a282211cec34c736f7359e35c1904658a298926d0950cb4c5a2b14a18b3930c3",
+    "research\\outputs\\survface_calib\\dev_image_features.csv": "f8051121195139f2fb2c9eb49c041eb720b968128c6159e5023e913db4805675",
+    "research\\outputs\\survface_calib\\dev_embeddings.npy": "76e04e2987def941857c0b5c9c3b264b96cb8eadad6b2b86cfcad79d803c50df",
+    "research\\outputs\\survface_calib\\dev_identities.csv": "5a2a3dfaf7c187bcb0af9c250759da10e7a6065de823a794ca00ceb5bcd45c68",
+    "research\\outputs\\survface_calib\\test_pairs.csv": "283757601cd8d33455a9e798aa367e96d6610f3a3a218b0ba810e9f20e62a747",
+    "research\\outputs\\survface_calib\\test_scores.csv": "880f97a9c4e6e0d712d5d0570eda5fc20b3559aa5c2b3c8e2fe02c8d25b9d112",
+    "research\\outputs\\survface_calib\\test_image_features.csv": "998ff49dc985b2fd2995833fa72c5d4f8a5fca9d1aedb0f1560831bd667383c5",
+    "research\\outputs\\survface_calib\\test_embeddings.npy": "5fb7af653c9d1954a04ea7b7eeb23855be577419c59cb3006ba880d10bf1a6ba",
+    "research\\outputs\\survface_calib\\test_identities.csv": "48a7f54b484f0fecaa31d8e28476734d3912ae839755f763a9f63aaf81df82a9",
+    "research\\outputs\\survface_identity_validation_v1\\test_pairs.csv": "c61d56fe000de341e4e10afc188721497e7137a9b673fc1bba6d65de46388b55",
+    "research\\outputs\\survface_identity_validation_v1\\test_scores.csv": "56f05828abc6982ca94c4829baa56bcab7fa69aed51cd047f59829c7bd7c09ab",
+    "research\\outputs\\survface_identity_validation_v1\\test_image_features.csv": "c9328bb1dccbd076e8d22d269d48f6c07001c7f4f40f725c6cafb917b0aa8a3b",
+    "research\\outputs\\survface_identity_validation_v1\\test_embeddings.npy": "f62f4235b7d49ca38d071612b2bb164742a3d95f4c1e3c0a129c1fd334624ec6",
+    "research\\outputs\\survface_identity_validation_v1\\test_identities.csv": "f7c7f5655d8c2023af71d446ea39b27b395dc48679af55a5e57f6acd598422b0",
+    "research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_model.json": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4",
+    "research\\outputs\\survface_conservative_threshold_dev_v1\\development_threshold_sweep.csv": "4ed3e6640fb5b27de0b68046370f9ab7d6b76c0e73947145d905896751ef5e16",
+    "models\\buffalo_l\\w600k_r50.onnx": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+    "research\\metric_adapter.py": "d626d965c97e0375235530e81927475504a5edce850189370401788676f9f0d9",
+    "research\\calibration.py": "357de1f04e982a841dd7cf474236a8f574c6a2f322f94c1f6df1bba886a76be7",
+    "research\\adapter_feature_ablation_exploratory.py": "06650672b388092d6ee95e185583eda3d3e192a6c1dd41fa94b5427850fce744"
+  }
+}

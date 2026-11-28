@@ -1,0 +1,62 @@
+{
+  "code_version": "alignment_ablation.py/2.0.0",
+  "generated_utc": "2026-08-29T12:24:53.838202+00:00",
+  "status": "additive diagnostic; reads score files only, refits nothing",
+  "cells": [
+    {
+      "cell": "lfw_clean_aligned",
+      "data": "LFW clean",
+      "pipeline": "detect+align",
+      "source_dir": "main_experiment",
+      "condition": "clean"
+    },
+    {
+      "cell": "lfw_clean_nodetect",
+      "data": "LFW clean",
+      "pipeline": "no-detect",
+      "source_dir": "lfw_nodetect_ablation",
+      "condition": "clean"
+    },
+    {
+      "cell": "lfw_32px_aligned",
+      "data": "LFW 32px",
+      "pipeline": "detect+align",
+      "source_dir": "main_experiment",
+      "condition": "low_resolution_32px_area-linear"
+    },
+    {
+      "cell": "xqlfw_aligned",
+      "data": "XQLFW",
+      "pipeline": "detect+align",
+      "source_dir": "xqlfw_experiment",
+      "condition": "clean"
+    },
+    {
+      "cell": "xqlfw_nodetect",
+      "data": "XQLFW",
+      "pipeline": "no-detect",
+      "source_dir": "xqlfw_nodetect_ablation",
+      "condition": "clean"
+    },
+    {
+      "cell": "survface_nodetect",
+      "data": "QMUL-SurvFace",
+      "pipeline": "no-detect",
+      "source_dir": "survface_experiment",
+      "condition": "clean"
+    }
+  ],
+  "fmr_target": 0.01,
+  "caveat": "LFW/XQLFW images are full frames, so --no-detect resizes background as well; SurvFace images are already face crops. The measured alignment effect is an upper bound, not a point estimate.",
+  "pair_matched_contrasts": [
+    "alignment_effect_on_clean_lfw",
+    "alignment_effect_on_xqlfw"
+  ],
+  "outputs": [
+    "alignment_ablation.csv",
+    "alignment_ablation_common_pairs.csv",
+    "alignment_ablation_contrasts.csv",
+    "alignment_ablation.html",
+    "alignment_ablation_manifest.json"
+  ]
+}

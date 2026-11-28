@@ -1,0 +1,3 @@
+# Store every file byte-for-byte: protocol locks record SHA-256 hashes of these files,
+# so line-ending conversion would break the hash checks.
+* -text

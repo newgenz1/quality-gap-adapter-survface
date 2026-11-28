@@ -1,0 +1,18 @@
+{
+  "split": "dev",
+  "units_total": 5914,
+  "units_processed_this_run": 5914,
+  "success": 5891,
+  "hard_failures": 23,
+  "warnings": 883,
+  "conditions": [
+    "clean",
+    "low_resolution_32px_area-linear"
+  ],
+  "cache_key_includes_role": false,
+  "model_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "detector_sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+  "elapsed_s": 109.5,
+  "code_version": "features.py/1.0.0",
+  "generated_utc": "2026-07-27T07:59:40.061509+00:00"
+}

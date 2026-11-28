@@ -1,0 +1,4 @@
+contrast,delta_TAR,delta_TAR_ci_low_95,delta_TAR_ci_high_95,bootstrap_replicates
+symmetric_mean_plus_gap_minus_symmetric_pair_mean,0.05133333333333334,0.03817738912381302,0.064891601926833,5000
+symmetric_mean_plus_gap_minus_global_cosine,0.060666666666666674,0.04604800968082688,0.07546027459076195,5000
+symmetric_mean_plus_gap_minus_original_adapter,0.052000000000000005,0.03838241786308914,0.06577312848065114,5000

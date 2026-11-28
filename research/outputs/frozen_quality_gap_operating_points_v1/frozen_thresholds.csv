@@ -1,0 +1,17 @@
+development_fmr_target,method,selected_threshold,development_fmr,development_tar_at_selected_threshold,calibration_identity_count,threshold_source
+0.001,global_cosine,0.673327445984,0.001,0.02200000000000002,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.001,original_adapter,0.946713400005,0.0008,0.02400000000000002,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.001,symmetric_pair_mean,0.941854064154,0.001,0.03066666666666662,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.001,symmetric_mean_plus_gap,0.9370999923,0.001,0.07333333333333336,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.005,global_cosine,0.592734336853,0.0048,0.06399999999999995,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.005,original_adapter,0.902681002966,0.005,0.07133333333333336,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.005,symmetric_pair_mean,0.901533016235,0.005,0.07733333333333337,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.005,symmetric_mean_plus_gap,0.903962563763,0.005,0.1293333333333333,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.01,global_cosine,0.525594055653,0.0098,0.11533333333333329,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.01,original_adapter,0.859351550486,0.01,0.12,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.01,symmetric_pair_mean,0.861617560528,0.0098,0.1246666666666667,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.01,symmetric_mean_plus_gap,0.874851233979,0.0098,0.18666666666666665,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.02,global_cosine,0.480997920036,0.02,0.15866666666666662,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.02,original_adapter,0.818321577931,0.02,0.17000000000000004,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.02,symmetric_pair_mean,0.821632138711,0.02,0.17933333333333334,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test
+0.02,symmetric_mean_plus_gap,0.840693231963,0.02,0.2493333333333333,600,C:\Users\User\Documents\GitHub\Face_recog\research\outputs\survface_calib\test

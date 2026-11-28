@@ -1,0 +1,24 @@
+contrast,holds_fixed,varies,metric,value_from,value_to,delta,pair_matched,note
+alignment_effect_on_clean_lfw,"LFW clean images, identical pair set",alignment/preprocessing only,d_prime,5.093971,2.548487,-2.545484,True,lfw_clean_aligned -> lfw_clean_nodetect on the common pair intersection
+alignment_effect_on_clean_lfw,"LFW clean images, identical pair set",alignment/preprocessing only,tar_at_fmr_target,0.963112,0.727029,-0.236083,True,lfw_clean_aligned -> lfw_clean_nodetect on the common pair intersection
+alignment_effect_on_clean_lfw,"LFW clean images, identical pair set",alignment/preprocessing only,auc,0.980503,0.963618,-0.016885,True,lfw_clean_aligned -> lfw_clean_nodetect on the common pair intersection
+alignment_effect_on_clean_lfw,"LFW clean images, identical pair set",alignment/preprocessing only,eer,0.036236,0.096628,0.060392,True,lfw_clean_aligned -> lfw_clean_nodetect on the common pair intersection
+alignment_effect_on_xqlfw,"XQLFW images, identical pair set",alignment/preprocessing only,d_prime,2.540626,0.846318,-1.694308,True,xqlfw_aligned -> xqlfw_nodetect on the common pair intersection
+alignment_effect_on_xqlfw,"XQLFW images, identical pair set",alignment/preprocessing only,tar_at_fmr_target,0.818367,0.059864,-0.758503,True,xqlfw_aligned -> xqlfw_nodetect on the common pair intersection
+alignment_effect_on_xqlfw,"XQLFW images, identical pair set",alignment/preprocessing only,auc,0.962485,0.731457,-0.231028,True,xqlfw_aligned -> xqlfw_nodetect on the common pair intersection
+alignment_effect_on_xqlfw,"XQLFW images, identical pair set",alignment/preprocessing only,eer,0.088519,0.32932,0.240801,True,xqlfw_aligned -> xqlfw_nodetect on the common pair intersection
+alignment_effect_on_clean_lfw,LFW clean images,alignment,d_prime,5.093971,2.53684,-2.557131,False,"lfw_clean_aligned -> lfw_clean_nodetect; full-sample comparison, the two sides do not use an identical pair set"
+alignment_effect_on_clean_lfw,LFW clean images,alignment,tar_at_fmr_target,0.963112,0.726,-0.237112,False,"lfw_clean_aligned -> lfw_clean_nodetect; full-sample comparison, the two sides do not use an identical pair set"
+alignment_effect_on_clean_lfw,LFW clean images,alignment,auc,0.980503,0.962984,-0.017519,False,"lfw_clean_aligned -> lfw_clean_nodetect; full-sample comparison, the two sides do not use an identical pair set"
+alignment_effect_on_xqlfw,XQLFW images,alignment,d_prime,2.540626,0.822961,-1.717665,False,"xqlfw_aligned -> xqlfw_nodetect; full-sample comparison, the two sides do not use an identical pair set"
+alignment_effect_on_xqlfw,XQLFW images,alignment,tar_at_fmr_target,0.818367,0.058333,-0.760034,False,"xqlfw_aligned -> xqlfw_nodetect; full-sample comparison, the two sides do not use an identical pair set"
+alignment_effect_on_xqlfw,XQLFW images,alignment,auc,0.962485,0.726385,-0.2361,False,"xqlfw_aligned -> xqlfw_nodetect; full-sample comparison, the two sides do not use an identical pair set"
+data_effect_nodetect_lfw_to_survface,no-detect pipeline,dataset,d_prime,2.53684,0.943381,-1.593459,False,"lfw_clean_nodetect -> survface_nodetect; full-sample comparison, the two sides do not use an identical pair set"
+data_effect_nodetect_lfw_to_survface,no-detect pipeline,dataset,tar_at_fmr_target,0.726,0.115226,-0.610774,False,"lfw_clean_nodetect -> survface_nodetect; full-sample comparison, the two sides do not use an identical pair set"
+data_effect_nodetect_lfw_to_survface,no-detect pipeline,dataset,auc,0.962984,0.745739,-0.217245,False,"lfw_clean_nodetect -> survface_nodetect; full-sample comparison, the two sides do not use an identical pair set"
+data_effect_nodetect_lfw_to_xqlfw,no-detect pipeline,dataset,d_prime,2.53684,0.822961,-1.713879,False,"lfw_clean_nodetect -> xqlfw_nodetect; full-sample comparison, the two sides do not use an identical pair set"
+data_effect_nodetect_lfw_to_xqlfw,no-detect pipeline,dataset,tar_at_fmr_target,0.726,0.058333,-0.667667,False,"lfw_clean_nodetect -> xqlfw_nodetect; full-sample comparison, the two sides do not use an identical pair set"
+data_effect_nodetect_lfw_to_xqlfw,no-detect pipeline,dataset,auc,0.962984,0.726385,-0.236599,False,"lfw_clean_nodetect -> xqlfw_nodetect; full-sample comparison, the two sides do not use an identical pair set"
+confounded_original_comparison,nothing (both factors vary),dataset AND alignment,d_prime,5.093971,0.943381,-4.15059,False,"lfw_clean_aligned -> survface_nodetect; full-sample comparison, the two sides do not use an identical pair set"
+confounded_original_comparison,nothing (both factors vary),dataset AND alignment,tar_at_fmr_target,0.963112,0.115226,-0.847886,False,"lfw_clean_aligned -> survface_nodetect; full-sample comparison, the two sides do not use an identical pair set"
+confounded_original_comparison,nothing (both factors vary),dataset AND alignment,auc,0.980503,0.745739,-0.234764,False,"lfw_clean_aligned -> survface_nodetect; full-sample comparison, the two sides do not use an identical pair set"

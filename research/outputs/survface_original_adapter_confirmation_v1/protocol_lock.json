@@ -1,0 +1,142 @@
+{
+  "experiment_id": "survface_original_adapter_confirmation_v1",
+  "created_utc": "2026-10-28T05:17:01.118090+00:00",
+  "status": "protocol locked before image feature extraction and validation scoring",
+  "study_selection_note": "This is a score-blind, identity-disjoint post-selection confirmation of the already selected thesis method; the study-wide method-selection process remains retrospective.",
+  "research_scope": "1:1 face verification; original frozen 12-feature Quality-Aware Metric Adapter; no change to thesis scope",
+  "source": "unused identities from the existing QMUL-SurvFace training_set; no new benchmark",
+  "archive_sha256": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+  "selection": {
+    "seed": 20261228,
+    "identity_count": 600,
+    "rule": "sample 179 identities with exactly two source images and 421 with at least three; cap sampled images at four per identity; select using identity IDs and image counts only",
+    "eligible_remaining": {
+      "total": 1719,
+      "exactly_2_images": 509,
+      "at_least_3_images": 1210
+    },
+    "identity_sha256": "77ff72e0eb7789e8fc5ef39e0fb6dc5f606a282e9a6f3ee5f337764aa5de5c2d",
+    "overlap_counts": {
+      "adapter_fit": 0,
+      "threshold_calibration": 0,
+      "official_test": 0,
+      "first_internal_validation": 0,
+      "feature_ablation_validation": 0,
+      "quality_gap_validation": 0,
+      "quality_gap_replication": 0
+    }
+  },
+  "pair_protocol": {
+    "seed": 20261229,
+    "genuine_pairs": 1500,
+    "impostor_pairs": 5000,
+    "max_genuine_pairs_per_identity": 4,
+    "max_impostor_pairs_per_identity_pair": 1,
+    "report": {
+      "split": "test",
+      "pairs": 6500,
+      "genuine": 1500,
+      "impostor": 5000,
+      "unique_keys": 6500,
+      "validated": true
+    },
+    "pair_report": {
+      "split": "test",
+      "pairs": 6500,
+      "genuine": 1500,
+      "impostor": 5000,
+      "unique_keys": 6500,
+      "validated": true
+    }
+  },
+  "feature_pipeline": {
+    "condition": "native SurvFace low-resolution face crops",
+    "detection_alignment": "none; use the supplied face crop and resize to 112x112, matching the frozen calibration pipeline",
+    "backbone": "models\\buffalo_l\\w600k_r50.onnx",
+    "backbone_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+    "adapter_feature_schema": "the original 12 features in the frozen adapter; no retraining"
+  },
+  "frozen_thresholds": {
+    "development_fmr_target": 0.005,
+    "global_cosine": 0.592734336853,
+    "quality_aware_metric_adapter": 0.902681002966,
+    "accept_rule": "score >= frozen threshold",
+    "source": "research\\outputs\\survface_conservative_threshold_dev_v1\\development_threshold_sweep.csv",
+    "source_sha256": "4ed3e6640fb5b27de0b68046370f9ab7d6b76c0e73947145d905896751ef5e16"
+  },
+  "predeclared_thresholds": {
+    "development_fmr_target": 0.005,
+    "global_cosine": 0.592734336853,
+    "quality_aware_metric_adapter": 0.902681002966,
+    "accept_rule": "score >= frozen threshold",
+    "threshold_source_sha256": "4ed3e6640fb5b27de0b68046370f9ab7d6b76c0e73947145d905896751ef5e16",
+    "adapter_model_sha256": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4"
+  },
+  "frozen_adapter_model": {
+    "path": "research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_model.json",
+    "sha256": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4"
+  },
+  "primary_comparison": "original adapter minus global cosine TAR at the frozen 0.50% development-FMR thresholds",
+  "predeclared_success_rule": {
+    "FMR": "adapter point FMR <= 1.00% and one-sided 95% identity-cluster-bootstrap upper bound <= 1.00%",
+    "incremental_TAR": "lower bound of the paired two-sided 95% identity-cluster-bootstrap CI for adapter-minus-global TAR > 0",
+    "interpretation": "Passing supports this frozen candidate on this SurvFace identity cohort only; it does not establish cross-camera or deployment performance."
+  },
+  "predeclared_primary_criterion": "The frozen adapter operating point passes only if validation point FMR <= 1.00% and the one-sided 95% upper percentile bound from identity-cluster bootstrap is <= 1.00%; incremental TAR is supported only if the paired two-sided 95% identity-cluster-bootstrap CI for adapter-minus-global TAR has lower bound > 0.",
+  "uncertainty": {
+    "method": "identity-cluster bootstrap; genuine trial weight is reference identity multiplicity; impostor trial weight is product of endpoint identity multiplicities",
+    "replicates": 5000,
+    "seed": 20261230,
+    "TAR_and_delta_interval": "two-sided 95th percentile interval",
+    "FMR_upper_bound": "one-sided 95th percentile"
+  },
+  "predeclared_uncertainty_method": {
+    "unit": "identity-cluster bootstrap",
+    "replicates": 5000,
+    "seed": 20261230,
+    "FMR_bound": "one-sided 95th percentile upper bound",
+    "TAR_and_paired_delta": "two-sided 95% percentile intervals"
+  },
+  "processing_failure_policy": "failed genuine attempts count as non-accepts; failed impostor attempts are excluded from the FMR denominator and reported",
+  "threshold_selection_used_new_cohort_scores": false,
+  "threshold_selection_used_new_validation_scores": false,
+  "identity_hashes": {
+    "adapter_fit": "9794e4fb39d69798ff41a20819c4c8716529d1e5ce6955b447e0c85c063357bf",
+    "threshold_calibration": "4819544d90dd76c7431e283701bec4c052177d3a5eaef29b85ef744987c0e2c6",
+    "official_test": "0324d6d6c2a2abbc964891a0a86af721e7849dc2b8e4cbd947ed266b0afad208",
+    "first_internal_validation": "a24ce9fa531c7ce33e89d8119c72ba97e0c90fa11ab81ae3b385b4d16f051c2b",
+    "feature_ablation_validation": "d5f5d43d1adf2987526d50568d093264ed4fbeae2ea124d44d078105c3acc51d",
+    "quality_gap_validation": "f00956b788a9e7d3f9539c1c5d945fbd453fb976a6673e4c7e794ee077f6bf38",
+    "quality_gap_replication": "d48b813f93a8ba310e31ab502d968e64dee571e12cce5688791ebd0e6a6236a5",
+    "new_validation": "77ff72e0eb7789e8fc5ef39e0fb6dc5f606a282e9a6f3ee5f337764aa5de5c2d"
+  },
+  "overlap_counts": {
+    "adapter_fit": 0,
+    "threshold_calibration": 0,
+    "official_test": 0,
+    "first_internal_validation": 0,
+    "feature_ablation_validation": 0,
+    "quality_gap_validation": 0,
+    "quality_gap_replication": 0
+  },
+  "source_input_sha256_before_scoring": {
+    "research\\raw\\survface\\QMUL-SurvFace-v1.zip": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+    "research\\outputs\\survface_calib\\dev_identities.csv": "5a2a3dfaf7c187bcb0af9c250759da10e7a6065de823a794ca00ceb5bcd45c68",
+    "research\\outputs\\survface_calib\\test_identities.csv": "48a7f54b484f0fecaa31d8e28476734d3912ae839755f763a9f63aaf81df82a9",
+    "research\\outputs\\survface_experiment\\test_pairs.csv": "1775e440107c3c1c0fb58683db26180b10c593f174adb0dd0b439f6f3ddd01e9",
+    "research\\outputs\\survface_conservative_threshold_dev_v1\\development_threshold_sweep.csv": "4ed3e6640fb5b27de0b68046370f9ab7d6b76c0e73947145d905896751ef5e16",
+    "research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_model.json": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4",
+    "models\\buffalo_l\\w600k_r50.onnx": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+    "research\\outputs\\survface_identity_validation_v1\\test_identities.csv": "f7c7f5655d8c2023af71d446ea39b27b395dc48679af55a5e57f6acd598422b0",
+    "research\\outputs\\survface_ablation_validation_v1\\test_identities.csv": "2a4312b107351b3660e15d665e7404acbb5abcbf06bc073620faae13742f34dc",
+    "research\\outputs\\survface_symmetric_quality_gap_validation_v1\\test_identities.csv": "ec66d47f5267fc7e4ca1254c07d5cb6b69f00156632b32d912c50cbac957323c",
+    "research\\outputs\\survface_symmetric_quality_gap_replication_v1\\test_identities.csv": "0af54dce36752dcee83ef32257a67aa2a00efed405931ab69ef6d3c7b35ec681",
+    "research\\prepare_survface_original_adapter_confirmation.py": "dd36ce503ff508141cd06cb199389c26ecd3de42880e75547268df09c6eccad5"
+  },
+  "outputs_before_scoring": [
+    "test_identities.csv",
+    "test_images.csv",
+    "test_pairs.csv",
+    "protocol_lock.json"
+  ]
+}

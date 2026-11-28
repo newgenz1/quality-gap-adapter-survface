@@ -1,0 +1,38 @@
+{
+  "experiment_id": "survface_threshold_margin_sensitivity_v1",
+  "status": "retrospective sensitivity analysis; not blind confirmation",
+  "purpose": "evaluate thresholds selected by the existing development-only sweep",
+  "research_scope": "1:1 face verification; frozen backbone and fitted adapter unchanged",
+  "test_labels_used_for_threshold_selection": false,
+  "test_threshold_refit": false,
+  "prior_test_exposure": "benchmark results were inspected in earlier analyses; report as retrospective",
+  "development_targets": [
+    0.01,
+    0.005,
+    0.0025
+  ],
+  "threshold_rule": "maximize development TAR subject to development FMR <= target; conservative tie rule",
+  "resampling": "identity-cluster percentile bootstrap; impostor pair weight w[ref]*w[probe]; 95% two-sided intervals",
+  "n_bootstrap": 5000,
+  "seed": 20261025,
+  "protocol": {
+    "unique_pair_rows": 10639,
+    "genuine_rows": 5320,
+    "impostor_rows_unique": 5319,
+    "impostor_rows_archive_weighted": 5320,
+    "repeated_pair_id": "survface_I004106",
+    "processing_failures": 0
+  },
+  "inputs_sha256": {
+    "research\\outputs\\survface_conservative_threshold_dev_v1\\development_threshold_sweep.csv": "4ed3e6640fb5b27de0b68046370f9ab7d6b76c0e73947145d905896751ef5e16",
+    "research\\outputs\\survface_experiment\\test_pairs.csv": "1775e440107c3c1c0fb58683db26180b10c593f174adb0dd0b439f6f3ddd01e9",
+    "research\\outputs\\survface_experiment\\test_scores.csv": "9dc366ca62cd894d4a02f439a3df65020f425ace9791d871ed860d57f50d42f4",
+    "research\\outputs\\survface_holdout_adapter_split_v1\\baselines\\survface_experiment\\test_decisions.csv": "47f256705179480d48238f31fc40e4e4e9c48628c25ff5ba5047606aed0b061f",
+    "research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_decisions.csv": "a3b48c3faec045f22570415255567f37358a744e994d6100e6620a8c1dd3ebca"
+  },
+  "outputs": [
+    "threshold_margin_results.csv",
+    "threshold_margin_manifest.json"
+  ],
+  "analysis_note": "The development sweep targets were calculated before this analysis and use only SurvFace training-identity holdout data. Because official benchmark outcomes were previously viewed, these test results are exploratory. Do not select a final target by whichever test row looks best."
+}

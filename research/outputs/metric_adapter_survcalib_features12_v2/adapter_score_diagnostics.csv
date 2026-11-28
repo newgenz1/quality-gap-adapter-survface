@@ -1,0 +1,10 @@
+target_dataset,comparison,cosine_AUC,adapter_AUC,delta_AUC,FMR_target,matched_FMR,TAR_at_matched_FMR,false_matches,genuine_trials,impostor_trials,diagnostic_only
+main_experiment,global,0.97957399,0.97784224,-0.00173175,0.01,0.00997481,0.939,99,3000,9925,True
+main_experiment,quality_conditioned,0.97957399,0.97784224,-0.00173175,0.01,0.00997481,0.93933333,99,3000,9925,True
+main_experiment,adapter,0.97957399,0.97784224,-0.00173175,0.01,0.00997481,0.93433333,99,3000,9925,True
+xqlfw_experiment,global,0.96248542,0.95133225,-0.01115317,0.01,0.00980724,0.802,29,3000,2957,True
+xqlfw_experiment,quality_conditioned,0.96248542,0.95133225,-0.01115317,0.01,0.00980724,0.80266667,29,3000,2957,True
+xqlfw_experiment,adapter,0.96248542,0.95133225,-0.01115317,0.01,0.00980724,0.77866667,29,3000,2957,True
+survface_experiment,global,0.74573892,0.74598679,0.00024787,0.01,0.00996428,0.11522556,53,5320,5319,True
+survface_experiment,quality_conditioned,0.74573892,0.74598679,0.00024787,0.01,0.00996428,0.11842105,53,5320,5319,True
+survface_experiment,adapter,0.74573892,0.74598679,0.00024787,0.01,0.00996428,0.12443609,53,5320,5319,True

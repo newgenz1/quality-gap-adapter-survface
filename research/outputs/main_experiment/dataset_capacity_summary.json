@@ -1,0 +1,23 @@
+{
+  "archive_internal_image_root": "lfw-deepfunneled/lfw-deepfunneled",
+  "total_identities": 5749,
+  "total_images": 13233,
+  "identities_with_at_least_2_images": 1680,
+  "identities_with_at_least_3_images": 901,
+  "unreadable_images": 0,
+  "readability_checked": true,
+  "duplicate_file_paths": 0,
+  "duplicate_file_hashes": "NOT CHECKED",
+  "max_genuine_pair_capacity": 242257,
+  "estimated_impostor_pair_capacity": 87307271,
+  "inventory_csv": "research/outputs/lfw_dataset_inventory.csv",
+  "proposed_caps": {
+    "max_genuine_pairs_per_identity": 4,
+    "max_impostor_per_identity_pair": 1
+  },
+  "genuine_capacity_after_cap": 4092,
+  "impostor_capacity_uncapped": 87307271,
+  "unique_reference_images_estimate": 4871,
+  "unique_probe_images_estimate": 4871,
+  "note": "detector+embedding ops = unique(image,condition) combos, computed after pair generation"
+}

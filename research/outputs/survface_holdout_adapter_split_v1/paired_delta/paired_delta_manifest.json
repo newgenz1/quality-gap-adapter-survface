@@ -1,0 +1,24 @@
+{
+  "code_version": "paired_delta.py/1.0.0",
+  "generated_utc": "2026-10-25T05:16:20.114763+00:00",
+  "status": "additive paired significance test; no thresholds refit",
+  "adapter_decisions": "research\\outputs\\survface_holdout_adapter_split_v1\\adapter\\metric_adapter_decisions.csv",
+  "pairings": {
+    "main_experiment": "survface_holdout_adapter_split_v1/baselines/main_experiment",
+    "xqlfw_experiment": "survface_holdout_adapter_split_v1/baselines/xqlfw_experiment",
+    "survface_experiment": "survface_holdout_adapter_split_v1/baselines/survface_experiment"
+  },
+  "strategies": [
+    "global",
+    "quality_conditioned",
+    "oracle"
+  ],
+  "n_replicates": 2000,
+  "seed": 20260829,
+  "ci_level": 0.95,
+  "outputs": [
+    "paired_delta.csv",
+    "paired_delta.html",
+    "paired_delta_manifest.json"
+  ]
+}

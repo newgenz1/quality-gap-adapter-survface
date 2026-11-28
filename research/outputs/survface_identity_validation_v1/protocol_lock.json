@@ -1,0 +1,78 @@
+{
+  "experiment_id": "survface_identity_validation_v1",
+  "created_utc": "2026-10-25T06:52:52.292353+00:00",
+  "status": "protocol locked before image feature extraction and validation scoring",
+  "purpose": "identity-disjoint validation of the frozen 0.5% development-FMR operating point",
+  "research_scope": "1:1 face verification; frozen backbone; frozen fitted adapter",
+  "source": "unused identities from QMUL-SurvFace training_set",
+  "archive_sha256": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+  "seed": {
+    "identity_selection": 20261026,
+    "pair_generation": 20261027
+  },
+  "selection_rule": "sample 179 identities with exactly 2 source images and 421 identities with at least 3 images; cap sampled images at 4 per identity; exclude all fit, threshold-calibration, and official verification-test identities; selection uses IDs/image counts only, not scores",
+  "eligible_unused_identities": {
+    "total": 4119,
+    "exactly_2_images": 1225,
+    "at_least_3_images": 2894
+  },
+  "selected_validation_identities": 600,
+  "selected_image_count_distribution": {
+    "b2": 179,
+    "b3_4": 421
+  },
+  "overlap_counts": {
+    "fit": 0,
+    "threshold_calibration": 0,
+    "official_verification_test": 0
+  },
+  "identity_hashes": {
+    "fit": "9794e4fb39d69798ff41a20819c4c8716529d1e5ce6955b447e0c85c063357bf",
+    "threshold_calibration": "4819544d90dd76c7431e283701bec4c052177d3a5eaef29b85ef744987c0e2c6",
+    "official_verification_test": "0324d6d6c2a2abbc964891a0a86af721e7849dc2b8e4cbd947ed266b0afad208",
+    "new_validation": "a24ce9fa531c7ce33e89d8119c72ba97e0c90fa11ab81ae3b385b4d16f051c2b"
+  },
+  "pair_protocol": {
+    "genuine": 1500,
+    "impostor": 5000,
+    "max_genuine_pairs_per_identity": 4,
+    "max_impostor_pairs_per_identity_pair": 1,
+    "pair_report": {
+      "split": "test",
+      "pairs": 6500,
+      "genuine": 1500,
+      "impostor": 5000,
+      "unique_keys": 6500,
+      "validated": true
+    }
+  },
+  "predeclared_thresholds": {
+    "development_fmr_target": 0.005,
+    "global_cosine": 0.592734336853,
+    "quality_aware_metric_adapter": 0.902681002966,
+    "accept_rule": "score >= frozen threshold",
+    "threshold_source_sha256": "4ed3e6640fb5b27de0b68046370f9ab7d6b76c0e73947145d905896751ef5e16",
+    "adapter_model_sha256": "a170504e3e5cb2aaad29f000c3f276c17a00f4319a6bf03d61bb978b868ce7d4"
+  },
+  "predeclared_primary_criterion": "The frozen adapter operating point passes only if validation point FMR <= 1.00% and the one-sided 95% upper percentile bound from identity-cluster bootstrap is <= 1.00%. Report TAR and paired adapter-minus-global TAR interval at the same target.",
+  "predeclared_uncertainty_method": {
+    "unit": "identity-cluster bootstrap",
+    "replicates": 5000,
+    "seed": 20261028,
+    "FMR_bound": "one-sided 95th percentile upper bound",
+    "TAR_and_paired_delta": "two-sided 95% percentile intervals"
+  },
+  "processing_failure_policy": "all genuine attempts remain in the TAR denominator and failures count as non-accepts; impostor failures are excluded from the FMR denominator and reported",
+  "feature_pipeline": {
+    "condition": "native SurvFace low-resolution images; clean-only",
+    "detection": "no-detect whole-crop resize to 112x112",
+    "model": "models/buffalo_l/w600k_r50.onnx"
+  },
+  "threshold_selection_used_new_validation_scores": false,
+  "outputs_before_inference": [
+    "test_identities.csv",
+    "test_images.csv",
+    "test_pairs.csv",
+    "protocol_lock.json"
+  ]
+}

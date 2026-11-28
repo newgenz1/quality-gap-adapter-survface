@@ -1,0 +1,115 @@
+{
+  "analysis_id": "conditional_decision_boundary_figure_v1",
+  "status": "analytical illustration of a frozen model; nothing refitted, no threshold reselected",
+  "completed_utc": "2026-11-01T11:48:33.129636+00:00",
+  "model": "/sessions/rcw-012ey87rzuzze1v1jnpftpiv/mnt/Face_recog/research/outputs/survface_symmetric_quality_gap_exploratory_v1/symmetric_gap_adapter_model.json",
+  "threshold_source": "/sessions/rcw-012ey87rzuzze1v1jnpftpiv/mnt/Face_recog/research/outputs/frozen_quality_gap_operating_points_v1/frozen_thresholds.csv",
+  "method": "symmetric_mean_plus_gap",
+  "calibration_rows": "/sessions/rcw-012ey87rzuzze1v1jnpftpiv/mnt/Face_recog/research/outputs/survface_calib/test_*",
+  "identity_checks": {
+    "embedding_dim": 512,
+    "n_calibration_pairs": 6500,
+    "max_abs_err_l2_vs_sqrt_2_minus_2s": 2.0179254955898784e-07,
+    "max_abs_err_product_mean_vs_s_over_dim": 1.329714192487702e-10
+  },
+  "exact_from_cosine": [
+    "embedding_l2_distance",
+    "embedding_product_mean"
+  ],
+  "empirical_conditional_on_cosine": [
+    "embedding_abs_diff_mean",
+    "embedding_abs_diff_std",
+    "embedding_abs_diff_max",
+    "embedding_product_std"
+  ],
+  "panel_a_slice_feature": "pair_brightness_abs_gap",
+  "panel_a_percentiles": [
+    10.0,
+    25.0,
+    50.0,
+    75.0
+  ],
+  "panel_b_series": [
+    "pair_brightness_abs_gap",
+    "pair_blur_mean"
+  ],
+  "panel_b_percentiles": [
+    10.0,
+    25.0,
+    50.0,
+    75.0,
+    90.0
+  ],
+  "band_halfwidth_percentile_points": 10.0,
+  "cosine_support_percentiles": [
+    1.0,
+    99.0
+  ],
+  "standardized_weights_by_magnitude": [
+    [
+      "pair_brightness_abs_gap",
+      -0.708995
+    ],
+    [
+      "pair_brightness_mean",
+      0.31681
+    ],
+    [
+      "pair_blur_abs_gap",
+      -0.279906
+    ],
+    [
+      "similarity_x_log_pair_blur_mean",
+      0.22094
+    ],
+    [
+      "pair_contrast_abs_gap",
+      -0.152115
+    ],
+    [
+      "embedding_abs_diff_mean",
+      -0.141551
+    ],
+    [
+      "embedding_product_mean",
+      0.133645
+    ],
+    [
+      "similarity_score",
+      0.122884
+    ],
+    [
+      "embedding_l2_distance",
+      -0.115225
+    ],
+    [
+      "l2_x_log_pair_blur_mean",
+      -0.069443
+    ],
+    [
+      "embedding_abs_diff_max",
+      -0.055493
+    ],
+    [
+      "pair_blur_mean",
+      0.053632
+    ],
+    [
+      "embedding_product_std",
+      0.037075
+    ],
+    [
+      "pair_contrast_mean",
+      -0.024592
+    ],
+    [
+      "embedding_abs_diff_std",
+      -0.016476
+    ]
+  ],
+  "outputs": [
+    "conditional_decision_boundary_v1.png",
+    "conditional_decision_boundary_v1.pdf",
+    "crossings.csv"
+  ]
+}

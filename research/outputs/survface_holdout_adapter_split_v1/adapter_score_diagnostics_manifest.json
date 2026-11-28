@@ -1,0 +1,8 @@
+{
+  "generated_utc": "2026-10-25T05:16:20.727635+00:00",
+  "matched_fmr_status": "DIAGNOSTIC ONLY; uses held-out benchmark test impostor scores; not deployable",
+  "target_data_prior_exposure": "The benchmark results were examined in earlier preliminary runs; this snapshot does not restore blind-test status and the new results are retrospective.",
+  "outputs": [
+    "adapter_score_diagnostics.csv"
+  ]
+}

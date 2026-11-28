@@ -1,0 +1,51 @@
+{
+  "code_version": "survface_image_dimensions/1.0.0",
+  "generated_utc": "2026-08-22T07:41:20.165807+00:00",
+  "archive": "research/raw/survface/QMUL-SurvFace-v1.zip",
+  "archive_sha256": "2fbb0876bc4761217c6de5576905e2524b8ca50ad7905720a5b4b378a0ff8e13",
+  "method": "PIL header read of every image member in scope, straight from the ZIP; no extraction, no sampling, no resizing",
+  "orientation_note": "width and height are reported as SEPARATE named fields on purpose: 'A x B' is ambiguous and these faces are taller than they are wide, so the two orders differ",
+  "published_reference": "QMUL-SurvFace reports an average of 24 x 20 px [8]; that matches this measurement of the training set read as height x width (24.32 high, 19.92 wide)",
+  "measurements": {
+    "verification_test_set": {
+      "scope": "QMUL-SurvFace/Face_Verification_Test_Set/verification_images/",
+      "images": 10051,
+      "width_px": {
+        "mean": 20.57,
+        "median": 19.0,
+        "min": 6,
+        "max": 94,
+        "p25": 14,
+        "p75": 24
+      },
+      "height_px": {
+        "mean": 25.78,
+        "median": 25.0,
+        "min": 8,
+        "max": 116,
+        "p25": 17,
+        "p75": 31
+      }
+    },
+    "training_set": {
+      "scope": "QMUL-SurvFace/training_set/",
+      "images": 220888,
+      "width_px": {
+        "mean": 19.92,
+        "median": 22.0,
+        "min": 5,
+        "max": 106,
+        "p25": 13,
+        "p75": 24
+      },
+      "height_px": {
+        "mean": 24.32,
+        "median": 27.0,
+        "min": 7,
+        "max": 124,
+        "p25": 16,
+        "p75": 30
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "code_version": "lock.py/1.0.0",
+  "experiment_id": "main_v1",
+  "locked_utc": "2026-07-27T08:02:25.482921+00:00",
+  "locked_files": {
+    "dev_identities.csv": "ed62430f110b14084f930a5db09ba940f2e01ceb63e10d5cc31452e4bd243741",
+    "test_identities.csv": "b420f94a1ec6006970892a153d05dd137ee4f3c8c14e5c6780d31ec402595bce",
+    "dev_pairs.csv": "7589bb677b8cb7203fbdf15ec2058f1b75ab3c09054428325a333298f475a38a",
+    "test_pairs.csv": "e7f9c5f07644986f794e2f0fa6f80d39e1c32cfa8ac8151bd9280695f80d6a7c",
+    "dev_scores.csv": "3c4917056c83e5f96c61493042e5033d9b1fa90a11816bef96960d84bf7ae0b6",
+    "test_scores.csv": "da925e2c772a27700429c73d12ceafd0d34617abd6f699ded1c709cc326af25a",
+    "global_thresholds.json": "89051fe0e3f6878d7ceee7ce5adf9811be104e484971162a3b219b773bc6b989",
+    "quality_bin_definition.json": "c83649111fd0e16151eb6bae096f3d0e845956d44454ce4a9917b575a0dcdaa6",
+    "quality_conditioned_thresholds.json": "5d964adbb223c63e466bca35e8a21ee150adc32b86d57eb06008e5668d1840e8",
+    "oracle_thresholds.json": "dbd0ecdf7e0a611d83ee7dea9f9cc9ccafae5d5569f153c0a9ef6a75acfd16b6"
+  },
+  "artefacts": {
+    "model": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+    "detector": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+    "dataset_archive": "fff0f15b1f848f0d834f8df58ca2e3273bda21e37bd9a895acf66de60521ba10"
+  },
+  "configuration": {
+    "alphas": [
+      0.01
+    ],
+    "quality_feature": "probe_blur_score",
+    "bins": 3,
+    "recognition_only": false
+  },
+  "configuration_sha256": "21ec804f4f9a0a9f420ed2e73ff3b51ed883cb2caba4b841944e798b0b85e820",
+  "git_commit": "819e52dbd6ab26ad7ca7803da9978577094e929a",
+  "git_branch": "main",
+  "note": "Created after all calibration artefacts existed and before the test score file was opened for evaluation. Test evaluation verifies this lock and refuses to run if anything changed."
+}

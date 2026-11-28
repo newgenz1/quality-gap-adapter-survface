@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ผลเปรียบเทียบ threshold — LFW + QMUL-SurvFace</title>
+<style>
+:root{--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f6f7f9;--card:#fff;
+ --ok:#0f766e;--ok-bg:#e7f6f2;--bad:#b42318;--bad-bg:#fef3f2;--warn:#b45309;
+ --fmr:#dc2626;--fnmr:#2563eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;
+ font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:20px;margin:44px 0 6px;letter-spacing:-.01em}
+h2 .num{color:var(--muted);font-weight:600;margin-right:8px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.verdict{padding:20px 22px;margin:22px 0 8px;border:1px solid var(--line);
+ border-left:5px solid var(--warn);background:var(--card);border-radius:0 12px 12px 0}
+.verdict h3{margin:0 0 8px;font-size:17px}
+.verdict p{margin:6px 0;font-size:15px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:820px){.panels{grid-template-columns:1fr}}
+.panel{padding:18px 20px 20px}
+.panel .head{display:flex;align-items:center;justify-content:space-between;
+ gap:10px;flex-wrap:wrap}
+.panel h3{margin:0;font-size:17px}
+.panel .mode{color:var(--muted);font-size:13px;margin:2px 0 18px}
+.pill{font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:999px;white-space:nowrap}
+.pill.ok{color:var(--ok);background:var(--ok-bg)}
+.pill.bad{color:var(--bad);background:var(--bad-bg)}
+.row{margin:0 0 13px}
+.row .lbl{display:flex;justify-content:space-between;align-items:baseline;
+ font-size:13.5px;margin-bottom:3px;gap:8px}
+.row .name{font-weight:600}
+.row .name small{font-weight:400;color:var(--muted)}
+.nums{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.track{position:relative;height:9px;background:#eef1f5;border-radius:99px;margin-bottom:4px}
+.fill{position:absolute;top:0;left:0;height:100%;border-radius:99px}
+.fill.fmr{background:var(--fmr)}
+.fill.fnmr{background:var(--fnmr)}
+.alpha{position:absolute;top:-3px;bottom:-3px;width:2px;background:#111827;opacity:.55}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;
+ vertical-align:middle}
+.callout{margin-top:14px;padding:11px 13px;border-radius:9px;font-size:13.5px}
+.callout.bad{background:var(--bad-bg);color:#7a271a}
+.callout.ok{background:var(--ok-bg);color:#134e4a}
+.tradeoff{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;background:var(--card);
+ border:1px solid var(--line);border-radius:12px;overflow:hidden}
+@media(max-width:820px){.tradeoff{grid-template-columns:1fr}}
+.to-cell{padding:16px 18px}
+.to-cell+.to-cell{border-left:1px solid var(--line)}
+@media(max-width:820px){.to-cell+.to-cell{border-left:0;border-top:1px solid var(--line)}}
+.to-cell .t{font-size:13px;color:var(--muted)}
+.to-cell .v{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:3px 0}
+.to-cell .v.down{color:var(--ok)}
+.to-cell .v.up{color:var(--bad)}
+.to-cell .d{font-size:13px;color:var(--muted)}
+.ci-row{display:grid;grid-template-columns:200px 1fr 155px;gap:12px;align-items:center;
+ padding:11px 0;border-bottom:1px solid var(--line)}
+.ci-row:last-child{border-bottom:0}
+@media(max-width:820px){.ci-row{grid-template-columns:1fr;gap:5px}}
+.ci-name{font-size:13.5px;font-weight:600}
+.ci-name small{display:block;font-weight:400;color:var(--muted)}
+.ci-track{position:relative;height:26px}
+.ci-axis{position:absolute;top:12px;left:0;right:0;height:1px;background:var(--line)}
+.ci-zero{position:absolute;top:2px;bottom:2px;width:2px;background:#111827;opacity:.5}
+.ci-bar{position:absolute;top:8px;height:9px;border-radius:99px}
+.ci-bar.good{background:var(--ok)}
+.ci-bar.bad{background:var(--bad)}
+.ci-val{font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+@media(max-width:820px){.ci-val{text-align:left}}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#f9fafb;font-weight:700;font-size:12.5px;color:var(--muted);
+ text-transform:uppercase;letter-spacing:.03em}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.table-wrap{overflow-x:auto;margin-top:10px}
+ul{padding-left:20px;margin:8px 0}li{margin:5px 0}
+details{margin-top:12px;background:var(--card);border:1px solid var(--line);
+ border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+code{background:#f1f3f5;padding:1.5px 5px;border-radius:4px;font-size:12.5px}
+pre{overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:9px;
+ font-size:12px;line-height:1.7}
+pre code{background:none;color:inherit;padding:0}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);
+ color:var(--muted);font-size:12.5px}
+@media print{body{background:#fff}.card,.tradeoff,details{break-inside:avoid}}
+</style></head><body><main>
+
+<h1>วิธีกำหนดจุดตัดสินใจตามคุณภาพภาพ — ผลการทดสอบ</h1>
+<p class="sub">LFW (ลดความละเอียดแบบสังเคราะห์) เทียบกับ QMUL-SurvFace (ภาพวงจรปิดจริง)
+ · เป้าหมาย FMR α = 1% · สร้าง 2026-08-15</p>
+
+<div class="verdict">
+  <h3>ข้อสรุปใน 3 บรรทัด</h3>
+  <p><strong>1.</strong> บน LFW วิธีที่เสนอ <strong>ได้ผลจริง</strong> —
+     ลดทั้งการยอมรับผิดและการปฏิเสธผิด และคุม FMR ไว้ใต้เป้าได้</p>
+  <p><strong>2.</strong> บนภาพวงจรปิดจริง <strong>ทุกวิธีพังหมด</strong> —
+     FMR สูงสุด 44.76% ทั้งที่เป้าคือ 1%
+     (เกินเป้าราว 45 เท่า)</p>
+  <p><strong>3.</strong> ตรงนั้นวิธีที่เสนอ <strong>ไม่ได้ดีขึ้น แต่แลกกัน</strong> —
+     ยอมรับผิดน้อยลง 10.63%
+     แต่ปฏิเสธคนถูกเพิ่มขึ้น 8.05%</p>
+</div>
+
+<h2><span class="num">1</span>ผลแยกตามชุดข้อมูล</h2>
+<p class="sub">แถบยิ่งยาว = ยิ่งแย่ · เส้นดำคือเป้าหมาย α = 1%
+ · แกนเดียวกันทั้งสองฝั่ง (0–50%)</p>
+<div class="legend">
+  <span><span class="swatch" style="background:var(--fmr)"></span>FMR — ยอมรับคนผิด (ความเสี่ยงด้านความปลอดภัย)</span>
+  <span><span class="swatch" style="background:var(--fnmr)"></span>FNMR — ปฏิเสธคนถูก (ความเสี่ยงด้านการใช้งาน)</span>
+</div>
+<div class="panels">
+    <div class="card panel">
+      <div class="head"><h3>LFW · ลดความละเอียดแบบสังเคราะห์</h3><span class="pill ok">คุม α ได้ทุกวิธี</span></div>
+      <p class="mode">วัดแบบ end-to-end (ตรวจจับ + จัดแนว + ยืนยัน)</p>
+      
+      <div class="row">
+        <div class="lbl">
+          <span class="name">global <small>· threshold ค่าเดียวใช้กับทุกภาพ</small></span>
+          <span class="nums">FMR 0.83% · FNMR 6.43%</span>
+        </div>
+        <div class="track" title="FMR 0.83%">
+          <div class="fill fmr" style="width:1.65%"></div>
+          <div class="alpha" style="left:2.00%"></div>
+        </div>
+        <div class="track" title="FNMR 6.43%">
+          <div class="fill fnmr" style="width:12.87%"></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lbl">
+          <span class="name">quality-conditioned <small>· วิธีที่เสนอ — เลือกตามคุณภาพภาพ</small></span>
+          <span class="nums">FMR 0.57% · FNMR 6.23%</span>
+        </div>
+        <div class="track" title="FMR 0.57%">
+          <div class="fill fmr" style="width:1.15%"></div>
+          <div class="alpha" style="left:2.00%"></div>
+        </div>
+        <div class="track" title="FNMR 6.23%">
+          <div class="fill fnmr" style="width:12.47%"></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lbl">
+          <span class="name">oracle <small>· เพดานอ้างอิง — deploy จริงไม่ได้</small></span>
+          <span class="nums">FMR 0.60% · FNMR 6.10%</span>
+        </div>
+        <div class="track" title="FMR 0.60%">
+          <div class="fill fmr" style="width:1.21%"></div>
+          <div class="alpha" style="left:2.00%"></div>
+        </div>
+        <div class="track" title="FNMR 6.10%">
+          <div class="fill fnmr" style="width:12.20%"></div>
+        </div>
+      </div>
+      <div class="callout ok">วิธีที่เสนอ <strong>ดีกว่า global ทั้งสองด้าน</strong> และเข้าใกล้ oracle แต่ส่วนต่างเล็กมาก (ต่ำกว่า 0.5%)</div>
+    </div>
+    <div class="card panel">
+      <div class="head"><h3>QMUL-SurvFace · ภาพวงจรปิดจริง</h3><span class="pill bad">คุม α ไม่ได้เลย</span></div>
+      <p class="mode">วัดแบบ recognition-only (ข้ามการตรวจจับ — ดูข้อจำกัด)</p>
+      
+      <div class="row">
+        <div class="lbl">
+          <span class="name">global <small>· threshold ค่าเดียวใช้กับทุกภาพ</small></span>
+          <span class="nums">FMR 44.76% · FNMR 22.05%</span>
+        </div>
+        <div class="track" title="FMR 44.76%">
+          <div class="fill fmr" style="width:89.53%"></div>
+          <div class="alpha" style="left:2.00%"></div>
+        </div>
+        <div class="track" title="FNMR 22.05%">
+          <div class="fill fnmr" style="width:44.10%"></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lbl">
+          <span class="name">quality-conditioned <small>· วิธีที่เสนอ — เลือกตามคุณภาพภาพ</small></span>
+          <span class="nums">FMR 34.12% · FNMR 30.08%</span>
+        </div>
+        <div class="track" title="FMR 34.12%">
+          <div class="fill fmr" style="width:68.25%"></div>
+          <div class="alpha" style="left:2.00%"></div>
+        </div>
+        <div class="track" title="FNMR 30.08%">
+          <div class="fill fnmr" style="width:60.15%"></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lbl">
+          <span class="name">oracle <small>· เพดานอ้างอิง — deploy จริงไม่ได้</small></span>
+          <span class="nums">FMR 40.14% · FNMR 25.13%</span>
+        </div>
+        <div class="track" title="FMR 40.14%">
+          <div class="fill fmr" style="width:80.28%"></div>
+          <div class="alpha" style="left:2.00%"></div>
+        </div>
+        <div class="track" title="FNMR 25.13%">
+          <div class="fill fnmr" style="width:50.26%"></div>
+        </div>
+      </div>
+      <div class="callout bad"><strong>threshold ที่ตั้งจาก LFW ใช้กับภาพวงจรปิดไม่ได้เลย</strong> — แถบแดงทะลุเส้นเป้าไปไกลมาก ทุกวิธีอยู่ในระดับที่ deploy ไม่ได้</div>
+    </div></div>
+
+<h2><span class="num">2</span>บน SurvFace วิธีที่เสนอ “แลก” ไม่ใช่ “ดีขึ้น”</h2>
+<p class="sub">ผลต่าง quality-conditioned − global พร้อมช่วงความเชื่อมั่น 95%</p>
+<div class="tradeoff">
+  <div class="to-cell">
+    <div class="t">ยอมรับคนผิด (FMR)</div>
+    <div class="v down">↓ 10.63%</div>
+    <div class="d">44.76% → 34.12% ·
+      <strong>ดีขึ้น</strong><br>95% CI [-12.22%, -9.20%]</div>
+  </div>
+  <div class="to-cell">
+    <div class="t">ปฏิเสธคนถูก (FNMR)</div>
+    <div class="v up">↑ 8.05%</div>
+    <div class="d">22.05% → 30.08% ·
+      <strong>แย่ลง</strong><br>95% CI [+7.35%, +8.78%]</div>
+  </div>
+</div>
+<div class="callout bad" style="margin-top:12px">
+  ทั้งสองช่วง <strong>ไม่คร่อม 0</strong> แปลว่าทั้งการดีขึ้นและการแย่ลงเป็นของจริง
+  ไม่ใช่ความบังเอิญ → ต้องเขียนเป็น <strong>ข้อค้นพบเรื่อง trade-off</strong>
+  ห้ามเขียนว่า “วิธีที่เสนอดีกว่า”
+</div>
+
+<h2><span class="num">3</span>ช่วงความเชื่อมั่น 95% — เทียบสองชุดข้อมูล</h2>
+<p class="sub">เขียว = ดีขึ้น · แดง = แย่ลง · เส้นดำแนวตั้ง = ศูนย์ (ไม่ต่างกัน)</p>
+<div class="card" style="padding:6px 18px 10px">
+    <div class="ci-row">
+      <div class="ci-name">LFW · ΔFMR<small>ยอมรับผิด</small></div>
+      <div class="ci-track">
+        <div class="ci-axis"></div>
+        <div class="ci-zero" style="left:60.00%"></div>
+        <div class="ci-bar good"
+             style="left:58.07%;width:1.64%"></div>
+      </div>
+      <div class="ci-val">-0.48% ถึง -0.07%</div>
+    </div>
+    <div class="ci-row">
+      <div class="ci-name">LFW · ΔFNMR<small>ปฏิเสธผิด</small></div>
+      <div class="ci-track">
+        <div class="ci-axis"></div>
+        <div class="ci-zero" style="left:60.00%"></div>
+        <div class="ci-bar good"
+             style="left:58.41%;width:1.45%"></div>
+      </div>
+      <div class="ci-val">-0.40% ถึง -0.03%</div>
+    </div>
+    <div class="ci-row">
+      <div class="ci-name">SurvFace · ΔFMR<small>ยอมรับผิด</small></div>
+      <div class="ci-track">
+        <div class="ci-axis"></div>
+        <div class="ci-zero" style="left:60.00%"></div>
+        <div class="ci-bar good"
+             style="left:11.13%;width:12.08%"></div>
+      </div>
+      <div class="ci-val">-12.22% ถึง -9.20%</div>
+    </div>
+    <div class="ci-row">
+      <div class="ci-name">SurvFace · ΔFNMR<small>ปฏิเสธผิด</small></div>
+      <div class="ci-track">
+        <div class="ci-axis"></div>
+        <div class="ci-zero" style="left:60.00%"></div>
+        <div class="ci-bar bad"
+             style="left:89.42%;width:5.70%"></div>
+      </div>
+      <div class="ci-val">+7.35% ถึง +8.78%</div>
+    </div></div>
+<p class="sub" style="margin-top:8px">
+  ผลบน LFW เล็กจนแทบติดเส้นศูนย์ ส่วนบน SurvFace ทั้งสองทิศทางใหญ่และอยู่คนละฝั่งกัน</p>
+
+<h2><span class="num">4</span>ตารางตัวเลขเต็ม</h2>
+<div class="card table-wrap"><table>
+<thead><tr><th>ชุดข้อมูล</th><th>วิธี</th><th>FMR</th><th>FNMR</th><th>TAR</th>
+<th>คุม α=1%</th></tr></thead>
+<tbody><tr><td rowspan="3"><strong>LFW</strong><br><span class="sub">end-to-end</span></td><td>global</td><td class="n">0.83%</td><td class="n">6.43%</td><td class="n">93.57%</td><td><span class="pill ok">ผ่าน</span></td></tr>
+<tr><td>quality-conditioned</td><td class="n">0.57%</td><td class="n">6.23%</td><td class="n">93.77%</td><td><span class="pill ok">ผ่าน</span></td></tr>
+<tr><td>oracle</td><td class="n">0.60%</td><td class="n">6.10%</td><td class="n">93.90%</td><td><span class="pill ok">ผ่าน</span></td></tr>
+<tr><td rowspan="3"><strong>QMUL-SurvFace</strong><br><span class="sub">recognition-only</span></td><td>global</td><td class="n">44.76%</td><td class="n">22.05%</td><td class="n">77.95%</td><td><span class="pill bad">ไม่ผ่าน</span></td></tr>
+<tr><td>quality-conditioned</td><td class="n">34.12%</td><td class="n">30.08%</td><td class="n">69.92%</td><td><span class="pill bad">ไม่ผ่าน</span></td></tr>
+<tr><td>oracle</td><td class="n">40.14%</td><td class="n">25.13%</td><td class="n">74.87%</td><td><span class="pill bad">ไม่ผ่าน</span></td></tr></tbody></table></div>
+<p class="sub" style="margin-top:8px">
+  FMR = ยอมรับคนผิด · FNMR = ปฏิเสธคนถูก · TAR = 1 − FNMR ·
+  <strong>oracle ใช้ label จริงของสภาพภาพ จึงเป็นเพดานอ้างอิงเชิงวินิจฉัย
+  ไม่ใช่วิธีที่ deploy ได้</strong></p>
+
+<h2><span class="num">5</span>ข้อจำกัดที่ต้องเขียนในเล่ม</h2>
+<ul>
+  <li><strong>SurvFace วัดแบบ recognition-only ไม่ใช่ end-to-end</strong> —
+      ภาพในชุดนี้เป็นใบหน้าที่ crop มาแล้ว ขนาดกลาง 23×17 px ซึ่ง detector
+      หาใบหน้าไม่เจอเลย จึงต้องข้ามขั้นตรวจจับ (<code>--no-detect</code>)
+      ตามที่ protocol ทางการของ SurvFace ตั้งใจให้ใช้</li>
+  <li>เพราะข้ามการตรวจจับ ทุกภาพจึงประมวลผลสำเร็จ
+      (processing failures = 0) ตัวเลข end-to-end กับ recognition-only
+      บน SurvFace จึง <strong>เท่ากันพอดี</strong> ไม่ใช่การลอกเลขผิด</li>
+  <li><strong>threshold มาจาก LFW ทั้งหมด ไม่ได้ปรับใหม่บน SurvFace</strong> —
+      ยืนยันด้วย <code>import-calibration</code> ที่คัดลอกแบบ byte-identical
+      และ experiment lock นี่คือเหตุผลที่ผลออกมาแย่ และเป็นการวัดที่ถูกต้อง</li>
+  <li>SurvFace มีคู่ impostor 5,319 คู่ →
+      FMR ที่เล็กที่สุดที่วัดได้ ≈ 1.9e-04
+      ประเมิน α = 0.01 ได้ แต่ <strong>α = 0.001 ไม่พอ</strong></li>
+  <li>ยังไม่ได้รวม XQLFW — ต้องแก้ปัญหา identity leakage ก่อน</li>
+</ul>
+<div class="callout bad">
+  <strong>ข้อความที่ห้ามเขียน:</strong> “วิธีที่เสนอควบคุม FMR ได้ตามเป้า” —
+  บน SurvFace ค่าที่วัดได้คือ 34.12%
+  ซึ่งเกินเป้า 34 เท่า ต้องรายงานตามจริง
+</div>
+
+<details><summary>คำสั่งที่รัน และไฟล์สำหรับตรวจสอบย้อนกลับ</summary>
+<pre><code>E="python -m research.experiment --out-dir research/outputs/survface_experiment"
+$E features-test --clean-only --no-detect --providers CUDAExecutionProvider CPUExecutionProvider
+$E scores-test   --clean-only --no-detect
+$E --experiment-id survface_v3 --recognition-only lock
+$E --experiment-id survface_v3 --recognition-only evaluate-test
+$E --experiment-id survface_v3 --recognition-only --replicates 1000 bootstrap
+
+# สร้างรายงานนี้ใหม่จากตัวเลขล่าสุด
+python -m research.report</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>ชุด</th><th>ใช้ทำอะไร</th><th>ไฟล์</th></tr></thead><tbody>
+<tr><td>LFW</td><td>ผลหลัก</td><td><code>main_experiment/test_metrics.csv</code></td></tr>
+<tr><td>LFW</td><td>ช่วงความเชื่อมั่น</td><td><code>main_experiment/statistical_summary.csv</code></td></tr>
+<tr><td>LFW</td><td>experiment lock</td><td><code>main_experiment/experiment_lock.json</code></td></tr>
+<tr><td>SurvFace</td><td>ผลหลัก</td><td><code>survface_experiment/test_metrics.csv</code></td></tr>
+<tr><td>SurvFace</td><td>ช่วงความเชื่อมั่น</td><td><code>survface_experiment/statistical_summary.csv</code></td></tr>
+<tr><td>SurvFace</td><td>protocol + provenance</td><td><code>survface_experiment/survface_manifest.json</code></td></tr>
+<tr><td>SurvFace</td><td>experiment lock</td><td><code>survface_experiment/experiment_lock.json</code></td></tr>
+</tbody></table></div></details>
+
+<p class="foot">
+  ทุกตัวเลขในหน้านี้อ่านตรงจาก <code>test_metrics.csv</code> และ
+  <code>statistical_summary.csv</code> ของแต่ละการทดลอง — ไม่มีค่าใดพิมพ์มือ
+  สร้างใหม่ได้ด้วย <code>python -m research.report</code> ·
+  QMUL-SurvFace ใช้ได้เพื่อการวิจัยเชิงวิชาการเท่านั้น
+</p>
+</main></body></html>
