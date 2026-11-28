@@ -78,4 +78,4 @@ Folders not listed above are earlier exploratory analyses from the same project;
 
 ## License
 
-To be added by the authors before the repository is made public.
+Code: MIT License (see LICENSE). Result files and manifests are provided for research reproducibility.
