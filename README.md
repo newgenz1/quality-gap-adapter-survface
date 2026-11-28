@@ -46,18 +46,18 @@ The QMagFace scorer is taken from https://github.com/pterhoer/QMagFace at commit
 
 ## Where each result comes from
 
-Each script describes its usage in its header, and the manifest or protocol lock in each output folder records the exact input files and their hashes. `reproduce_paper_tables_v1_3.py` rebuilds Tables 1 to 4 from the saved artifacts without rerunning inference. Scripts that evaluate a cohort check the SHA-256 of every locked input before scoring and refuse to overwrite existing results.
+Each script describes its usage in its header, and the manifest or protocol lock in each output folder records the exact input files and their hashes. `reproduce_paper_tables_v1_3.py` rebuilds Tables 2 to 5 from the saved artifacts without rerunning inference (its output uses the numbering of the original submission, Tables 1 to 4). Scripts that evaluate a cohort check the SHA-256 of every locked input before scoring and refuse to overwrite existing results. Table numbers follow the revised manuscript; in the originally submitted version, Tables 2 to 7 were numbered 1 to 6.
 
 | Manuscript item | Script | Output folder |
 |---|---|---|
 | Fitting and calibration partitions (600 + 600 identities) | `split.py`, `features.py` | `survface_calib` |
-| 12-feature pair-mean and 15-feature quality-gap adapters | `symmetric_quality_adapter_exploratory.py`, `symmetric_quality_gap_exploratory.py` | `survface_symmetric_adapter_exploratory_v2`, `survface_symmetric_quality_gap_exploratory_v1` |
-| Table 1 (LFW, XQLFW, official SurvFace) | `sweep_frozen_quality_gap_operating_points.py` | `frozen_quality_gap_operating_points_v1` |
-| Table 2 (internal cohorts) | `evaluate_survface_quality_gap_validation.py`, `evaluate_survface_quality_gap_replication.py` | `survface_symmetric_quality_gap_validation_v1`, `survface_symmetric_quality_gap_replication_v1` |
-| Table 3 (staged ablation) | `ablate_survface_symmetric_feature_groups.py` | `survface_symmetric_feature_group_ablation_v1` |
-| Table 4 (single-gap ablation) | `ablate_survface_quality_gap_features.py` | `survface_quality_gap_feature_ablation_v1` |
-| Table 5 (proposal-aligned thresholds) | `calibration.py`, `metric_adapter.py`, `experiment.py` | `survface_calib` (global, quality-conditioned, and oracle thresholds), `metric_adapter_survcalib_features12_v*` (earlier 12-feature adapter), `main_experiment`, `xqlfw_experiment`, `survface_experiment` |
-| Table 6 (MagFace and QMagFace) | `prepare_qmagface_survface_comparison_v2.py`, `qmagface_extract_embeddings.py`, `analyze_qmagface_survface_comparison_v2.py` | `qmagface_survface_comparison_v2` |
+| 12-feature pair-mean and 15-feature quality-gap adapters (features listed in Table 1) | `symmetric_quality_adapter_exploratory.py`, `symmetric_quality_gap_exploratory.py` | `survface_symmetric_adapter_exploratory_v2`, `survface_symmetric_quality_gap_exploratory_v1` |
+| Table 2 (LFW, XQLFW, official SurvFace) | `sweep_frozen_quality_gap_operating_points.py` | `frozen_quality_gap_operating_points_v1` |
+| Table 3 (internal cohorts) | `evaluate_survface_quality_gap_validation.py`, `evaluate_survface_quality_gap_replication.py` | `survface_symmetric_quality_gap_validation_v1`, `survface_symmetric_quality_gap_replication_v1` |
+| Table 4 (staged ablation) | `ablate_survface_symmetric_feature_groups.py` | `survface_symmetric_feature_group_ablation_v1` |
+| Table 5 (single-gap ablation) | `ablate_survface_quality_gap_features.py` | `survface_quality_gap_feature_ablation_v1` |
+| Table 6 (proposal-aligned thresholds) | `calibration.py`, `metric_adapter.py`, `experiment.py` | `survface_calib` (global, quality-conditioned, and oracle thresholds), `metric_adapter_survcalib_features12_v*` (earlier 12-feature adapter), `main_experiment`, `xqlfw_experiment`, `survface_experiment` |
+| Table 7 (MagFace and QMagFace) | `prepare_qmagface_survface_comparison_v2.py`, `qmagface_extract_embeddings.py`, `analyze_qmagface_survface_comparison_v2.py` | `qmagface_survface_comparison_v2` |
 | Table 8 and the 13-feature control | `run_mdpi_13d_interaction_control_r1.py` | `mdpi_r1_13d_interaction_control_v1` |
 | Table 9 (never-scored cohort) | `prepare_mdpi_r1_fresh_idtest_cohort.py`, `evaluate_mdpi_r1_fresh_idtest_cohort.py` | `mdpi_r1_fresh_idtest_cohort_v1` |
 | Table 10 and Section 3.10 (Z-, T-, and S-norm baselines) | `run_mdpi_r1_cohort_normalization.py`, `run_mdpi_r1_cohort_normalization_gap.py` | `mdpi_r1_cohort_normalization_v1`, `mdpi_r1_cohort_normalization_gap_v1` |
