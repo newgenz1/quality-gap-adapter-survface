@@ -60,6 +60,7 @@ Each script describes its usage in its header, and the manifest or protocol lock
 | Table 6 (MagFace and QMagFace) | `prepare_qmagface_survface_comparison_v2.py`, `qmagface_extract_embeddings.py`, `analyze_qmagface_survface_comparison_v2.py` | `qmagface_survface_comparison_v2` |
 | Table 8 and the 13-feature control | `run_mdpi_13d_interaction_control_r1.py` | `mdpi_r1_13d_interaction_control_v1` |
 | Table 9 (never-scored cohort) | `prepare_mdpi_r1_fresh_idtest_cohort.py`, `evaluate_mdpi_r1_fresh_idtest_cohort.py` | `mdpi_r1_fresh_idtest_cohort_v1` |
+| Table 10 and Section 3.10 (Z-, T-, and S-norm baselines) | `run_mdpi_r1_cohort_normalization.py`, `run_mdpi_r1_cohort_normalization_gap.py` | `mdpi_r1_cohort_normalization_v1`, `mdpi_r1_cohort_normalization_gap_v1` |
 | Feature distributions and AUC by condition | `run_mdpi_review_audits_r1.py` | `mdpi_review_audits_r1_v2` |
 | Stability to the fitting sample | `run_mdpi_fit_identity_stability_r1.py` | `mdpi_r1_fit_identity_stability_v1` |
 | Appendix A (camera strata) | `audit_quality_gap_camera_strata.py`, `audit_official_survface_quality_gap_camera_strata.py`, `run_mdpi_review_audits_r1.py`, `audit_frame_index_gain_r1.py` | `survface_quality_gap_camera_audit_v1`, `survface_official_quality_gap_camera_audit_v1`, `mdpi_review_audits_r1_v2` |

@@ -1,0 +1,42 @@
+{
+  "created_utc": "2026-11-28T10:06:25.177291+00:00",
+  "status": "post-hoc baseline; cohorts and models previously inspected",
+  "cohort": {
+    "source": "survface_calib dev (fitting partition)",
+    "images": 1976,
+    "identities": 600
+  },
+  "normalization": "Z: (x - mu_ref)/sd_ref; T: (x - mu_probe)/sd_probe; S: (Z + T)/2; stats over all cohort images",
+  "base_scores": {
+    "cosine": "similarity_score",
+    "pair_mean": "logit of the frozen 12-feature adapter probability"
+  },
+  "threshold_rule": "strict: empirical calibration FMR and one-sided 95% identity-cluster bootstrap upper bound <= target",
+  "threshold_bootstrap": {
+    "replicates": 5000,
+    "seed": 20261107,
+    "identity_order_sha256": "5e23445b028588f911d2661d1068583f2c5da0ff27457ec227039be3abb6d0f7",
+    "multiplicity_matrix_sha256": "2cfe216926830f6f184c0cffbc1e41561d2be202456e559dc2ea9225e1edc47f",
+    "resampling": "draw 600 calibration identities with replacement; genuine pair weight is endpoint multiplicity; impostor pair weight is the endpoint multiplicity product"
+  },
+  "evaluation_bootstrap": {
+    "replicates": 5000,
+    "seed": 20261128
+  },
+  "vectorized_feature_check_max_abs_logit_error": {
+    "calibration": 4.884981308350689e-15,
+    "internal_validation_1": 1.1102230246251565e-13,
+    "internal_replication_2": 1.1546319456101628e-14,
+    "519_identity_holdout": 4.884981308350689e-15,
+    "official_survface_test_retrospective": 1.3322676295501878e-14,
+    "fresh_never_scored_cohort": 5.329070518200751e-15
+  },
+  "inputs_sha256": {
+    "research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+    "research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98",
+    "research\\run_mdpi_r1_cohort_normalization.py": "9ef593a77ec6350f6c34e9548fa25042fbf6e38984338609192bf50e4ae9d818",
+    "research\\outputs\\survface_calib\\dev_embeddings.npy": "76e04e2987def941857c0b5c9c3b264b96cb8eadad6b2b86cfcad79d803c50df",
+    "research\\outputs\\survface_calib\\dev_image_features.csv": "f8051121195139f2fb2c9eb49c041eb720b968128c6159e5023e913db4805675",
+    "research\\outputs\\survface_calib\\test_pairs.csv": "283757601cd8d33455a9e798aa367e96d6610f3a3a218b0ba810e9f20e62a747"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-11-28T10:20:33.615577+00:00",
+  "status": "post-hoc follow-up to mdpi_r1_cohort_normalization_v1",
+  "normalization": "S-norm/Z-norm/T-norm of adapter logits; cohort = survface_calib dev (fitting partition)",
+  "threshold_bootstrap": {
+    "replicates": 5000,
+    "seed": 20261107,
+    "identity_order_sha256": "5e23445b028588f911d2661d1068583f2c5da0ff27457ec227039be3abb6d0f7",
+    "multiplicity_matrix_sha256": "2cfe216926830f6f184c0cffbc1e41561d2be202456e559dc2ea9225e1edc47f",
+    "resampling": "draw 600 calibration identities with replacement; genuine pair weight is endpoint multiplicity; impostor pair weight is the endpoint multiplicity product"
+  },
+  "evaluation_bootstrap": {
+    "replicates": 5000,
+    "seed": 20261129
+  },
+  "vectorized_check_max_abs_logit_error": {
+    "calibration": 1.2434497875801753e-14,
+    "internal_validation_1": 1.5987211554602254e-14,
+    "internal_replication_2": 1.9539925233402755e-14,
+    "519_identity_holdout": 1.9539925233402755e-14,
+    "official_survface_test_retrospective": 1.3322676295501878e-14,
+    "fresh_never_scored_cohort": 5.329070518200751e-15
+  },
+  "inputs_sha256": {
+    "research\\outputs\\survface_symmetric_adapter_exploratory_v2\\symmetric_adapter_model.json": "870b909a373ab6c2a172f3044f6e46ad4dbb0d2791a0dd0a7b558965e410837d",
+    "research\\outputs\\survface_symmetric_quality_gap_exploratory_v1\\symmetric_gap_adapter_model.json": "880069380c622a7cd4caba9a166569e3fb978b8533da21b38a85ac01394a5f98",
+    "research\\run_mdpi_r1_cohort_normalization_gap.py": "0a5b2da25b7d0756298c9e12b635b6068f029cd6c2aa3ff10dcc360ba2237508",
+    "research\\run_mdpi_r1_cohort_normalization.py": "9ef593a77ec6350f6c34e9548fa25042fbf6e38984338609192bf50e4ae9d818"
+  }
+}
